@@ -129,8 +129,8 @@ indexing never invokes it automatically. The same plugin includes
 `ceo-ai:user-review` for synthetic reviews as a tired novice and a chosen
 professional. No separate plugin installation is needed for this layout. Load
 siblings through the host's skill discovery only when relevant; do not assume
-their availability in an older release or a project/APM installation, which
-contains only the core entry. See [Debugger](DEBUGGER.md) and [User Review](USER_REVIEW.md).
+their availability in a particular release. The Python installer provides CEO
+alone. For APM use the [APM skill names](APM.md#commands-and-checks). See [Debugger](DEBUGGER.md) and [User Review](USER_REVIEW.md).
 
 [Security workflow](SECURITY_SCANNING.md) explains informed consent, target-specific
 methods, evidence reports, T0–T4 inventory observations, partial coverage,

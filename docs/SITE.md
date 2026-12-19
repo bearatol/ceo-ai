@@ -148,7 +148,7 @@ results. Keep the English, Russian and Simplified Chinese cards aligned with
 their full `docs/DIALOGUE*.md` scenes and the anchors `ceo`, `writer`,
 `security`, `debugger` and `user-review`. Preserve the `#conversation` entry
 link, the five unique `example-*` IDs, native `details` controls and CEO open by
-default. Keep release availability and the core-only project/APM scope explicit.
+default. Distinguish release contents, APM scope and the core-only Python installer.
 App invocation and model behavior remain unverified; preserve that distinction
 when updating the copy. The cards require keyboard, narrow-screen and
 no-JavaScript checks after changes; the earlier browser record above does not

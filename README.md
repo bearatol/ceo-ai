@@ -89,8 +89,9 @@ predictions. [User Review guide](docs/USER_REVIEW.md#english).
 
 Video editing is available separately in [Video Editor AI](https://bearatol.github.io/video-editor-ai/).
 
-Check the contents of the release you select. Project and APM installs provide
-the core CEO skill only.
+For **all projects** in one profile, install once with [Microsoft APM](docs/APM.md#english) `--global`.
+CEO AI v0.10.6 includes five APM skills. Verify the selected release first.
+The local Python installer provides CEO alone.
 
 ## Get started
 
@@ -105,7 +106,7 @@ https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md
 
 The agent selects the latest stable release unless you request a specific version.
 
-Codex and Claude Code can use the plugin manager. Cursor uses the project
+Codex and Claude Code can use the plugin manager. Cursor supports APM and the project
 installer, which also remains available for Codex and Claude Code on Windows,
 macOS and Linux. Native plugin managers store some settings outside the project.
 You do not need to create folders or copy files yourself.
@@ -168,7 +169,7 @@ changes, CEO can then help implement the plan and check the result.
 | --- | --- | --- |
 | Earlier core-only Codex / Claude Code plugins | Install, update, removal and skill discovery on macOS | Five-skill layout discovery and model invocation; Windows/Linux native managers |
 | Project installer, all three tools | File lifecycle in Windows, Linux and macOS CI | Skill invocation in the apps |
-| APM 0.31.0 | File lifecycle on macOS with CEO AI 0.2.0 | Installation example for CEO AI 0.9.1 |
+| APM 0.35.0 | Five skills, project and user scope, macOS | GitHub download and host invocation |
 
 The native checks used Codex CLI 0.147.0 and Claude Code 2.1.232 with the earlier
 core-only layout. They do not establish discovery or model behavior for the five

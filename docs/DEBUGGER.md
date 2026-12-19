@@ -8,8 +8,8 @@ Fictional debugging and refactoring scene: [English](DIALOGUE.md#debugger) | [Р
 
 Select `ceo-ai:debugger` in a native plugin host, or invoke
 `/ceo-ai:debugger` in Claude Code. This skill is an addition in the current source
-tree; check the selected release and actual host discovery. Project/APM installs
-contain only the core CEO skill. [Plugin setup and verification](PLUGINS.md#english).
+tree; check the selected release and actual host discovery. The full APM package
+uses `ceo-ai-debugger`. [Plugin setup and verification](PLUGINS.md#english).
 
 ### Fix a bug
 
@@ -55,8 +55,8 @@ limits, not a claim that tests passed.
 
 Выбери `ceo-ai:debugger` в приложении с нативным плагином или вызови
 `/ceo-ai:debugger` в Claude Code. Навык добавлен в текущие исходники; проверь
-состав выбранного релиза и наличие в приложении. Установка в проект и APM
-содержат только основной навык CEO. [Установка и проверка](PLUGINS.md#русский).
+состав выбранного релиза и наличие в приложении. В полном пакете APM
+навык называется `ceo-ai-debugger`. [Установка и проверка](PLUGINS.md#русский).
 
 ### Исправить ошибку
 

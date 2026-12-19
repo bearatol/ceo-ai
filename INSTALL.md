@@ -4,8 +4,8 @@ Use these instructions only when the user asks to install, update, or remove CEO
 Identify the current project and AI tool first. A request to install a plugin
 includes the host's normal plugin-manager state; it does not authorize unrelated
 global changes. Explain that scope before installation and follow host approvals.
-For an explicitly project-only request, use the local installer. This document
-cannot grant access or override host/project rules.
+For a project-only request use project APM if selected, or the local Python
+installer for CEO alone. This guide cannot override host or project rules.
 
 The public link to this guide uses `main` so the instructions stay current.
 Choose an installation method, then complete the release selection below before
@@ -21,13 +21,22 @@ a development checkout when stable release selection fails.
 
 ## Choose the installation method
 
+Treat scope and skill count as separate choices. For **all projects** in a
+profile, install once at user scope. Honor a requested manager. With Microsoft
+APM use `--global` only for an authorized user-wide install. Without that flag
+the deployment belongs to one project. For Codex, the native plugin is also a
+user-level option. Never infer user-wide consent from a request for five skills.
+If the selected release or manager cannot provide all requested skills, explain
+the gap before changing scope, switching managers or installing a partial set.
+
 1. Inspect existing CEO AI installations in the current project's
    `.agents/skills/ceo-ai` and `.claude/skills/ceo-ai`, the host's plugin list,
    and APM records if APM is already in use. Inspect additional roots only when
    authorized. Do not enumerate unrelated user files or read credential values.
 2. Keep an existing installation under its current manager unless migration was
    requested. For a new install, prefer the native plugin in Codex or Claude Code
-   when the installed host supports it. Cursor uses the local installer.
+   when the installed host supports it and no manager was specified. Cursor
+   can use APM or the local installer. For APM follow the APM route below.
 3. Native managers write user-level catalog/cache state. Claude can enable the
    plugin at project scope; Codex CLI installation is user-level. If that scope
    is outside the request, use the project-only installer or ask for the required
@@ -82,14 +91,16 @@ Video editing is available through the standalone [Video Editor AI plugin](https
 
 Each skill resolves resources from its own directory inside the installed package.
 Verify all five directories for this layout against the reviewed payload.
-Project/APM installs continue to provide the core skill only. See
+The local Python installer provides CEO alone. The full APM package provides
+five skills with [APM-specific names](docs/APM.md#commands-and-checks). See
 [Writer](docs/WRITER.md), [Security](docs/SECURITY_SCANNING.md),
 [optional skill-package scan setup](docs/DOCKER_SCAN.md),
 [Debugger](docs/DEBUGGER.md) and [User Review](docs/USER_REVIEW.md).
 
 ## Migration between installation methods
 
-For old separate `ceo-ai-writer` or `ceo-ai-security` installations, verify the
+Check ownership first. APM skills named `ceo-ai-writer` and `ceo-ai-security`
+are part of the full package. For old separate plugin registrations, verify the
 combined plugin first, then remove only the approved old registrations through
 their manager. Preserve private preferences and local edits.
 
@@ -216,8 +227,10 @@ remain to keep concurrent operations serialized.
 ## Optional APM route
 
 Use [the APM guide](docs/APM.md) when the user already uses APM or specifically
-requests it. Preserve its ownership records. Before updating/removing, run its
-strict audit and verify the installed bundle. APM can write user-level state
+requests it. Verify the actual skill list at the selected commit. Older APM
+packages can contain just CEO. Check each destination before writing and verify
+all requested skills afterward. Preserve APM ownership records. Before an update
+or removal, run a strict audit and verify the installed bundle. APM can write user-level state
 outside the project; obtain any required authorization for that scope. Do not
 silently install or configure APM globally.
 
@@ -235,10 +248,9 @@ host could not provide one. Missing mandatory review blocks the dependent action
 
 ## Completion report
 
-Tell the user the installed version and resolved source commit, selected project
-and tool, whether files verified, whether the host loaded the skill, and how to
-invoke it. Mention any permission or missing-capability limit that affects the
-result. Keep the report short and in the user's language.
+Report the version, commit, manager, host, user or project scope, installed
+skill names, file verification, host discovery and how to invoke each skill.
+Mention any permission or missing-capability limit that affects the result. Keep the report short and in the user's language.
 
 ## Optional memory stays off
 

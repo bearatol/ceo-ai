@@ -73,7 +73,8 @@ Windows 扫描拒绝网络驱动器、重解析点和包别名。参见 [Windows
 
 视频剪辑由独立插件 [Video Editor AI](https://bearatol.github.io/video-editor-ai/) 提供。
 
-安装前请核对所选发布版本。项目安装和 APM 只提供核心 CEO 技能。
+同一用户配置下的**所有项目**只需通过 [Microsoft APM](docs/APM.md#简体中文) 加 `--global` 安装一次。
+CEO AI 0.10.6 包含五项 APM 技能，请先核对所选版本。Python 项目安装器仅提供 CEO。
 
 ## 开始使用
 
@@ -88,7 +89,7 @@ https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md
 
 除非你指定版本，否则助手会选择最新的稳定发布版本。
 
-Codex 和 Claude Code 可以使用插件管理器。Cursor 继续使用项目安装程序，
+Codex 和 Claude Code 可以使用插件管理器。Cursor 可使用 APM 或项目安装程序，
 该程序也适用于 Windows、macOS 和 Linux 上的 Codex 与 Claude Code。
 插件管理器会在项目外保存部分设置。你无需手动创建目录或复制文件。
 
@@ -149,7 +150,7 @@ npx skills add bearatol/ceo-ai
 | --- | --- | --- |
 | 旧版仅含核心技能的 Codex / Claude Code 插件 | macOS 上的安装、更新、卸载和技能发现 | 五技能布局的发现与模型调用；Windows/Linux 原生管理器 |
 | 项目安装程序，三种应用 | Windows、Linux 和 macOS CI 中的文件生命周期 | 应用内技能调用 |
-| APM 0.31.0 | macOS 上 CEO AI 0.2.0 的文件生命周期 | CEO AI 0.9.1 的安装示例 |
+| APM 0.35.0 | macOS 上的五项技能，项目级及用户级安装 | GitHub 下载及应用内调用 |
 
 旧版仅含核心技能的插件使用 Codex CLI 0.147.0 和 Claude Code 2.1.232 检查。
 这些结果不能证明当前源码中五个技能的发现与模型行为。

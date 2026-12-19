@@ -16,7 +16,9 @@ https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md
 
 The current plugin source contains five skills: CEO, Writer, Security,
 Debugger and User Review. Check the contents of the release you choose.
-The project installer and APM provide only the core CEO skill.
+For **all projects** in one profile, install once with [Microsoft APM](APM.md#english) `--global`.
+CEO AI v0.10.6 includes five APM skills. Verify the selected release first.
+The local Python installer provides CEO alone.
 Looking for an editing workflow? See [Video Editor](https://bearatol.github.io/video-editor-ai/).
 
 Installation does not start an audit. The builtin scanner needs Python 3.10+

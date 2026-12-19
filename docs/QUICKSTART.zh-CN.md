@@ -15,7 +15,8 @@ https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md
 ```
 
 当前插件源码包含五个技能：CEO、Writer、Security、Debugger 和 User Review。
-请核对所选发布版本的内容。项目安装程序和 APM 只提供核心 CEO 技能。
+请核对所选发布版本的内容。同一用户配置下的**所有项目**只需通过 [Microsoft APM](APM.md#简体中文) 加 `--global` 安装一次。
+CEO AI 0.10.6 包含五项 APM 技能，请先核对所选版本。Python 项目安装器仅提供 CEO。
 如需剪辑视频，请参阅 [Video Editor 指南](https://bearatol.github.io/video-editor-ai/)。
 
 安装不会启动审计。内置扫描器需要 macOS、Linux 或原生 Windows 上的 Python 3.10+，

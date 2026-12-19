@@ -1,124 +1,144 @@
 # Install with Microsoft APM
 
-[CEO AI website](https://bearatol.github.io/ceo-ai/) · [Work examples](https://bearatol.github.io/ceo-ai/#cases) · [Install](https://bearatol.github.io/ceo-ai/#install)
-
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文)
 
 ## English
 
-Use this option if Microsoft APM is already installed. Otherwise, the
-[agent-assisted installation](../README.md#get-started) needs no package manager.
-Tell your agent:
+**All projects in one profile** — install once with `--global`. Omit the flag for
+one project. The scope flag does not change which skills a release contains.
+CEO AI v0.10.6 packages five skills. Earlier packages may have only CEO.
+Check the selected release before installing.
 
-> Install CEO AI in this project using my existing Microsoft APM. Follow https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md.
+If you already use APM, send this to your agent:
 
-For reference, the Codex command is:
+> Install all five CEO AI skills for all my Codex projects with Microsoft APM
+> `--global`. Check the stable release, existing installations and local edits.
+> If the release has only CEO, stop and explain the native plugin option.
+> Verify all five skills and tell me how to invoke them.
+> Follow https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md.
 
-```bash
-apm install bearatol/ceo-ai#v0.9.1 --target codex
-```
-
-The documented test used APM 0.31.0 with CEO AI 0.2.0 on macOS. It does not
-confirm the 0.9.1 example above. See the [test limits](#what-was-tested).
-
-Use `--target claude` or `--target cursor` for those tools. This installs one
-self-contained skill, `ceo-ai`, with its supporting files. APM itself manages
-`apm.yml`, its lockfile/cache, and user-level state such as `~/.apm`.
-Consult the [official APM instructions](https://microsoft.github.io/apm/consumer/install-packages/)
-for package-manager setup and permissions.
-
-Before the first install, stop if the target `ceo-ai` folder already exists and
-is not managed by this APM project. For update or removal, ask your agent to
-follow [INSTALL.md](../INSTALL.md). It must run `apm audit --ci --no-policy`
-and the bundle check below before writing. Stop on local changes; `--frozen`
-does not protect edits. Do not mix the Python and APM installers for one copy.
+For Claude Code or Cursor, change the app name. For one project, replace
+“all my Codex projects” with “this Codex project” and remove `--global`.
+See [commands and checks](#commands-and-checks) before running APM.
 
 ## Русский
 
-Этот вариант подходит, если Microsoft APM уже установлен. Иначе воспользуйтесь
-[установкой через агента](../README.ru.md#начать-пользоваться), менеджер пакетов
-для неё не нужен. Напишите агенту:
+**Для всех проектов одного профиля** установите CEO AI один раз с `--global`.
+Без флага APM установит навыки в текущий проект. Состав зависит от версии пакета.
+В CEO AI v0.10.6 пять навыков. В старых выпусках может быть только CEO.
 
-> Установи CEO AI в этот проект через уже установленный Microsoft APM. Следуй инструкции https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md.
+Если APM уже установлен, отправьте агенту такой запрос.
 
-Для справки, команда для Codex:
+> Установи все пять навыков CEO AI для всех моих проектов в Codex через
+> Microsoft APM с `--global`. Проверь стабильный релиз, прежние установки
+> и локальные правки. Если в релизе есть только CEO, остановись и расскажи
+> про установку полного плагина. Проверь все пять навыков и покажи, как их
+> вызвать. Следуй инструкции https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md.
 
-```bash
-apm install bearatol/ceo-ai#v0.9.1 --target codex
-```
-
-APM 0.31.0 проверяли с CEO AI 0.2.0 на macOS. Эта историческая проверка не
-подтверждает работу примера с версией 0.9.1 выше. См. [границы проверки](#what-was-tested).
-
-Для Claude Code замените последний аргумент на `claude`, для Cursor на `cursor`.
-APM установит один навык `ceo-ai` со всеми нужными файлами. Сам APM ведёт
-`apm.yml`, файл версий, кэш и пользовательские настройки, в том числе `~/.apm`.
-Установка и разрешения самого менеджера описаны в
-[документации APM](https://microsoft.github.io/apm/consumer/install-packages/).
-
-Если папка `ceo-ai` уже существует и не принадлежит этому проекту APM, сначала
-разберите конфликт. Обновление и удаление поручите агенту по [инструкции](../INSTALL.md).
-Перед изменениями нужны `apm audit --ci --no-policy` и проверка комплекта ниже.
-Если файлы изменены, продолжать нельзя: `--frozen` не защищает ваши правки.
-Используйте один способ установки для одной копии навыка.
+Для Claude Code или Cursor замените название приложения. Для одного проекта
+укажите «в этот проект Codex» вместо «для всех моих проектов в Codex» и уберите
+`--global`. Перед запуском сверьтесь с [командами и проверками](#commands-and-checks).
 
 ## 简体中文
 
-如果已经安装 Microsoft APM，可以使用此方式。否则请选择
-[让智能体安装](../README.zh-CN.md#开始使用)，无需另装包管理器。向智能体发送：
+**同一用户配置下的所有项目**只需用 `--global` 安装一次。去掉该参数即可仅安装到当前项目。
+技能数量取决于所选版本。CEO AI v0.10.6 包含五项技能，旧版可能只有 CEO。
 
-> 请通过已安装的 Microsoft APM，在当前项目中安装 CEO AI。请遵循 https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md 中的说明。
+如果已安装 Microsoft APM，请向智能体发送以下请求。
 
-以下是 Codex 的参考命令：
+> 请使用 Microsoft APM 的 `--global` 为我的所有 Codex 项目安装 CEO AI 的五项技能。
+> 请检查稳定版、已有安装和本地修改。如果该版本只有 CEO，请先停下并说明原生插件方案。
+> 请验证全部五项技能并说明调用方式。遵循 https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md 中的说明。
 
-```bash
-apm install bearatol/ceo-ai#v0.9.1 --target codex
+使用 Claude Code 或 Cursor 时，请替换应用名称。仅安装到当前项目时，把“我的所有 Codex 项目”
+改为“当前 Codex 项目”并删除 `--global`。运行前请参阅[命令和检查](#commands-and-checks)。
+
+## Commands and checks
+
+| Skill | APM | Native plugin |
+| --- | --- | --- |
+| CEO | `ceo-ai` | `ceo-ai:ceo-ai` |
+| Writer | `ceo-ai-writer` | `ceo-ai:writer` |
+| Security | `ceo-ai-security` | `ceo-ai:security` |
+| Debugger | `ceo-ai-debugger` | `ceo-ai:debugger` |
+| User Review | `ceo-ai-user-review` | `ceo-ai:user-review` |
+
+1. Follow [release selection](../INSTALL.md#choose-and-inspect-the-release).
+   Inspect `apm.yml` and all five `.apm/skills/<name>/SKILL.md` entries at the
+   selected commit. Check for saved skill filters in the APM manifest.
+   Never substitute a development branch or change managers silently.
+2. Check the [APM target and scope](https://microsoft.github.io/apm/consumer/choose-harnesses/).
+   By default, Codex and Cursor share `.agents/skills`. Claude Code uses
+   `.claude/skills`. These paths are relative to the project or, with
+   `--global`, the user home. Verify any custom paths and shared consumers.
+   Global APM state normally lives in `~/.apm`. A project install may also use
+   user-level caches. Explain the scope and respect existing permissions.
+3. For a fresh install, review the checker and run it from the selected checkout
+   with Python 3.10+ and the actual absolute skills directory. Stop on any
+   existing destination, link, unknown owner or unexpected APM plan. Never force
+   replacement. If Python is unavailable, perform the same path and byte checks
+   with trusted tools before proceeding.
+
+```sh
+python3 -B scripts/apm_skills.py --preflight "${SKILLS_DIR:?}"
 ```
 
-记录中的测试是在 macOS 上使用 APM 0.31.0 和 CEO AI 0.2.0 完成的，不能确认上方
-0.9.1 示例是否可用。参见[测试范围](#what-was-tested)。
+4. In a shell with `CEO_COMMIT` set to the reviewed full Git commit ID, choose
+   **one** command. Use `--target claude` or `--target cursor` as appropriate.
+   Run the project command from the consumer project.
 
-Claude Code 使用 `--target claude`，Cursor 使用 `--target cursor`。
-APM 会安装一个包含所需资源的 `ceo-ai` 技能。APM 本身还管理 `apm.yml`、锁文件、缓存，
-以及 `~/.apm` 等用户级状态。包管理器的安装与权限见
-[APM 官方说明](https://microsoft.github.io/apm/consumer/install-packages/)。
+```sh
+# All projects / Все проекты / 所有项目
+apm install --global "bearatol/ceo-ai#${CEO_COMMIT:?}" --target codex --no-trust-bin
 
-首次安装时，如果目标 `ceo-ai` 文件夹已存在且不归当前 APM 项目管理，请先处理冲突。
-更新或卸载请让智能体遵循[安装说明](../INSTALL.md)，写入前必须执行
-`apm audit --ci --no-policy` 和下方的完整性检查。有本地修改时应停止，
-`--frozen` 不会保护你的改动。不要对同一份技能混用两种安装方式。
-
-## Agent verification and lifecycle
-
-From a reviewed CEO AI release checkout, before APM update/removal:
-
-```bash
-python3 scripts/install.py check-package --project /approved/project --host codex
+# One project / Один проект / 当前项目
+apm install "bearatol/ceo-ai#${CEO_COMMIT:?}" --target codex --no-trust-bin
 ```
 
-Substitute the actual host/project. Also audit APM's recorded deployment with
-`apm audit --ci --no-policy` from the consumer project. The flag only skips
-additional organization-policy evaluation for this content audit; it never
-waives policies required by the user's organization. Run required policy checks
-separately. Preserve conflicts and obtain a reviewed backup before changing the
-installed version. APM removal can partially complete; inspect any error before
-retrying and never clean up unrelated skills or manifests by hand.
+5. Check the resolved commit, target and file list in the lockfile. Run
+   `apm audit --ci --no-policy` from the directory containing the relevant APM
+   manifest (the project or APM home). This content check skips policy discovery.
+   Run required organizational checks separately. From the reviewed release
+   checkout compare all five installed directories with their expected files.
 
-For an approved update use the new explicit version reference in `apm install`.
-For removal use `apm uninstall bearatol/ceo-ai`. Inspect APM's planned scope and
-preserve dependencies belonging to other packages. Verify the resulting files.
+```sh
+python3 -B scripts/apm_skills.py --installed "${SKILLS_DIR:?}"
+```
 
-Only a skill is deployed. The package has no lifecycle scripts, native agent
-primitives, global rules, or MCP servers. Role prompts remain internal references.
+6. Open a new chat. Check discovery by the five APM names above. In Codex,
+   try `$ceo-ai` or `$ceo-ai-writer`. For a global install, check another
+   project in the same profile. Report file verification and host discovery
+   separately. Skills are available on demand. No automatic agent registration,
+   hooks, global rules or MCP servers are included.
+
+## Updates and removal
+
+Preserve the manager and scope. Before either operation, audit and compare
+against the **installed** commit. Make and verify a local backup of the affected
+skills, manifest and lockfile in an approved private location before any change.
+
+For a legacy core-only deployment, use its
+reviewed `scripts/install.py check-package --project /absolute/root --host codex`
+with the actual project or home and host. This only checks the installed files
+against their own manifest. Separately compare the complete installed tree,
+including that manifest, byte for byte with `.apm/skills/ceo-ai` at the reviewed
+installed commit. Reject extra files and links. Check all four new destinations
+are absent before upgrading. Keep local edits, unrelated skills and other dependencies.
+Stop on discrepancies. A frozen lockfile alone cannot protect local edits.
+
+For an approved update repeat the install with the new reviewed commit, then
+verify again. To remove the package use `apm uninstall --global bearatol/ceo-ai`
+for a user installation or `apm uninstall bearatol/ceo-ai` for a project.
+Inspect the remaining files and APM state. If an update or removal is interrupted,
+preserve the remaining files and compare them with the backup. Review recovery
+with the same manager before retrying. Never overwrite unrelated changes.
 
 ## What was tested
 
-APM 0.31.0 was tested with CEO AI 0.2.0 on macOS. This historical check does not
-verify the 0.9.1 example above. APM was exercised through its Python CLI in
-disposable Codex, Claude Code, and Cursor project layouts. The fixture relocates only APM's configuration and
-lifecycle-lock destinations to temporary storage. The macOS sandbox blocks
-network access and writes outside each fixture; `HOME` remains unchanged.
-Organization-policy discovery is disabled only in these isolated fixtures,
-which contain no organization policy. This does not test policy integration.
-This tests local-package deployment and lifecycle, not GitHub downloads, ordinary
-user-level APM setup, or model invocation inside the three applications.
+Local packages with APM 0.35.0 on macOS, disposable home and project directories,
+Codex, Claude Code and Cursor targets. Checks covered both scopes, all five
+skill trees, audit, detection of local changes and removal. A Codex fixture
+also exercised an upgrade from one skill to five. Codex CLI 0.172.0 discovered
+all five skills in two projects after one global install and only in the target
+project after a project install. GitHub download, organization policies and
+model invocation in the host apps were outside these checks.

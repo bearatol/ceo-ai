@@ -6,6 +6,8 @@ Installed as a plugin? Use the plugin guide for invocation, updates, removal and
 
 [Codex / Claude Code plugins](PLUGINS.md#english)
 
+The CEO AI 0.10.6 [APM package](APM.md#english) includes all five skills. Check the package version and any saved skill filters. Use `--global` once for all projects in one profile.
+
 [English](HELP.md) · [Русский](HELP.ru.md) · [简体中文](HELP.zh-CN.md)
 
 Start with the case below that matches what you see. You can ask your agent to
