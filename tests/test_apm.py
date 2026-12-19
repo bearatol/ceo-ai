@@ -74,6 +74,11 @@ class ApmTests(unittest.TestCase):
                 check()
                 apm('audit','--ci','--no-policy')
                 installed=project/skills/'ceo-ai'
+                expected = {'ceo-ai', 'ceo-ai-security', 'ceo-ai-writer', 'ceo-ai-debugger', 'ceo-ai-user-review'}
+                actual = {p.parent.name for p in (project / skills).glob('*/SKILL.md')}
+                self.assertEqual(actual, expected | {'unrelated'})
+                subprocess.run([sys.executable, '-B', str(ROOT/'scripts/apm_skills.py'),
+                                '--installed', str(project / skills)], check=True, timeout=15)
                 self.assertEqual(len(list(installed.rglob('SKILL.md'))),1)
                 self.assertFalse((project/f'.{host}/agents').exists())
                 entry=installed/'SKILL.md'
@@ -95,7 +100,8 @@ class ApmTests(unittest.TestCase):
                 self.assertEqual((installed/'VERSION').read_text(),'0.2.1\n')
                 apm('audit','--ci','--no-policy')
                 apm('uninstall','../package')
-                self.assertFalse(installed.exists())
+                for name in expected:
+                    self.assertFalse((project / skills / name).exists())
                 self.assertEqual((project/'AGENTS.md').read_text(),'Keep this user rule.\n')
                 self.assertEqual((project/skills/'unrelated/SKILL.md').read_text(),'Keep this unrelated skill.\n')
 

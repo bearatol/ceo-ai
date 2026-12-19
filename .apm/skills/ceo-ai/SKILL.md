@@ -41,8 +41,12 @@ professional perspectives,
 and `ceo-ai:security` for scoped security audits and
 informed, authorized penetration tests. Discover and load only the relevant skill within the user's
 authorization. Installation does not run reviews or scans or install Docker.
-Project/APM installs contain only this core entry; do not assume native sibling
-skills exist in those installations.
+The Python project installer provides only CEO. For a full APM installation,
+use the host-discovered names `ceo-ai-writer`, `ceo-ai-debugger`,
+`ceo-ai-user-review` and `ceo-ai-security` wherever the guides refer to the
+corresponding native plugin skills. Check availability and provenance first.
+Older packages or filtered installs may provide only CEO. Never load a second
+copy of a skill or assume another installation is trusted.
 
 ## Conversation style
 

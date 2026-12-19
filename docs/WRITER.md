@@ -12,7 +12,7 @@ default. Your instructions and approved examples take precedence.
 Writer is included in the single `ceo-ai` plugin. Follow [plugin installation](PLUGINS.md#english),
 start a new chat and select `ceo-ai:writer` in Codex or `/ceo-ai:writer` in Claude Code.
 No second plugin or Docker setup is needed. Python 3.10+ is needed only for persistent
-preferences. The project installer and APM currently provide only the core skill.
+preferences. The full [APM package](APM.md#english) uses `ceo-ai-writer`.
 
 It is not a separate subscription or a background service. Host model usage
 still consumes tokens.
@@ -45,7 +45,7 @@ destination's disclosure requirements.
 Writer уже внутри единственного плагина `ceo-ai`. После [установки плагина](PLUGINS.md#русский)
 начни новый чат и выбери `ceo-ai:writer` в Codex или `/ceo-ai:writer` в Claude Code.
 Второй плагин и Docker не нужны. Python 3.10+ нужен только для сохранения предпочтений.
-Проектный установщик и APM сейчас предоставляют только основной навык.
+В полном [пакете APM](APM.md#русский) навык называется `ceo-ai-writer`.
 
 Пример: "Собери из этих заметок пост в моём стиле. Без пафоса и призывов купить.
 Технические подробности сохрани. Используй writer."
@@ -70,7 +70,7 @@ CEO AI уже есть. Личные примеры в публичный пак
 Writer 包含在唯一的 `ceo-ai` 插件中。[安装插件](PLUGINS.md#简体中文)后开启新对话，
 在 Codex 中选择 `ceo-ai:writer`，或在 Claude Code 中调用 `/ceo-ai:writer`。
 无需第二个插件或 Docker。持久偏好需要 Python 3.10+。
-项目安装器和 APM 目前只提供主技能。
+完整的 [APM 包](APM.md#简体中文) 使用 `ceo-ai-writer`。
 
 当前对话会立即采用你的修改。跨对话学习使用默认关闭的
 [CEO AI 记忆](MEMORY.md#简体中文)，需要先批准私有存储位置和范围。

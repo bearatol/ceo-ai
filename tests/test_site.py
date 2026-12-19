@@ -11,6 +11,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SiteTests(unittest.TestCase):
+    def test_scope_and_full_install_prompts_match_with_or_without_javascript(self):
+        for page in ('index.html', 'ru/index.html', 'zh/index.html'):
+            with self.subTest(page=page):
+                source = (ROOT / 'site' / page).read_text(encoding='utf-8')
+                template = re.search(r'data-template="([^"]+)"', source)[1]
+                fallback = re.search(r'<textarea id="install-prompt"[^>]*>([^<]+)</textarea>', source)[1]
+                self.assertIn('--global', template)
+                self.assertIn('APM', template)
+                self.assertEqual(fallback, template.replace('{host}', 'Codex / Claude Code / Cursor')
+                                 + '\nhttps://github.com/bearatol/ceo-ai/blob/main/INSTALL.md')
+
     def test_module_cards_include_each_advertised_skill_in_every_locale(self):
         for page in ('index.html', 'ru/index.html', 'zh/index.html'):
             with self.subTest(page=page):

@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.10.6 - 2026-12-19
+
+- Ship all five skills through Microsoft APM. Install once per profile with
+  `--global` or in one project without it. Verify every deployed skill against
+  the reviewed checkout. The Python installer continues to install CEO alone.
+
+- Before upgrading a core-only APM installation, check ownership and local
+  edits at the four new destinations. Keep the existing manager and scope.
+  See [APM checks and migration](docs/APM.md#updates-and-removal).
+- Tested on macOS with APM 0.35.0 for Codex, Claude Code and Cursor. Verified
+  Codex CLI discovery in two projects. APM on other operating systems and
+  model invocation remain unverified.
+
+## 0.10.5 - 2026-11-20
 
 - Move video editing to the standalone [Video Editor AI](https://github.com/bearatol/video-editor-ai) plugin.
   CEO AI now ships its five decision and work skills.

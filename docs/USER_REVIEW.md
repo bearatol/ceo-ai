@@ -8,8 +8,8 @@ Fictional review scene: [English](DIALOGUE.md#user-review) | [Русский](DI
 
 Select `ceo-ai:user-review` in a native plugin host, or invoke
 `/ceo-ai:user-review` in Claude Code. This skill is an addition in the current
-source tree; check the selected release and actual host discovery. Project/APM
-installs contain only the core CEO skill. [Plugin setup and verification](PLUGINS.md#english).
+source tree; check the selected release and actual host discovery. The full APM package
+uses `ceo-ai-user-review`. [Plugin setup and verification](PLUGINS.md#english).
 
 Use it to examine a page, product flow, document, offer or prototype against a
 concrete task. Supply the material, the intended outcome and the professional
@@ -70,8 +70,8 @@ changes; implementation follows the user's authorized scope and project rules.
 
 Выбери `ceo-ai:user-review` в приложении с нативным плагином или вызови
 `/ceo-ai:user-review` в Claude Code. Навык добавлен в текущие исходники; проверь
-состав выбранного релиза и наличие в приложении. Установка в проект и APM содержат
-только основной навык CEO. [Установка и проверка](PLUGINS.md#русский).
+состав выбранного релиза и наличие в приложении. В полном пакете APM
+навык называется `ceo-ai-user-review`. [Установка и проверка](PLUGINS.md#русский).
 
 Навык проверяет страницу, пользовательский сценарий, документ, предложение или
 прототип на конкретной задаче. Укажи материал, желаемый результат и нужную

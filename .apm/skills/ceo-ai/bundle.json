@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "name": "ceo-ai",
-  "version": "0.10.5",
+  "version": "0.10.6",
   "files": {
     "LICENSE": "f3332f2609f5727debc8f943ded03e5f35243d6ed58fd4dba7d291c052af2d7e",
-    "SKILL.md": "c7218b808e462bbe532f3fcf32e7f162e2dfc6ad542038e93bab6f042139a7a5",
-    "VERSION": "45ee1057823e816e97dbf21270577fe75f755d830d9717bf4fd3ee8c243495f0",
+    "SKILL.md": "45982c5f84d751b92e6e7d7b3a690daa9a021f722c48cc205eb7625a17f1906e",
+    "VERSION": "6f3a2d41f41948e8f9c3c13ad039470ebf10b031d8e6134a4c8e66dcb1744af2",
     "agents/ceo.md": "304551e01a580635f29992cc8ed6d2aa9c97f71b262919ad3aec5dbc80766834",
     "agents/decision-mentor.md": "e0fce00ba4dedbe66e7194f96746676f74ff00f40768cc6ccb59ee1f5c1f5033",
     "agents/engineer.md": "47bcae2ce771ab5e9f68c3769bf3940c65f023ba8f153b4fb2b4475fb454f534",

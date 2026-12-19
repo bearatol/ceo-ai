@@ -51,8 +51,8 @@ Restart the conversation and select the relevant skill. Native managers use
 user-level catalog/cache state, even when Claude enables a plugin for one project.
 
 Cursor and strictly project-only installs keep using the project installer or
-APM. Those routes currently provide the core skill only, not these additional
-native skills. CEO AI is distributed through this repository's catalog, not the
+[APM](APM.md#english). The Python installer provides CEO alone. Check the
+selected APM release for all five skills. CEO AI is distributed through this repository's catalog, not the
 official OpenAI or Anthropic directories.
 
 ### Security
@@ -118,7 +118,7 @@ For a local catalog, keep using its reviewed local source and `plugin add`;
 Git-only upgrade does not apply. Restart after updating. Use the same manager
 and scope to uninstall `ceo-ai@ceo-ai-plugins`.
 
-If you previously installed `ceo-ai-writer` or `ceo-ai-security`, first install
+If you previously installed the separate plugin `ceo-ai-writer` or `ceo-ai-security`, first install
 and verify the combined plugin. Then, with permission, remove only those old
 registrations through their manager. Preserve local edits and private memory;
 never delete cache folders or user preferences manually. See
@@ -181,7 +181,8 @@ Review добавлены в текущие исходники; в старом 
 каталог и кэш, даже если Claude включает плагин только для проекта.
 
 Для Cursor и установки строго внутри проекта остаются проектный установщик и
-APM. Сейчас они ставят только основной навык, без дополнительных нативных скиллов.
+[APM](APM.md#русский). Установщик на Python ставит только CEO. Для APM
+проверь наличие всех пяти навыков в выбранном релизе.
 Плагин доступен из каталога репозитория, а не официальных каталогов OpenAI и Anthropic.
 
 ### Security: безопасность
@@ -295,8 +296,8 @@ codex plugin add ceo-ai@ceo-ai-plugins
 ```
 
 先按 [INSTALL.md](../INSTALL.md) 审查所选快照。旧发布版本可能包含更少的技能。
-安装后开启新对话。原生管理器会使用用户级目录和缓存。Cursor、项目安装器及
-APM 目前仍只提供主技能，不包含其他原生技能。
+安装后开启新对话。原生管理器会使用用户级目录和缓存。Cursor 可通过
+[APM](APM.md#简体中文) 安装，请检查所选版本是否包含五项技能。Python 项目安装器仅提供 CEO。
 
 ### Security 安全审查
 

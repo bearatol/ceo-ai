@@ -35,7 +35,7 @@ The installed skill links to [engagement and consent rules](../modules/ceo-ai-se
 [target-specific testing profiles](../modules/ceo-ai-security/references/testing-profiles.md),
 [evidence and reporting](../modules/ceo-ai-security/references/reporting.md).
 Use the resources next to the loaded `security/SKILL.md` in a native installation.
-Project and APM installs still contain only the core CEO skill.
+The full [APM package](APM.md#english) uses `ceo-ai-security`. The Python installer provides CEO alone.
 
 Method references inform the selected checks; they do not certify a result:
 [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) and

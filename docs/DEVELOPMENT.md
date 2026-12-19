@@ -63,7 +63,15 @@ an intact generated package, use `python3 -B scripts/plugins.py --write
 adapter removal, never arbitrary deletion or adoption of edited files. The
 rename rejects incomplete/extra legacy files or a colliding new skill directory.
 Both receipt verification and staged promotion/rollback remain mandatory. The
-project/APM installer still installs only the core entry.
+Python project installer still installs only the core entry.
+
+The full APM distribution adds four prefixed skill directories. Generate them
+from the same allowlisted sources with `python3 -B scripts/apm_skills.py --export
+/absolute/new-directory`. Use a new directory under a trusted, link-free path.
+Review the differences before copying the four directories into `.apm/skills/`.
+Preserve existing changes. Run `python3 -B scripts/check.py` to compare the
+entire APM tree with the core and the generated companions. Test the installed
+files as described in [APM](APM.md#commands-and-checks).
 
 Debugger and User Review are source-tree additions. Packaging checks verify
 declared files and resource paths; scenario evaluation checks whether responses

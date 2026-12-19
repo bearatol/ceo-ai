@@ -6,6 +6,8 @@
 
 [Codex / Claude Code plugins](PLUGINS.md#简体中文)
 
+CEO AI 0.10.6 的 [APM 包](APM.md#简体中文) 包含五项技能。如果只看到 CEO，请检查版本和技能筛选设置。使用 `--global` 一次即可安装到该用户配置下的所有项目。
+
 [English](HELP.md) · [Русский](HELP.ru.md) · [简体中文](HELP.zh-CN.md)
 
 找到与你遇到的情况相符的部分。可以让智能体执行检查，无需自己输入终端命令。
