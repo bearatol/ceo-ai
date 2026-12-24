@@ -35,9 +35,10 @@ respects your informed preferences. [How it checks a proposal](docs/CEO_GUIDE.md
 
 In this checkout CEO automatically uses **[Evals](docs/EVALS.md#english)**
 before work begins. No manual activation is needed. The v0.10.6 release predates
-this skill. CEO adjusts the checks to the complexity, cost of a mistake and
-ease of undoing a change. For a small edit you get the answer immediately.
-Ask for the checks if you want the details.
+this skill. CEO shows the level, reason and numbered checks. **Quick** takes
+one line and continues immediately. **Standard** and **Deep** wait for your
+approval of the plan and checks. Edit them by ID. The same IDs link each
+result to its evidence.
 
 If you only need a plan, select `ceo-ai:evals` in the plugin or `ceo-ai-evals` in APM.
 

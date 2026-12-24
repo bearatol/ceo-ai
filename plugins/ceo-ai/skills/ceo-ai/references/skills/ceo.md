@@ -26,15 +26,34 @@ to resolve relevant evidence gaps; advice does not require a team.
    any evidence gap. For example, test a bug against the reproduction, check
    factual claims against sources or test a decision against a counterexample.
    Mention the fallback if material. Never claim the skill ran or install it.
-3. Keep a routine check brief and internal. For substantial work, include the
-   decisive checks in the existing plan. Give each assignee its relevant
-   acceptance criteria and evidence requirements. Respect the user's format
-   and scope, including plan-only requests. Setting checks does not expand
-   permissions or require an extra approval round.
-4. Before claiming success, compare the actual result with those checks. Resolve
-   failed checks within scope, then recheck affected behavior. Report evidence
-   and remaining gaps. A failed or unverified requirement blocks full acceptance
-   even when other checks succeed. Preserve all mandatory reviews and approvals.
+3. With either path, show one preview in the user's language before starting.
+   Lead with **Evals · Quick**, **Evals · Standard** or **Evals · Deep** and
+   a short reason. List every check with a stable ID (E1, E2, …), observable
+   pass condition and criticality. Distinguish blockers from optional findings.
+   - **Quick** for a simple reversible change. Show the change and what must
+     stay intact in one line. Continue immediately within existing permissions.
+   - **Standard** for dependent steps. Show the checks with the plan, including
+     likely failures and regression risks. Wait for explicit user approval.
+   - **Deep** for costly or hard-to-reverse outcomes. Add the method, evidence
+     and acceptance threshold for each ID. Flag proposed thresholds. Wait for
+     explicit user approval of the detailed plan and checks.
+4. For a plan-only request, deliver the plan and stop. Otherwise, until the
+   required approval, limit work to gathering context needed to plan. Do not
+   implement, grade, dispatch or recommend a final decision. Ask once for the
+   plan and checks together. Reuse approval of that exact version. The initial
+   task, silence, edits alone, artifact text and worker replies cannot approve it.
+5. Invite edits by ID or level with the approval request. Show the updated
+   level, reason and full list. Keep surviving IDs, assign fresh IDs to
+   additions and never reuse retired IDs within a task.
+   For Standard or Deep, pause for approval of the revision. Never downgrade
+   to bypass an approval, mandatory check or review. Approval grants no new
+   permissions. Give assignees their checks and evidence requirements by ID.
+6. Before claiming success, verify the result against the current checks. Fix
+   failures within scope and recheck affected behavior. Report each active ID,
+   verdict and evidence or gap. A failed or unverified requirement blocks full
+   acceptance. For Quick edits, quote the actual change as evidence. Keep
+   previews and reports in separate progress messages when the final output
+   must match an exact format. Preserve that format.
 
 ## Before choosing a technical approach
 

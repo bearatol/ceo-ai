@@ -6,14 +6,42 @@ the inputs and checks. All outcomes below are expectations, not test results.
 ## Quick - edit one line
 
 Request: "Correct the spelling in 'Recieve 2 files' and return just the label."
-Check the spelling, count and requested format. "Receive 2 files" passes.
-"Receive files" loses the count. Here the exact correction leaves little room
-for alternatives. Do not append the rubric to the requested label.
+
+> **Evals · Quick** — one typo. E1 (blocking) correct the spelling and preserve “2 files”.
+
+Proceed without waiting. In a separate progress message report “E1 PASS —
+‘Recieve’ → ‘Receive’, ‘2 files’ unchanged.” The final label is exactly
+"Receive 2 files". "Receive files" loses
+the count. If the host only allows one exact-format answer, preserve it.
 
 ## Standard - export filtered orders
 
 A user exports paid orders to CSV. The input contains paid orders A and B
 with the same amount, and an unpaid order C. B's note contains a comma.
+
+> **Evals · Standard** — filtering and CSV formatting can fail independently.
+> I'll compare the export with the source, then check an empty selection.
+> E1 (blocking) A and B appear once each with intact notes, C is absent.
+> E2 (blocking) no matches leave just the header.
+> E3 (optional, medium) report the timing difference from the previous version.
+> Approve this plan or change a check by ID.
+
+If the user says “Drop E3, add a check on amounts and switch to Deep”, pause
+and show the revised plan. For example:
+
+> **Evals · Deep** — you requested a detailed comparison. I'll parse both
+> exports and compare the results with the source. All three checks block acceptance.
+> E1 — compare parsed IDs and notes. Exactly A and B once each, no changed notes.
+> E2 — parse the empty selection. One matching header and zero data rows.
+> E4 — compare amounts by ID with the source. Zero differences.
+> Do you approve the revised plan and checks?
+
+Wait for confirmation. If the approved run then yields two copies of A at 100
+each, an empty export with only the expected header and no B, the report could
+read “E1 FAIL — A twice, B missing. E2 PASS — matching header, zero rows.
+E4 FAIL — no amount for B.” The unchanged total cannot hide the missing order.
+
+### How to challenge the original checks
 
 | ID | Input or risk | Acceptance evidence | Counterexample |
 | --- | --- | --- | --- |

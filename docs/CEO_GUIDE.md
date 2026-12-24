@@ -13,9 +13,15 @@ receive a short answer or direct action within existing permissions.
 
 CEO uses [Evals](EVALS.md) before starting or assigning a task. It defines
 the expected result, identifies a plausible failure and chooses what evidence
-would distinguish the two. The checks travel with the assignment. CEO verifies
-the integrated result against them before accepting it. A simple correction
-can stay a one-line answer.
+would distinguish the two. CEO shows its level, the reason and every check's
+ID, pass condition and criticality. Quick takes one line and proceeds. Standard
+waits for approval of the plan and checks. Deep adds methods, evidence and
+thresholds per ID before requesting approval. A plan-only request ends there.
+
+Change a check by ID or ask for another level. CEO shows the revised checks
+and waits for approval at Standard or Deep before acting or assigning work.
+Unchanged IDs travel with the assignment and link the final verdicts to the
+supporting evidence or gaps. A missing companion keeps the same approval flow.
 
 For example, if a CSV export must preserve all paid orders, a row count can
 hide a duplicate and an omission. Compare order identities and amounts against

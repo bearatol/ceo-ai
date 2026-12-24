@@ -3,8 +3,9 @@
 CEO AI helps you discuss an idea, choose a decision and carry the work to a
 verified result. It checks how a proposal serves your goal, compares options,
 names assumptions and coordinates agreed work and review. The plugin contains
-six skills. CEO automatically uses Evals to define what to check before work.
-You can also choose any skill directly.
+six skills. CEO uses Evals to show the level, reason and numbered checks.
+Quick takes one line and continues. Standard and Deep wait for your approval
+of the plan and checks. Edit checks by ID or choose any skill directly.
 
 | Skill | Use it for |
 | --- | --- |
