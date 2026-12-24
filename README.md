@@ -31,6 +31,20 @@ respects your informed preferences. [How it checks a proposal](docs/CEO_GUIDE.md
 
 [Five fictional skill demonstrations](docs/DIALOGUE.md).
 
+## Decide how to check the result
+
+In this checkout CEO automatically uses **[Evals](docs/EVALS.md#english)**
+before work begins. No manual activation is needed. The v0.10.6 release predates
+this skill. CEO adjusts the checks to the complexity, cost of a mistake and
+ease of undoing a change. For a small edit you get the answer immediately.
+Ask for the checks if you want the details.
+
+If you only need a plan, select `ceo-ai:evals` in the plugin or `ceo-ai-evals` in APM.
+
+> Plan checks for CSV export. When I filter 100 orders down to 12, the file
+> must contain exactly those 12 orders, once each. Tell me what to compare.
+> Make no changes.
+
 ## Security checks during indexing
 
 CEO AI checks selected skills and agents locally during indexing without running
@@ -90,8 +104,8 @@ predictions. [User Review guide](docs/USER_REVIEW.md#english).
 Video editing is available separately in [Video Editor AI](https://bearatol.github.io/video-editor-ai/).
 
 For **all projects** in one profile, install once with [Microsoft APM](docs/APM.md#english) `--global`.
-CEO AI v0.10.6 includes five APM skills. Verify the selected release first.
-The local Python installer provides CEO alone.
+The v0.10.6 plugin and APM package include five skills. Check your chosen release.
+The Python installer provides only CEO, which can outline basic checks in chat.
 
 ## Get started
 
@@ -167,13 +181,13 @@ changes, CEO can then help implement the plan and check the result.
 
 | Installation method | Verified | Still unverified |
 | --- | --- | --- |
-| Earlier core-only Codex / Claude Code plugins | Install, update, removal and skill discovery on macOS | Five-skill layout discovery and model invocation; Windows/Linux native managers |
+| Earlier core-only Codex / Claude Code plugins | Install, update, removal and skill discovery on macOS | Invocation of the new build from an installed plugin and native managers on Windows/Linux |
 | Project installer, all three tools | File lifecycle in Windows, Linux and macOS CI | Skill invocation in the apps |
 | APM 0.35.0 | Five skills, project and user scope, macOS | GitHub download and host invocation |
 
 The native checks used Codex CLI 0.147.0 and Claude Code 2.1.232 with the earlier
-core-only layout. They do not establish discovery or model behavior for the five
-skills in this source tree.
+core-only layout. Codex CLI 0.180.0 listed six skills in this checkout's local
+plugin catalog and in a test project populated with the APM skill files.
 See [test evidence and limitations](docs/PLUGINS.md#what-was-checked) and
 [automated checks](https://github.com/bearatol/ceo-ai/actions/workflows/checks.yml).
 

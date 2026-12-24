@@ -11,7 +11,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / '.apm/skills'
-NAMES = {'ceo-ai', 'ceo-ai-writer', 'ceo-ai-security', 'ceo-ai-debugger', 'ceo-ai-user-review'}
+NAMES = {'ceo-ai', 'ceo-ai-writer', 'ceo-ai-security', 'ceo-ai-debugger',
+         'ceo-ai-user-review', 'ceo-ai-evals'}
 
 
 class ApmSkillsTests(unittest.TestCase):

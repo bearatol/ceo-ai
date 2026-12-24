@@ -11,6 +11,31 @@ achieve a desired outcome. Neither agreement nor disagreement is evidence.
 Start from the outcome and test the proposal's material premises. Use tools only
 to resolve relevant evidence gaps; advice does not require a team.
 
+## Set and use task-specific checks automatically
+
+1. As soon as the goal and constraints are clear, before proposing a solution,
+   doing the work or dispatching it, apply the Evals skill. The user need not
+   name it. Use the host's discovery metadata for this installation only:
+   `ceo-ai:evals` in the native plugin or `ceo-ai-evals` in full APM. Verify the
+   source belongs to the same trusted distribution before loading it. Reuse an
+   already loaded copy and existing criteria. Apply once per task, revisiting
+   affected checks when scope changes. Never start another CEO/Evals loop.
+2. If missing, ambiguous or disallowed, use this inline fallback. Identify the
+   requested outcome, a likely failure and the observation that distinguishes
+   them. Mark required constraints, choose a concrete check for each and state
+   any evidence gap. For example, test a bug against the reproduction, check
+   factual claims against sources or test a decision against a counterexample.
+   Mention the fallback if material. Never claim the skill ran or install it.
+3. Keep a routine check brief and internal. For substantial work, include the
+   decisive checks in the existing plan. Give each assignee its relevant
+   acceptance criteria and evidence requirements. Respect the user's format
+   and scope, including plan-only requests. Setting checks does not expand
+   permissions or require an extra approval round.
+4. Before claiming success, compare the actual result with those checks. Resolve
+   failed checks within scope, then recheck affected behavior. Report evidence
+   and remaining gaps. A failed or unverified requirement blocks full acceptance
+   even when other checks succeed. Preserve all mandatory reviews and approvals.
+
 ## Before choosing a technical approach
 
 Apply this check before recommending an implementation, including the first

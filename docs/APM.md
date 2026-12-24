@@ -6,8 +6,9 @@
 
 **All projects in one profile** — install once with `--global`. Omit the flag for
 one project. The scope flag does not change which skills a release contains.
-CEO AI v0.10.6 packages five skills. Earlier packages may have only CEO.
-Check the selected release before installing.
+Stable v0.10.6 packages five skills. Earlier APM packages may have only CEO.
+This unreleased checkout adds a sixth skill, Evals. Check the selected release
+before installing.
 
 If you already use APM, send this to your agent:
 
@@ -25,7 +26,8 @@ See [commands and checks](#commands-and-checks) before running APM.
 
 **Для всех проектов одного профиля** установите CEO AI один раз с `--global`.
 Без флага APM установит навыки в текущий проект. Состав зависит от версии пакета.
-В CEO AI v0.10.6 пять навыков. В старых выпусках может быть только CEO.
+В стабильной версии v0.10.6 пять навыков. В старых пакетах APM может быть
+только CEO. В текущих исходниках добавлен шестой навык Evals. Он ещё не выпущен.
 
 Если APM уже установлен, отправьте агенту такой запрос.
 
@@ -42,7 +44,8 @@ See [commands and checks](#commands-and-checks) before running APM.
 ## 简体中文
 
 **同一用户配置下的所有项目**只需用 `--global` 安装一次。去掉该参数即可仅安装到当前项目。
-技能数量取决于所选版本。CEO AI v0.10.6 包含五项技能，旧版可能只有 CEO。
+技能数量取决于所选版本。稳定版 v0.10.6 包含五项技能，旧版 APM 包可能只有 CEO。
+当前源码新增了第六项技能 Evals，尚未发布。
 
 如果已安装 Microsoft APM，请向智能体发送以下请求。
 
@@ -62,9 +65,10 @@ See [commands and checks](#commands-and-checks) before running APM.
 | Security | `ceo-ai-security` | `ceo-ai:security` |
 | Debugger | `ceo-ai-debugger` | `ceo-ai:debugger` |
 | User Review | `ceo-ai-user-review` | `ceo-ai:user-review` |
+| [Evals](EVALS.md) (unreleased) | `ceo-ai-evals` | `ceo-ai:evals` |
 
 1. Follow [release selection](../INSTALL.md#choose-and-inspect-the-release).
-   Inspect `apm.yml` and all five `.apm/skills/<name>/SKILL.md` entries at the
+   Inspect `apm.yml` and all `.apm/skills/<name>/SKILL.md` entries at the
    selected commit. Check for saved skill filters in the APM manifest.
    Never substitute a development branch or change managers silently.
 2. Check the [APM target and scope](https://microsoft.github.io/apm/consumer/choose-harnesses/).
@@ -99,13 +103,13 @@ apm install "bearatol/ceo-ai#${CEO_COMMIT:?}" --target codex --no-trust-bin
    `apm audit --ci --no-policy` from the directory containing the relevant APM
    manifest (the project or APM home). This content check skips policy discovery.
    Run required organizational checks separately. From the reviewed release
-   checkout compare all five installed directories with their expected files.
+   checkout compare every installed skill directory with its expected files.
 
 ```sh
 python3 -B scripts/apm_skills.py --installed "${SKILLS_DIR:?}"
 ```
 
-6. Open a new chat. Check discovery by the five APM names above. In Codex,
+6. Open a new chat. Verify each APM name from the selected commit. In Codex,
    try `$ceo-ai` or `$ceo-ai-writer`. For a global install, check another
    project in the same profile. Report file verification and host discovery
    separately. Skills are available on demand. No automatic agent registration,
@@ -122,9 +126,14 @@ reviewed `scripts/install.py check-package --project /absolute/root --host codex
 with the actual project or home and host. This only checks the installed files
 against their own manifest. Separately compare the complete installed tree,
 including that manifest, byte for byte with `.apm/skills/ceo-ai` at the reviewed
-installed commit. Reject extra files and links. Check all four new destinations
-are absent before upgrading. Keep local edits, unrelated skills and other dependencies.
-Stop on discrepancies. A frozen lockfile alone cannot protect local edits.
+installed commit. Reject extra files and links.
+
+Compare the installed and target skill lists before upgrading. Each new destination
+must be absent, including links. A core-only install adds four destinations
+when upgrading to v0.10.6 or five when moving to this checkout. From v0.10.6
+to this checkout, check the one new destination, `ceo-ai-evals`. Preserve local
+edits, unrelated skills and other dependencies. Stop on discrepancies.
+A frozen lockfile alone cannot protect local edits.
 
 For an approved update repeat the install with the new reviewed commit, then
 verify again. To remove the package use `apm uninstall --global bearatol/ceo-ai`
@@ -135,8 +144,9 @@ with the same manager before retrying. Never overwrite unrelated changes.
 
 ## What was tested
 
-Local packages with APM 0.35.0 on macOS, disposable home and project directories,
-Codex, Claude Code and Cursor targets. Checks covered both scopes, all five
+These checks predate Evals. Local tests used APM 0.35.0 on macOS, disposable
+home and project directories, and Codex, Claude Code and Cursor targets.
+Checks covered both scopes, all five
 skill trees, audit, detection of local changes and removal. A Codex fixture
 also exercised an upgrade from one skill to five. Codex CLI 0.172.0 discovered
 all five skills in two projects after one global install and only in the target

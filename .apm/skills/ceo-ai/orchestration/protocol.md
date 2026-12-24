@@ -20,7 +20,9 @@ packets, or dispatch apply only when the work needs delegation. Routine advice
 or reversible work may use the lead alone within its permissions.
 
 1. Query compact catalog metadata and read the current project state.
-2. Define the outcome, acceptance evidence, constraints, and non-goals.
+2. Use the CEO workflow's task-specific checks. Include each assigned check
+   and the evidence it needs in the task's `acceptance_criteria`. Keep the
+   objective, constraints and non-goals explicit.
 3. Build a dependency-aware task graph.
 4. Recommend the smallest capable subagent for each task. Recommend skills as
    non-binding hints, not mandatory selections.
@@ -28,7 +30,9 @@ or reversible work may use the lead alone within its permissions.
    a soft context budget, and dispatch it through the host's native subagent
    mechanism.
 6. Track task state as `ready`, `running`, `review`, `complete`, or `blocked`.
-7. Validate every result packet, evidence item, and acceptance criterion.
+7. Match returned `evidence` to the original checks, including the integrated
+   outcome. Record gaps in `risks`. Keep evaluation verdicts separate from
+   packet `status` and mandatory review verdicts.
 8. Integrate accepted results and record task decisions.
 
 <!-- apm-only -->

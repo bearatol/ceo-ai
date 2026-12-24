@@ -23,8 +23,11 @@ An independent review can use a separate qualified native subagent. If Claude
 is unavailable, use that route within the user's authorization and actual host
 restrictions; do not require a Claude login or claim unverified tool isolation.
 
-Describe the actual check: tests for code, contradictions and unsupported claims
-for text, and alternatives and failure conditions for a decision. An independent mentor means a separate AI review
+For each new task, automatically use `ceo-ai:evals` (APM: `ceo-ai-evals`) to
+set task-specific checks before doing or delegating the work. Follow the
+[CEO workflow](references/skills/ceo.md) for trusted discovery, the core-only
+fallback and final verification. Keep a simple check internal when a short
+answer suffices. An independent mentor means a separate AI review
 context, not a human contact or a claim that model errors are independent.
 Keep simple tasks simple. Use the workflow before creating a team.
 

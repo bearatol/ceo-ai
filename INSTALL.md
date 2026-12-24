@@ -12,12 +12,11 @@ Choose an installation method, then complete the release selection below before
 running installation or update commands. Removal uses the installed manager and
 does not require looking up a new release.
 
-The current source tree builds one native plugin, `ceo-ai`, containing CEO,
-Writer, Security, Debugger and User Review. No separate skill installation
-is required for this layout. Installation does
-not authorize a scan, install Docker or enable memory. Verify that the reviewed
-snapshot has this layout; older releases may differ. Never silently substitute
-a development checkout when stable release selection fails.
+The stable v0.10.6 native plugin, `ceo-ai`, contains CEO, Writer, Security,
+Debugger and User Review. This unreleased source tree adds Evals as a sixth
+skill in the same plugin. Verify the contents of the reviewed snapshot.
+Installation does not authorize a scan, install Docker or enable memory.
+Never silently substitute a development checkout when stable release selection fails.
 
 ## Choose the installation method
 
@@ -25,7 +24,7 @@ Treat scope and skill count as separate choices. For **all projects** in a
 profile, install once at user scope. Honor a requested manager. With Microsoft
 APM use `--global` only for an authorized user-wide install. Without that flag
 the deployment belongs to one project. For Codex, the native plugin is also a
-user-level option. Never infer user-wide consent from a request for five skills.
+user-level option. Never infer user-wide consent from a request for all skills.
 If the selected release or manager cannot provide all requested skills, explain
 the gap before changing scope, switching managers or installing a partial set.
 
@@ -51,11 +50,11 @@ the gap before changing scope, switching managers or installing a partial set.
    Stop on a mismatch, even when version labels agree. Do not accept arbitrary
    hooks, commands, agent registrations, MCP servers or dependency installers.
 5. After native installation, verify the cached payload and host discovery.
-   Expected for this layout: `ceo-ai:ceo-ai`, `ceo-ai:writer`,
-   `ceo-ai:security`, `ceo-ai:debugger`, and `ceo-ai:user-review`, with no
-   native agents, hooks or MCP servers. Claude invokes
-   `/ceo-ai:ceo-ai`; in Codex select that entry from the skill picker. The package
-   root is its cached `skills/ceo-ai` directory, not the source checkout.
+   For v0.10.6 expect `ceo-ai:ceo-ai`, `ceo-ai:writer`, `ceo-ai:security`,
+   `ceo-ai:debugger` and `ceo-ai:user-review`. This checkout also includes
+   `ceo-ai:evals`. Neither layout registers native agents, hooks or MCP servers.
+   In Claude Code use `/ceo-ai:ceo-ai`. In Codex select that entry from the
+   skill picker. The package root is its cached `skills/ceo-ai` directory.
    Report package verification, host discovery and model invocation separately.
    For plugin updates/removal use the same native manager and installed scope.
    Removing a user-level plugin affects all projects using that registration;
@@ -87,15 +86,22 @@ code and checks; User Review needs access to the material under review. Their
 presence in this source tree does not establish availability in an older release
 or successful host discovery.
 
+In this checkout CEO automatically uses `ceo-ai:evals` to define success
+criteria and checks before work begins. It uses the host model and existing
+permissions.
+
 Video editing is available through the standalone [Video Editor AI plugin](https://github.com/bearatol/video-editor-ai).
 
 Each skill resolves resources from its own directory inside the installed package.
-Verify all five directories for this layout against the reviewed payload.
-The local Python installer provides CEO alone. The full APM package provides
-five skills with [APM-specific names](docs/APM.md#commands-and-checks). See
+Verify every skill directory against the reviewed payload.
+The local Python installer provides CEO alone. In this checkout CEO includes
+a basic inline check when the separate Evals skill is unavailable.
+The full APM package uses [APM-specific names](docs/APM.md#commands-and-checks)
+for five skills in v0.10.6 and six in this checkout. See
 [Writer](docs/WRITER.md), [Security](docs/SECURITY_SCANNING.md),
 [optional skill-package scan setup](docs/DOCKER_SCAN.md),
-[Debugger](docs/DEBUGGER.md) and [User Review](docs/USER_REVIEW.md).
+[Debugger](docs/DEBUGGER.md), [User Review](docs/USER_REVIEW.md) and
+[Evals](docs/EVALS.md).
 
 ## Migration between installation methods
 
@@ -228,11 +234,13 @@ remain to keep concurrent operations serialized.
 
 Use [the APM guide](docs/APM.md) when the user already uses APM or specifically
 requests it. Verify the actual skill list at the selected commit. Older APM
-packages can contain just CEO. Check each destination before writing and verify
-all requested skills afterward. Preserve APM ownership records. Before an update
-or removal, run a strict audit and verify the installed bundle. APM can write user-level state
-outside the project; obtain any required authorization for that scope. Do not
-silently install or configure APM globally.
+packages can contain just CEO. Check ownership before writing. Every newly
+added destination, including `ceo-ai-evals` when upgrading to this layout,
+must be absent. Verify all requested skills afterward. Preserve APM ownership
+records. Before an update or removal, run a strict audit and verify the
+installed bundle. APM can write user-level state outside the project. Obtain
+any required authorization for that scope. Do not silently install or configure
+APM globally.
 
 ## Delegation after installation
 

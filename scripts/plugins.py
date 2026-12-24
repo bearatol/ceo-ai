@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build or verify one CEO AI plugin with five self-contained skills and listing assets."""
+"""Build or verify the self-contained CEO AI plugin and listing assets."""
 import argparse
 import json
 import os
@@ -62,6 +62,7 @@ LEGACY_CORE_MEMORY = frozenset('skills/ceo-ai/' + name for name in APM_MEMORY_FI
 LEGACY_WRITER_MEMORY = frozenset('skills/writer/' + name for name in APM_MEMORY_FILES)
 WORKFLOW_SOURCES = {
     'debugger': frozenset({'SKILL.md'}),
+    'evals': frozenset({'SKILL.md', 'references/examples.md'}),
     'user-review': frozenset({'SKILL.md', 'references/professional-profiles.md'}),
 }
 WORKFLOW_SHARED = frozenset({'LICENSE', 'VERSION'})
