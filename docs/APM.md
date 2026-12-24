@@ -6,16 +6,16 @@
 
 **All projects in one profile** — install once with `--global`. Omit the flag for
 one project. The scope flag does not change which skills a release contains.
-Stable v0.10.6 packages five skills. Earlier APM packages may have only CEO.
-This unreleased checkout adds a sixth skill, Evals. Check the selected release
+Version 0.11.0 includes six skills. Earlier APM packages may have only CEO.
+Check the selected release
 before installing.
 
 If you already use APM, send this to your agent:
 
-> Install all five CEO AI skills for all my Codex projects with Microsoft APM
+> Install all six CEO AI skills for all my Codex projects with Microsoft APM
 > `--global`. Check the stable release, existing installations and local edits.
 > If the release has only CEO, stop and explain the native plugin option.
-> Verify all five skills and tell me how to invoke them.
+> Verify all six skills and tell me how to invoke them.
 > Follow https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md.
 
 For Claude Code or Cursor, change the app name. For one project, replace
@@ -26,15 +26,15 @@ See [commands and checks](#commands-and-checks) before running APM.
 
 **Для всех проектов одного профиля** установите CEO AI один раз с `--global`.
 Без флага APM установит навыки в текущий проект. Состав зависит от версии пакета.
-В стабильной версии v0.10.6 пять навыков. В старых пакетах APM может быть
-только CEO. В текущих исходниках добавлен шестой навык Evals. Он ещё не выпущен.
+В версии 0.11.0 шесть навыков. В старых пакетах APM может быть
+только CEO.
 
 Если APM уже установлен, отправьте агенту такой запрос.
 
-> Установи все пять навыков CEO AI для всех моих проектов в Codex через
+> Установи все шесть навыков CEO AI для всех моих проектов в Codex через
 > Microsoft APM с `--global`. Проверь стабильный релиз, прежние установки
 > и локальные правки. Если в релизе есть только CEO, остановись и расскажи
-> про установку полного плагина. Проверь все пять навыков и покажи, как их
+> про установку полного плагина. Проверь все шесть навыков и покажи, как их
 > вызвать. Следуй инструкции https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md.
 
 Для Claude Code или Cursor замените название приложения. Для одного проекта
@@ -44,14 +44,13 @@ See [commands and checks](#commands-and-checks) before running APM.
 ## 简体中文
 
 **同一用户配置下的所有项目**只需用 `--global` 安装一次。去掉该参数即可仅安装到当前项目。
-技能数量取决于所选版本。稳定版 v0.10.6 包含五项技能，旧版 APM 包可能只有 CEO。
-当前源码新增了第六项技能 Evals，尚未发布。
+技能数量取决于所选版本。v0.11.0 包含六项技能，旧版 APM 包可能只有 CEO。
 
 如果已安装 Microsoft APM，请向智能体发送以下请求。
 
-> 请使用 Microsoft APM 的 `--global` 为我的所有 Codex 项目安装 CEO AI 的五项技能。
+> 请使用 Microsoft APM 的 `--global` 为我的所有 Codex 项目安装 CEO AI 的六项技能。
 > 请检查稳定版、已有安装和本地修改。如果该版本只有 CEO，请先停下并说明原生插件方案。
-> 请验证全部五项技能并说明调用方式。遵循 https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md 中的说明。
+> 请验证全部六项技能并说明调用方式。遵循 https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md 中的说明。
 
 使用 Claude Code 或 Cursor 时，请替换应用名称。仅安装到当前项目时，把“我的所有 Codex 项目”
 改为“当前 Codex 项目”并删除 `--global`。运行前请参阅[命令和检查](#commands-and-checks)。
@@ -65,7 +64,7 @@ See [commands and checks](#commands-and-checks) before running APM.
 | Security | `ceo-ai-security` | `ceo-ai:security` |
 | Debugger | `ceo-ai-debugger` | `ceo-ai:debugger` |
 | User Review | `ceo-ai-user-review` | `ceo-ai:user-review` |
-| [Evals](EVALS.md) (unreleased) | `ceo-ai-evals` | `ceo-ai:evals` |
+| [Evals](EVALS.md) | `ceo-ai-evals` | `ceo-ai:evals` |
 
 1. Follow [release selection](../INSTALL.md#choose-and-inspect-the-release).
    Inspect `apm.yml` and all `.apm/skills/<name>/SKILL.md` entries at the
@@ -130,8 +129,8 @@ installed commit. Reject extra files and links.
 
 Compare the installed and target skill lists before upgrading. Each new destination
 must be absent, including links. A core-only install adds four destinations
-when upgrading to v0.10.6 or five when moving to this checkout. From v0.10.6
-to this checkout, check the one new destination, `ceo-ai-evals`. Preserve local
+when upgrading to v0.10.6 or five when moving to v0.11.0. From v0.10.6
+to v0.11.0, check the one new destination, `ceo-ai-evals`. Preserve local
 edits, unrelated skills and other dependencies. Stop on discrepancies.
 A frozen lockfile alone cannot protect local edits.
 

@@ -6,8 +6,7 @@ Fictional skill demonstrations in [English](DIALOGUE.md) | [Русский](DIAL
 
 ## English
 
-The stable v0.10.6 native plugin `ceo-ai` contains five skills. This unreleased
-checkout adds a sixth, Evals. Check the selected release's contents before
+The v0.11.0 native plugin `ceo-ai` contains six skills. Check the selected release's contents before
 installing it in Codex or Claude Code.
 
 | Skill | Use it for | Requirements |
@@ -19,7 +18,7 @@ installing it in Codex or Claude Code.
 | `ceo-ai:user-review` | Review a flow as a tired novice and a chosen professional | Authorized access to the material; no bundled runtime |
 | `ceo-ai:evals` | Define checks before starting work | Host model and existing permissions |
 
-In this checkout CEO automatically uses [Evals](EVALS.md#english) before
+CEO automatically uses [Evals](EVALS.md#english) before
 doing or delegating work. Select it directly for a check plan alone.
 
 In Claude Code, prefix the skill name with `/`. Load a skill when its task is
@@ -56,8 +55,7 @@ Restart the conversation and select the relevant skill. Native managers use
 user-level catalog/cache state, even when Claude enables a plugin for one project.
 
 Cursor and strictly project-only installs keep using the project installer or
-[APM](APM.md#english). The Python installer provides CEO alone. In this
-checkout CEO can outline basic checks in chat without the separate skill.
+[APM](APM.md#english). The Python installer provides CEO alone. CEO can outline basic checks in chat without the separate skill.
 Check the selected APM release for the skills you need.
 CEO AI is distributed through this repository's catalog, not the
 official OpenAI or Anthropic directories.
@@ -144,8 +142,7 @@ host. Windows/Linux CI checks packaging and the project installer. See
 
 ## Русский
 
-В стабильной версии v0.10.6 нативный плагин `ceo-ai` содержит пять навыков.
-В текущих исходниках добавлен шестой навык Evals. Он ещё не выпущен.
+В нативном плагине `ceo-ai` версии 0.11.0 шесть навыков.
 Перед установкой проверь состав выбранного релиза.
 
 | Навык | Для чего | Что нужно |
@@ -157,7 +154,7 @@ host. Windows/Linux CI checks packaging and the project installer. See
 | `ceo-ai:user-review` | Проверка сценария глазами уставшего новичка и выбранного профессионала | Разрешённый доступ к материалу; без встроенной среды исполнения |
 | `ceo-ai:evals` | Определить критерии проверки до начала работы | Модель приложения и уже выданные права |
 
-В текущих исходниках CEO автоматически использует [Evals](EVALS.md#русский),
+CEO автоматически использует [Evals](EVALS.md#русский),
 прежде чем приступить к задаче или передать её исполнителю. Если нужен только
 план проверок, выбери Evals напрямую.
 
@@ -194,8 +191,7 @@ codex plugin add ceo-ai@ceo-ai-plugins
 плагин только для проекта.
 
 Для Cursor и установки строго внутри проекта остаются проектный установщик и
-[APM](APM.md#русский). Установщик на Python ставит только CEO. В текущих
-исходниках CEO может наметить простые проверки в чате без отдельного навыка.
+[APM](APM.md#русский). Установщик на Python ставит только CEO. CEO может наметить простые проверки в чате без отдельного навыка.
 Для APM проверь наличие нужных навыков в выбранном релизе.
 Плагин доступен из каталога репозитория, а не официальных каталогов OpenAI и Anthropic.
 
@@ -280,8 +276,7 @@ codex plugin add ceo-ai@ceo-ai-plugins
 
 ## 简体中文
 
-稳定版 v0.10.6 的 `ceo-ai` 原生插件包含五项技能。当前源码新增了第六项技能 Evals，
-尚未发布。安装前请核对所选版本的技能清单。
+原生插件 `ceo-ai` v0.11.0 包含六项技能。安装前请核对所选版本的技能清单。
 
 | 技能 | 用途 | 要求 |
 | --- | --- | --- |
@@ -292,7 +287,7 @@ codex plugin add ceo-ai@ceo-ai-plugins
 | `ceo-ai:user-review` | 从疲惫新手和指定专业人士的角度检查流程 | 获准访问审查材料；不捆绑运行环境 |
 | `ceo-ai:evals` | 在开始工作前明确验收标准和检查方法 | 宿主模型和现有权限 |
 
-在当前源码中，CEO 会在执行或分派任务前自动使用 [Evals](EVALS.md#简体中文)。
+CEO 会在执行或分派任务前自动使用 [Evals](EVALS.md#简体中文)。
 如果只需要检查计划，可以直接选择 Evals。
 
 Claude Code 调用时在名称前加 `/`。按任务加载相应技能。安装不会启动扫描、
@@ -317,7 +312,7 @@ codex plugin add ceo-ai@ceo-ai-plugins
 先按 [INSTALL.md](../INSTALL.md) 审查所选快照。旧发布版本可能包含更少的技能。
 安装后开启新对话。原生管理器会使用用户级目录和缓存。Cursor 可通过
 [APM](APM.md#简体中文) 安装，请检查所选版本是否包含所需技能。Python 项目安装器仅提供 CEO。
-在当前源码中，即使没有单独的 Evals 技能，CEO 也能在对话中列出基本检查项。
+即使没有单独的 Evals 技能，CEO 也能在对话中列出基本检查项。
 
 ### Security 安全审查
 

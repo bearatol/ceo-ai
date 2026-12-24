@@ -81,7 +81,7 @@ def expected(root=ROOT):
     require(set(source) == ALLOWED, 'Plugin source differs from publication allowlist')
     require(meta['version'] == (root / 'VERSION').read_text().strip(), 'Release version mismatch')
     manifest = dict(name='ceo-ai', version=meta['version'],
-                    description='Discuss decisions, challenge assumptions, and coordinate verified work.',
+                    description='Plan work with your AI assistant, edit the checks before it starts, and review the evidence for each result.',
                     author={'name': 'Mikhail Diesperov'},
                     homepage='https://bearatol.github.io/ceo-ai/',
                     repository='https://github.com/bearatol/ceo-ai', license='MIT')
@@ -97,7 +97,7 @@ def expected(root=ROOT):
     files['LICENSE'] = source['LICENSE']
     files['.claude-plugin/plugin.json'] = encode(manifest)
     files['.codex-plugin/plugin.json'] = encode(dict(manifest, skills='./skills/', interface={
-        'displayName': 'CEO AI', 'shortDescription': 'Discuss decisions and coordinate verified work.',
+        'displayName': 'CEO AI', 'shortDescription': 'Set success criteria and verify the results.',
         'developerName': 'Mikhail Diesperov', 'category': 'Productivity',
         'websiteURL': 'https://bearatol.github.io/ceo-ai/', 'brandColor': '#FF963F',
         'defaultPrompt': ['Use CEO AI to challenge my assumptions and help me choose a next step.']}))

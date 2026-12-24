@@ -1,10 +1,10 @@
-# 五个技能, 一位理发师, 几个可疑的点子
+# 六项技能, 一位理发师, 几个可疑的点子
 
 [English](DIALOGUE.md) · [Русский](DIALOGUE.ru.md) · [简体中文](DIALOGUE.zh-CN.md)
 
 **以下所有场景均为虚构教学示例.** 每段可以独立阅读, 用来展示工作方式, 并非运行记录, 实测成果, 背书或保证. 故事中的扫描, 观察和测试也都是虚构的.
 
-**目录:** [CEO](#ceo) | [Writer](#writer) | [Security](#security) | [Debugger](#debugger) | [User Review](#user-review)
+**目录:** [CEO](#ceo) | [Writer](#writer) | [Security](#security) | [Debugger](#debugger) | [User Review](#user-review) | [Evals](#evals)
 
 ## CEO
 
@@ -162,3 +162,21 @@
 ## Video Editor
 
 视频剪辑已迁移至独立插件 [Video Editor AI](https://github.com/bearatol/video-editor-ai/blob/main/EXAMPLES.md#简体中文).
+
+## Evals
+
+两次预约，导出两行，怎么还会错？
+
+**你** 帮我核对明天的预约。小安和小林各预约了一次理发，导出文件有两行。
+
+**Evals** Standard。重复记录可能掩盖漏单。E1 核对每个预约编号是否只出现一次，E2 对照日历核对时间。两项都必须通过。确认方案还是修改？
+
+**你** 还要检查同一位理发师的预约时间有没有重叠。
+
+**Evals** 新增必查项 E3，按理发师比较各次预约的起止时间。保留 E1 和 E2，增加 E3，可以吗？
+
+**你** 确认。两行都是小安上午十点的预约，编号和理发师也相同。
+
+**Evals** E1 未通过。小安出现两次，小林的预约缺失。E2 缺少日历中的原始时间。E3 未通过。两行占用了同一位理发师的同一个时段。
+
+行数对了，小林的预约却丢了。

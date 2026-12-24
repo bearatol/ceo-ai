@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.11.0 - 2026-12-24
+
+### See what CEO will check before work starts
+
+A report can list the right number of bookings and still leave a customer out.
+If one booking appears twice, the count alone will never tell you. CEO now
+uses [Evals](docs/EVALS.md) to show what it will compare, why each check
+matters and how you can change the plan.
+
+- **Quick** shows one line and proceeds. **Standard** waits for your approval
+  of the plan and numbered checks. **Deep** adds the method, evidence and
+  acceptance threshold for each check before you decide.
+- Edit the plan in plain language. For example, “Drop E3 and check for double
+  bookings instead.” New checks get new IDs. The final report uses the same
+  IDs to show what passed, what failed and where evidence is missing.
+- For a plan alone, choose `ceo-ai:evals` in the plugin or `ceo-ai-evals`
+  in Microsoft APM. Both packages now include six skills. The Python installer
+  still provides CEO alone, with basic checks built in.
+
+Update with your existing manager and scope. For APM, check saved skill
+filters and the new destination before upgrading. See [installation](INSTALL.md)
+and [the booking example](docs/DIALOGUE.md#evals).
+
 ## 0.10.6 - 2026-12-19
 
 - Ship all five skills through Microsoft APM. Install once per profile with

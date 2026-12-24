@@ -29,13 +29,12 @@ established practices and authoritative primary sources before consequential
 recommendations. It separates facts from guesses, flags missing evidence and
 respects your informed preferences. [How it checks a proposal](docs/CEO_GUIDE.md#check-the-proposal-against-the-outcome).
 
-[Five fictional skill demonstrations](docs/DIALOGUE.md).
+[Six examples from a booking app](docs/DIALOGUE.md).
 
 ## Decide how to check the result
 
-In this checkout CEO automatically uses **[Evals](docs/EVALS.md#english)**
-before work begins. No manual activation is needed. The v0.10.6 release predates
-this skill. CEO shows the level, reason and numbered checks. **Quick** takes
+CEO automatically uses **[Evals](docs/EVALS.md#english)**
+before work begins. CEO shows the level, reason and numbered checks. **Quick** takes
 one line and continues immediately. **Standard** and **Deep** wait for your
 approval of the plan and checks. Edit them by ID. The same IDs link each
 result to its evidence.
@@ -105,7 +104,7 @@ predictions. [User Review guide](docs/USER_REVIEW.md#english).
 Video editing is available separately in [Video Editor AI](https://bearatol.github.io/video-editor-ai/).
 
 For **all projects** in one profile, install once with [Microsoft APM](docs/APM.md#english) `--global`.
-The v0.10.6 plugin and APM package include five skills. Check your chosen release.
+The v0.11.0 plugin and APM package include six skills. Check your chosen release.
 The Python installer provides only CEO, which can outline basic checks in chat.
 
 ## Get started
@@ -184,7 +183,7 @@ changes, CEO can then help implement the plan and check the result.
 | --- | --- | --- |
 | Earlier core-only Codex / Claude Code plugins | Install, update, removal and skill discovery on macOS | Invocation of the new build from an installed plugin and native managers on Windows/Linux |
 | Project installer, all three tools | File lifecycle in Windows, Linux and macOS CI | Skill invocation in the apps |
-| APM 0.35.0 | Five skills, project and user scope, macOS | GitHub download and host invocation |
+| APM 0.35.0 / CEO AI 0.10.6 | Five skills, project and user scope, macOS | GitHub download and host invocation |
 
 The native checks used Codex CLI 0.147.0 and Claude Code 2.1.232 with the earlier
 core-only layout. Codex CLI 0.180.0 listed six skills in this checkout's local

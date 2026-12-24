@@ -6,7 +6,7 @@ Installed as a plugin? Use the plugin guide for invocation, updates, removal and
 
 [Codex / Claude Code plugins](PLUGINS.md#english)
 
-The CEO AI 0.10.6 [APM package](APM.md#english) includes five skills. Check the package version and any saved skill filters. Use `--global` once for all projects in one profile.
+The CEO AI 0.11.0 [APM package](APM.md#english) includes six skills. Check the package version and any saved skill filters. Use `--global` once for all projects in one profile.
 
 [English](HELP.md) · [Русский](HELP.ru.md) · [简体中文](HELP.zh-CN.md)
 
@@ -15,8 +15,7 @@ do the checks; no terminal commands are needed from you.
 
 ## I can't find Evals
 
-[Evals](EVALS.md#english) is the sixth skill in this unreleased checkout.
-It isn't in v0.10.6. If your installation includes Evals, CEO plans checks
+[Evals](EVALS.md#english) is included in v0.11.0. With Evals installed, CEO plans checks
 automatically before starting work. For a separate plan, select `ceo-ai:evals`
 in the plugin or `ceo-ai-evals` in APM. The Python installer provides only CEO,
 which can suggest basic checks in chat. Planning requires no extra permissions.

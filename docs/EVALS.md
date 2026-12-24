@@ -4,7 +4,7 @@
 
 ## English
 
-**Give CEO the task as usual.** In this checkout CEO uses Evals before starting
+**Give CEO the task as usual.** CEO uses Evals before starting
 or assigning work. You see the level, reason and each numbered check with
 its pass condition and criticality. To ask for a plan alone, select
 `ceo-ai:evals` in the plugin or `ceo-ai-evals` in APM.
@@ -37,13 +37,13 @@ For example, if the row count is confirmed but the IDs are hidden, the ID
 check is `NOT_VERIFIED` and the overall result is `PARTIAL`. Wait for the IDs
 before accepting the export.
 
-The v0.10.6 release predates Evals. In this checkout, if the host cannot
+If the host cannot
 identify a trusted companion, CEO uses a basic inline check. This also covers
 the CEO-only Python installer. Planning grants no extra permissions.
 
 ## Русский
 
-**Поставьте задачу CEO как обычно.** В этой версии исходников CEO сам подключает
+**Поставьте задачу CEO как обычно.** CEO сам подключает
 Evals до начала работы или передачи задачи исполнителю. Вы увидите уровень,
 причину выбора, номер, условие успеха и важность каждой проверки. Если нужен
 только план проверок, выберите `ceo-ai:evals` в плагине или `ceo-ai-evals` в APM.
@@ -76,13 +76,13 @@ CEO покажет обновлённый список и на уровнях St
 нет ни по одному требованию, общий итог — `NOT_VERIFIED`. Для `PASS` нужны
 подтверждения по всем обязательным требованиям.
 
-В релизе 0.10.6 отдельного навыка Evals ещё нет. В текущих исходниках CEO
+CEO
 сам намечает базовые проверки, если приложение не может подтвердить источник
 Evals или установлен только CEO через Python. План проверок не даёт новых прав.
 
 ## 简体中文
 
-**像平时一样把任务交给 CEO。** 在当前源码中，CEO 会在执行或分派任务前自动调用 Evals，
+**像平时一样把任务交给 CEO。** CEO 会在执行或分派任务前自动调用 Evals，
 列出检查级别、选择理由，以及每项检查的编号、通过条件和重要程度。只需要检查方案时，
 在插件中选择 `ceo-ai:evals`，使用 APM 时选择 `ceo-ai-evals`。
 
@@ -108,5 +108,5 @@ CEO 会展示更新后的清单，在 Standard 和 Deep 级别等待您重新确
 例如，行数已确认，但订单编号被隐藏，则编号检查为 `NOT_VERIFIED`，整体为 `PARTIAL`。
 应在核对编号后再验收。
 
-v0.10.6 发布版尚未包含 Evals。在当前源码中，如果无法确认 Evals 来自可信的同一安装包，
+如果无法确认 Evals 来自可信的同一安装包，
 或使用 Python 仅安装了 CEO，CEO 会直接制定基本检查。检查方案不会授予额外权限。

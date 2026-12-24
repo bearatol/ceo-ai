@@ -7,9 +7,9 @@ The main skill lives at `.apm/skills/ceo-ai/`. Its entry
 contains their relative paths along with four role prompts, the protocol and the
 packet tool. Those internal IDs are not additional native skill registrations.
 APM discovers this layout through `apm.yml`. `scripts/plugins.py` produces the
-committed `plugins/ceo-ai` package for both native plugin managers. Stable
-v0.10.6 contains `skills/ceo-ai/`, `skills/writer/`, `skills/security/`,
-`skills/debugger/` and `skills/user-review/`. This unreleased checkout adds
+committed `plugins/ceo-ai` package for both native plugin managers. Version
+0.11.0 contains `skills/ceo-ai/`, `skills/writer/`, `skills/security/`,
+`skills/debugger/`, `skills/user-review/` and
 `skills/evals/` under the same payload receipt. Source files for the
 additional skills live in `modules/ceo-ai-writer/`, `modules/ceo-ai-security/`,
 `modules/ceo-ai-debugger/`, `modules/ceo-ai-user-review/` and

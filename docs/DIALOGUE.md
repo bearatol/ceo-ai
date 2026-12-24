@@ -1,10 +1,10 @@
-# Five skills, one barber, several questionable ideas
+# Six skills, one barber, several questionable ideas
 
 [English](DIALOGUE.md) · [Русский](DIALOGUE.ru.md) · [简体中文](DIALOGUE.zh-CN.md)
 
 **Educational fiction applies to every scene below.** These standalone sketches show working methods, not recorded runs, measured results, endorsements or guarantees. Any scans, observations and tests inside the story are fictional.
 
-**Contents:** [CEO](#ceo) | [Writer](#writer) | [Security](#security) | [Debugger](#debugger) | [User Review](#user-review)
+**Contents:** [CEO](#ceo) | [Writer](#writer) | [Security](#security) | [Debugger](#debugger) | [User Review](#user-review) | [Evals](#evals)
 
 ## CEO
 
@@ -162,3 +162,21 @@
 ## Video Editor
 
 Video editing moved to the standalone [Video Editor AI](https://github.com/bearatol/video-editor-ai/blob/main/EXAMPLES.md#english).
+
+## Evals
+
+Two bookings in, two bookings out. What could go wrong?
+
+**You** Check tomorrow’s schedule. Anna and Ben each booked a haircut. The export has two rows.
+
+**Evals** Standard. A duplicate could hide a missing booking. E1 checks that each booking ID appears once. E2 checks the time against the calendar. Both are required. Approve or edit the plan?
+
+**You** Add a check for overlapping appointments with the same stylist.
+
+**Evals** E3 is required too. I’ll compare appointment intervals by stylist. Keep E1 and E2 and add E3?
+
+**You** Yes. The export has Anna at 10 and Anna at 10 again. Both rows have the same ID and stylist.
+
+**Evals** E1 fails. Anna appears twice and Ben is missing. E2 needs the original times. E3 fails because both rows reserve the same slot with the same stylist.
+
+The row count was right. The schedule was wrong.

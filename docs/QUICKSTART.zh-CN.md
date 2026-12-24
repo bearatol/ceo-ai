@@ -14,8 +14,7 @@
 https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md
 ```
 
-0.10.6 版插件和 APM 包包含五项技能（CEO、Writer、Security、Debugger 和 User Review）。
-当前源码新增了尚未发布的第六项技能 [Evals](EVALS.md#简体中文)。
+0.11.0 版插件和 APM 包包含六项技能（CEO、Writer、Security、Debugger、User Review 和 [Evals](EVALS.md#简体中文)）。
 请核对所选版本。本次扫描使用 CEO。Python 项目安装器仅提供 CEO。
 
 同一用户配置下的**所有项目**只需通过 [Microsoft APM](APM.md#简体中文) 加 `--global` 安装一次。

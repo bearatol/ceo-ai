@@ -1,6 +1,6 @@
 {
   "name": "ceo-ai",
-  "version": "0.10.6",
-  "description": "Discuss decisions and coordinate verified work with an AI assistant.",
+  "version": "0.11.0",
+  "description": "Plan work, agree on checks and verify results with your AI assistant.",
   "license": "MIT"
 }

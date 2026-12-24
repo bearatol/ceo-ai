@@ -12,9 +12,8 @@ Choose an installation method, then complete the release selection below before
 running installation or update commands. Removal uses the installed manager and
 does not require looking up a new release.
 
-The stable v0.10.6 native plugin, `ceo-ai`, contains CEO, Writer, Security,
-Debugger and User Review. This unreleased source tree adds Evals as a sixth
-skill in the same plugin. Verify the contents of the reviewed snapshot.
+The v0.11.0 native plugin includes CEO, Writer, Security, Debugger, User Review
+and Evals. Verify all six skills against the reviewed snapshot.
 Installation does not authorize a scan, install Docker or enable memory.
 Never silently substitute a development checkout when stable release selection fails.
 
@@ -50,9 +49,9 @@ the gap before changing scope, switching managers or installing a partial set.
    Stop on a mismatch, even when version labels agree. Do not accept arbitrary
    hooks, commands, agent registrations, MCP servers or dependency installers.
 5. After native installation, verify the cached payload and host discovery.
-   For v0.10.6 expect `ceo-ai:ceo-ai`, `ceo-ai:writer`, `ceo-ai:security`,
-   `ceo-ai:debugger` and `ceo-ai:user-review`. This checkout also includes
-   `ceo-ai:evals`. Neither layout registers native agents, hooks or MCP servers.
+   For v0.11.0 expect `ceo-ai:ceo-ai`, `ceo-ai:writer`, `ceo-ai:security`,
+   `ceo-ai:debugger`, `ceo-ai:user-review` and
+   `ceo-ai:evals`. The plugin does not register native agents, hooks or MCP servers.
    In Claude Code use `/ceo-ai:ceo-ai`. In Codex select that entry from the
    skill picker. The package root is its cached `skills/ceo-ai` directory.
    Report package verification, host discovery and model invocation separately.
@@ -86,7 +85,7 @@ code and checks; User Review needs access to the material under review. Their
 presence in this source tree does not establish availability in an older release
 or successful host discovery.
 
-In this checkout CEO automatically uses `ceo-ai:evals` to define success
+CEO automatically uses `ceo-ai:evals` to define success
 criteria and checks before work begins. It uses the host model and existing
 permissions.
 
@@ -94,10 +93,10 @@ Video editing is available through the standalone [Video Editor AI plugin](https
 
 Each skill resolves resources from its own directory inside the installed package.
 Verify every skill directory against the reviewed payload.
-The local Python installer provides CEO alone. In this checkout CEO includes
+The local Python installer provides CEO alone. CEO includes
 a basic inline check when the separate Evals skill is unavailable.
 The full APM package uses [APM-specific names](docs/APM.md#commands-and-checks)
-for five skills in v0.10.6 and six in this checkout. See
+for five skills in v0.10.6 and six in v0.11.0. See
 [Writer](docs/WRITER.md), [Security](docs/SECURITY_SCANNING.md),
 [optional skill-package scan setup](docs/DOCKER_SCAN.md),
 [Debugger](docs/DEBUGGER.md), [User Review](docs/USER_REVIEW.md) and

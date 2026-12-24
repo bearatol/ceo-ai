@@ -14,9 +14,8 @@
 https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md
 ```
 
-В плагине и пакете APM версии 0.10.6 пять навыков (CEO, Writer, Security,
-Debugger и User Review). В текущих исходниках есть шестой навык
-[Evals](EVALS.md#русский), который ещё не вышел. Проверь состав выбранного релиза.
+В плагине и пакете APM версии 0.11.0 шесть навыков (CEO, Writer, Security,
+Debugger, User Review и [Evals](EVALS.md#русский)). Проверь состав выбранного релиза.
 Для этого сканирования нужен CEO. Установщик на Python ставит только его.
 
 Для **всех проектов** одного профиля установи CEO AI один раз через [Microsoft APM](APM.md#русский)
