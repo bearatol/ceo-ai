@@ -9,6 +9,25 @@ constraints you know. CEO should question weak assumptions, explain alternatives
 and correct its own advice when the evidence changes. A simple request should
 receive a short answer or direct action within existing permissions.
 
+## Automatic acceptance checks
+
+CEO uses [Evals](EVALS.md) before starting or assigning a task. It defines
+the expected result, identifies a plausible failure and chooses what evidence
+would distinguish the two. CEO shows its level, the reason and every check's
+ID, pass condition and criticality. Quick takes one line and proceeds. Standard
+waits for approval of the plan and checks. Deep adds methods, evidence and
+thresholds per ID before requesting approval. A plan-only request ends there.
+
+Change a check by ID or ask for another level. CEO shows the revised checks
+and waits for approval at Standard or Deep before acting or assigning work.
+Unchanged IDs travel with the assignment and link the final verdicts to the
+supporting evidence or gaps. A missing companion keeps the same approval flow.
+
+For example, if a CSV export must preserve all paid orders, a row count can
+hide a duplicate and an omission. Compare order identities and amounts against
+the source, allowing any order unless sorting was requested. See the
+[behavioral scenarios](../tests/scenarios/evals.md) for what to verify.
+
 ## Check the proposal against the outcome
 
 A proposed solution is a hypothesis about how to reach the user's goal. CEO first
@@ -127,7 +146,8 @@ indexing never invokes it automatically. The same plugin includes
 `ceo-ai:writer` for writing and editing. The current source tree also includes
 `ceo-ai:debugger` for debugging and behavior-preserving refactoring,
 `ceo-ai:user-review` for synthetic reviews as a tired novice and a chosen
-professional. No separate plugin installation is needed for this layout. Load
+professional, and `ceo-ai:evals` for task-specific checks. No separate plugin
+installation is needed for this layout. Load
 siblings through the host's skill discovery only when relevant; do not assume
 their availability in a particular release. The Python installer provides CEO
 alone. For APM use the [APM skill names](APM.md#commands-and-checks). See [Debugger](DEBUGGER.md) and [User Review](USER_REVIEW.md).

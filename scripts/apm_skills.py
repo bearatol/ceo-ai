@@ -8,7 +8,7 @@ sys.dont_write_bytecode = True
 from install import package, require, safe_path, tree, write_tree
 from plugins import ROOT, expected, publication_paths
 
-COMPANIONS = ('writer', 'security', 'debugger', 'user-review')
+COMPANIONS = ('writer', 'security', 'debugger', 'user-review', 'evals')
 
 
 def companions(root):
@@ -45,7 +45,7 @@ def check(root=ROOT, *, installed=None, preflight=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--export', type=Path, help='New directory for the four generated skills')
+    mode.add_argument('--export', type=Path, help='New directory for generated companion skills')
     mode.add_argument('--preflight', type=Path, help='Skills directory for a fresh installation')
     mode.add_argument('--installed', type=Path, help='Skills directory to compare with this checkout')
     args = parser.parse_args()

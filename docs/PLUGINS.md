@@ -1,13 +1,13 @@
 # CEO AI plugin
 
-Five fictional skill demonstrations: [English](DIALOGUE.md) | [Русский](DIALOGUE.ru.md) | [简体中文](DIALOGUE.zh-CN.md).
+Fictional skill demonstrations in [English](DIALOGUE.md) | [Русский](DIALOGUE.ru.md) | [简体中文](DIALOGUE.zh-CN.md).
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文)
 
 ## English
 
-The `ceo-ai` native plugin in this source tree contains five skills. Check the
-selected release's contents before installing it in Codex or Claude Code:
+The v0.11.0 native plugin `ceo-ai` contains six skills. Check the selected release's contents before
+installing it in Codex or Claude Code.
 
 | Skill | Use it for | Requirements |
 | --- | --- | --- |
@@ -16,6 +16,10 @@ selected release's contents before installing it in Codex or Claude Code:
 | `ceo-ai:security` | Audit applications, infrastructure, AI systems and skills; bounded pentests with explicit consent | Host model and authorized tools; Docker only for optional SkillSpector skill-package scanning |
 | `ceo-ai:debugger` | Reproduce and fix bugs; refactor while preserving tested behavior | Host access to the relevant code and checks; no bundled runtime |
 | `ceo-ai:user-review` | Review a flow as a tired novice and a chosen professional | Authorized access to the material; no bundled runtime |
+| `ceo-ai:evals` | Define checks before starting work | Host model and existing permissions |
+
+CEO automatically uses [Evals](EVALS.md#english) before
+doing or delegating work. Select it directly for a check plan alone.
 
 In Claude Code, prefix the skill name with `/`. Load a skill when its task is
 needed. Installation does not run a scan or install Docker.
@@ -51,8 +55,9 @@ Restart the conversation and select the relevant skill. Native managers use
 user-level catalog/cache state, even when Claude enables a plugin for one project.
 
 Cursor and strictly project-only installs keep using the project installer or
-[APM](APM.md#english). The Python installer provides CEO alone. Check the
-selected APM release for all five skills. CEO AI is distributed through this repository's catalog, not the
+[APM](APM.md#english). The Python installer provides CEO alone. CEO can outline basic checks in chat without the separate skill.
+Check the selected APM release for the skills you need.
+CEO AI is distributed through this repository's catalog, not the
 official OpenAI or Anthropic directories.
 
 ### Security
@@ -126,7 +131,7 @@ never delete cache folders or user preferences manually. See
 
 ### What was checked
 
-Package checks cover the five skill directories, exact resource lists, shared
+Package checks cover the six skill directories, exact resource lists, shared
 files and relocation of resources. Passing those checks does not establish
 behavior quality. Native package installation and
 cached-file integrity can be checked separately from model invocation. Historical
@@ -137,8 +142,8 @@ host. Windows/Linux CI checks packaging and the project installer. See
 
 ## Русский
 
-В текущих исходниках один нативный плагин `ceo-ai` содержит пять навыков.
-Перед установкой проверь состав выбранного релиза:
+В нативном плагине `ceo-ai` версии 0.11.0 шесть навыков.
+Перед установкой проверь состав выбранного релиза.
 
 | Навык | Для чего | Что нужно |
 | --- | --- | --- |
@@ -147,6 +152,11 @@ host. Windows/Linux CI checks packaging and the project installer. See
 | `ceo-ai:security` | Аудит приложений, инфраструктуры, ИИ-систем и скиллов; согласованный пентест | Модель приложения и разрешённые инструменты; Docker только для опциональной проверки пакетов через SkillSpector |
 | `ceo-ai:debugger` | Воспроизведение и исправление ошибок; рефакторинг с сохранением проверенного поведения | Доступ приложения к нужному коду и проверкам; без встроенной среды исполнения |
 | `ceo-ai:user-review` | Проверка сценария глазами уставшего новичка и выбранного профессионала | Разрешённый доступ к материалу; без встроенной среды исполнения |
+| `ceo-ai:evals` | Определить критерии проверки до начала работы | Модель приложения и уже выданные права |
+
+CEO автоматически использует [Evals](EVALS.md#русский),
+прежде чем приступить к задаче или передать её исполнителю. Если нужен только
+план проверок, выбери Evals напрямую.
 
 В Claude Code перед именем добавь `/`. Инструкции нужного навыка загружаются по
 задаче. Установка не запускает сканирование, не ставит Docker и не включает память.
@@ -175,14 +185,14 @@ codex plugin marketplace add bearatol/ceo-ai --ref main
 codex plugin add ceo-ai@ceo-ai-plugins
 ```
 
-Сначала проверь выбранную сборку по [INSTALL.md](../INSTALL.md). Debugger и User
-Review добавлены в текущие исходники; в старом выпуске навыков может быть меньше. После
-установки начни новый чат и выбери нужный скилл. Менеджер использует пользовательский
-каталог и кэш, даже если Claude включает плагин только для проекта.
+Сначала проверь выбранную сборку по [INSTALL.md](../INSTALL.md). В старом выпуске
+навыков может быть меньше. После установки начни новый чат и выбери нужный скилл.
+Менеджер использует пользовательский каталог и кэш, даже если Claude включает
+плагин только для проекта.
 
 Для Cursor и установки строго внутри проекта остаются проектный установщик и
-[APM](APM.md#русский). Установщик на Python ставит только CEO. Для APM
-проверь наличие всех пяти навыков в выбранном релизе.
+[APM](APM.md#русский). Установщик на Python ставит только CEO. CEO может наметить простые проверки в чате без отдельного навыка.
+Для APM проверь наличие нужных навыков в выбранном релизе.
 Плагин доступен из каталога репозитория, а не официальных каталогов OpenAI и Anthropic.
 
 ### Security: безопасность
@@ -257,7 +267,7 @@ codex plugin add ceo-ai@ceo-ai-plugins
 
 ### Что проверено
 
-Проверки пакета охватывают состав пяти навыков, общие файлы и перенос ресурсов.
+Проверки пакета охватывают состав шести навыков, общие файлы и перенос ресурсов.
 Их успешное прохождение не доказывает качество поведения модели.
 Установка пакета, обнаружение навыков и ответ модели проверяются отдельно.
 Прежние проверки Codex CLI 0.147.0 и Claude Code 2.1.232 на macOS относились к
@@ -266,7 +276,7 @@ codex plugin add ceo-ai@ceo-ai-plugins
 
 ## 简体中文
 
-当前源码中的一个 `ceo-ai` 原生插件包含五个技能。安装前请核对所选发布版本：
+原生插件 `ceo-ai` v0.11.0 包含六项技能。安装前请核对所选版本的技能清单。
 
 | 技能 | 用途 | 要求 |
 | --- | --- | --- |
@@ -275,6 +285,10 @@ codex plugin add ceo-ai@ceo-ai-plugins
 | `ceo-ai:security` | 审查应用、基础设施、AI 系统和技能；经明确同意的有限渗透测试 | 宿主模型及获准工具；仅可选 SkillSpector 技能包扫描需要 Docker |
 | `ceo-ai:debugger` | 复现并修复问题；保持已测试行为的重构 | 宿主可访问相关代码与检查；不捆绑运行环境 |
 | `ceo-ai:user-review` | 从疲惫新手和指定专业人士的角度检查流程 | 获准访问审查材料；不捆绑运行环境 |
+| `ceo-ai:evals` | 在开始工作前明确验收标准和检查方法 | 宿主模型和现有权限 |
+
+CEO 会在执行或分派任务前自动使用 [Evals](EVALS.md#简体中文)。
+如果只需要检查计划，可以直接选择 Evals。
 
 Claude Code 调用时在名称前加 `/`。按任务加载相应技能。安装不会启动扫描、
 安装 Docker 或开启记忆，也不会注册代理、hooks、MCP 服务或新增权限。
@@ -297,7 +311,8 @@ codex plugin add ceo-ai@ceo-ai-plugins
 
 先按 [INSTALL.md](../INSTALL.md) 审查所选快照。旧发布版本可能包含更少的技能。
 安装后开启新对话。原生管理器会使用用户级目录和缓存。Cursor 可通过
-[APM](APM.md#简体中文) 安装，请检查所选版本是否包含五项技能。Python 项目安装器仅提供 CEO。
+[APM](APM.md#简体中文) 安装，请检查所选版本是否包含所需技能。Python 项目安装器仅提供 CEO。
+即使没有单独的 Evals 技能，CEO 也能在对话中列出基本检查项。
 
 ### Security 安全审查
 
@@ -343,7 +358,7 @@ Claude Code 使用 `claude plugin marketplace update ceo-ai-plugins` 和
 
 ### 验证范围
 
-打包检查覆盖五个技能、文件完整性和资源迁移，不证明模型行为的质量。
+打包检查覆盖六项技能、文件完整性和资源迁移，不证明模型行为的质量。
 安装、技能发现与模型调用是
 不同的检查；旧主技能的宿主测试不能证明新布局在所有平台均可使用。
 [开发说明](DEVELOPMENT.md)。

@@ -7,13 +7,15 @@ The main skill lives at `.apm/skills/ceo-ai/`. Its entry
 contains their relative paths along with four role prompts, the protocol and the
 packet tool. Those internal IDs are not additional native skill registrations.
 APM discovers this layout through `apm.yml`. `scripts/plugins.py` produces the
-committed `plugins/ceo-ai` package for both native plugin managers. It contains
-`skills/ceo-ai/`, `skills/writer/`, `skills/security/`, `skills/debugger/` and
-`skills/user-review/` with a shared payload receipt. Source files for the
+committed `plugins/ceo-ai` package for both native plugin managers. Version
+0.11.0 contains `skills/ceo-ai/`, `skills/writer/`, `skills/security/`,
+`skills/debugger/`, `skills/user-review/` and
+`skills/evals/` under the same payload receipt. Source files for the
 additional skills live in `modules/ceo-ai-writer/`, `modules/ceo-ai-security/`,
-`modules/ceo-ai-debugger/`, and `modules/ceo-ai-user-review/`. Each generated skill
-has its required shared resources, copied from the canonical core files, including
-`LICENSE` and `VERSION`. Debugger and User Review add instructions, not runtime
+`modules/ceo-ai-debugger/`, `modules/ceo-ai-user-review/` and
+`modules/ceo-ai-evals/`. The builder copies shared resources from the core,
+including `LICENSE` and `VERSION` (packaged as `VERSION.md` in the plugin).
+Debugger, User Review and Evals require no new runtime
 dependencies or extra host permissions. Security adds target-specific audit and
 consent instructions; Docker is required only for its optional SkillSpector
 skill-package scan. Edit canonical sources only; the doctor rejects generated drift.
@@ -56,25 +58,27 @@ Machine-facing instructions stay in English. Keep the English, Russian and
 Simplified Chinese README and help guides aligned; see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 `package.py` builds only the core APM bundle. `plugins.py` builds and checks one
-native plugin with five skill directories. To add the reviewed directories to
+native plugin with six skill directories. To add the reviewed directories to
 an intact generated package, use `python3 -B scripts/plugins.py --write
 --allow-layout-change`. The flag permits additions, the complete known
 `skills/security-scan/` to `skills/security/` migration, and historical core
 adapter removal, never arbitrary deletion or adoption of edited files. The
 rename rejects incomplete/extra legacy files or a colliding new skill directory.
 Both receipt verification and staged promotion/rollback remain mandatory. The
-Python project installer still installs only the core entry.
+Python project installer still installs only the core entry. In this checkout
+CEO can perform a basic inline evaluation when Evals is unavailable.
 
-The full APM distribution adds four prefixed skill directories. Generate them
-from the same allowlisted sources with `python3 -B scripts/apm_skills.py --export
+The full APM distribution adds five prefixed skill directories, including
+`ceo-ai-evals`. Generate them from the same allowlisted sources with
+`python3 -B scripts/apm_skills.py --export
 /absolute/new-directory`. Use a new directory under a trusted, link-free path.
-Review the differences before copying the four directories into `.apm/skills/`.
+Review the differences before copying the five directories into `.apm/skills/`.
 Preserve existing changes. Run `python3 -B scripts/check.py` to compare the
 entire APM tree with the core and the generated companions. Test the installed
 files as described in [APM](APM.md#commands-and-checks).
 
-Debugger and User Review are source-tree additions. Packaging checks verify
-declared files and resource paths; scenario evaluation checks whether responses
+Packaging checks verify declared files and resource paths.
+Scenario evaluation checks whether responses
 meet their contracts. Neither is evidence that a host discovers or invokes the
 new skills. Record installation, discovery, model behavior and scenario results
 separately; do not extend historical core-only host checks to this layout.
@@ -134,6 +138,7 @@ Use the latest commit's run for release acceptance.
 
 - [Native plugins, migration and actual host verification](PLUGINS.md)
 - [CEO behavior and evidence](CEO_GUIDE.md)
+- [Evals and acceptance criteria](EVALS.md)
 - [Debugger: bug fixes and behavior-preserving refactoring](DEBUGGER.md)
 - [User Review: synthetic novice and professional perspectives](USER_REVIEW.md)
 - [Security scanning and optional engine boundaries](SECURITY_SCANNING.md)

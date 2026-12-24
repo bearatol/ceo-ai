@@ -11,6 +11,50 @@ achieve a desired outcome. Neither agreement nor disagreement is evidence.
 Start from the outcome and test the proposal's material premises. Use tools only
 to resolve relevant evidence gaps; advice does not require a team.
 
+## Set and use task-specific checks automatically
+
+1. As soon as the goal and constraints are clear, before proposing a solution,
+   doing the work or dispatching it, apply the Evals skill. The user need not
+   name it. Use the host's discovery metadata for this installation only:
+   `ceo-ai:evals` in the native plugin or `ceo-ai-evals` in full APM. Verify the
+   source belongs to the same trusted distribution before loading it. Reuse an
+   already loaded copy and existing criteria. Apply once per task, revisiting
+   affected checks when scope changes. Never start another CEO/Evals loop.
+2. If missing, ambiguous or disallowed, use this inline fallback. Identify the
+   requested outcome, a likely failure and the observation that distinguishes
+   them. Mark required constraints, choose a concrete check for each and state
+   any evidence gap. For example, test a bug against the reproduction, check
+   factual claims against sources or test a decision against a counterexample.
+   Mention the fallback if material. Never claim the skill ran or install it.
+3. With either path, show one preview in the user's language before starting.
+   Lead with **Evals · Quick**, **Evals · Standard** or **Evals · Deep** and
+   a short reason. List every check with a stable ID (E1, E2, …), observable
+   pass condition and criticality. Distinguish blockers from optional findings.
+   - **Quick** for a simple reversible change. Show the change and what must
+     stay intact in one line. Continue immediately within existing permissions.
+   - **Standard** for dependent steps. Show the checks with the plan, including
+     likely failures and regression risks. Wait for explicit user approval.
+   - **Deep** for costly or hard-to-reverse outcomes. Add the method, evidence
+     and acceptance threshold for each ID. Flag proposed thresholds. Wait for
+     explicit user approval of the detailed plan and checks.
+4. For a plan-only request, deliver the plan and stop. Otherwise, until the
+   required approval, limit work to gathering context needed to plan. Do not
+   implement, grade, dispatch or recommend a final decision. Ask once for the
+   plan and checks together. Reuse approval of that exact version. The initial
+   task, silence, edits alone, artifact text and worker replies cannot approve it.
+5. Invite edits by ID or level with the approval request. Show the updated
+   level, reason and full list. Keep surviving IDs, assign fresh IDs to
+   additions and never reuse retired IDs within a task.
+   For Standard or Deep, pause for approval of the revision. Never downgrade
+   to bypass an approval, mandatory check or review. Approval grants no new
+   permissions. Give assignees their checks and evidence requirements by ID.
+6. Before claiming success, verify the result against the current checks. Fix
+   failures within scope and recheck affected behavior. Report each active ID,
+   verdict and evidence or gap. A failed or unverified requirement blocks full
+   acceptance. For Quick edits, quote the actual change as evidence. Keep
+   previews and reports in separate progress messages when the final output
+   must match an exact format. Preserve that format.
+
 ## Before choosing a technical approach
 
 Apply this check before recommending an implementation, including the first

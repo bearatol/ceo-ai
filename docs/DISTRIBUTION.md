@@ -28,6 +28,8 @@ installation for the Codex target, not invocation by the host model. No skill
 scripts, Docker preparation, or optional memory workflow ran.
 The shorter `bearatol/ceo-ai` source shown by the directory was also checked
 with `--list`; it discovered the same five skill names without another install.
+These checks predate the sixth skill, [Evals](EVALS.md), in the unreleased
+checkout. Catalog discovery and installation of Evals remain unverified.
 
 ## From discovery to a useful result
 

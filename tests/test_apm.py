@@ -74,7 +74,8 @@ class ApmTests(unittest.TestCase):
                 check()
                 apm('audit','--ci','--no-policy')
                 installed=project/skills/'ceo-ai'
-                expected = {'ceo-ai', 'ceo-ai-security', 'ceo-ai-writer', 'ceo-ai-debugger', 'ceo-ai-user-review'}
+                expected = {'ceo-ai', 'ceo-ai-security', 'ceo-ai-writer', 'ceo-ai-debugger',
+                            'ceo-ai-user-review', 'ceo-ai-evals'}
                 actual = {p.parent.name for p in (project / skills).glob('*/SKILL.md')}
                 self.assertEqual(actual, expected | {'unrelated'})
                 subprocess.run([sys.executable, '-B', str(ROOT/'scripts/apm_skills.py'),

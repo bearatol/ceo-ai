@@ -6,11 +6,18 @@
 
 [Codex / Claude Code plugins](PLUGINS.md#简体中文)
 
-CEO AI 0.10.6 的 [APM 包](APM.md#简体中文) 包含五项技能。如果只看到 CEO，请检查版本和技能筛选设置。使用 `--global` 一次即可安装到该用户配置下的所有项目。
+CEO AI 0.11.0 的 [APM 包](APM.md#简体中文) 包含六项技能。如果只看到 CEO，请检查版本和技能筛选设置。使用 `--global` 一次即可安装到该用户配置下的所有项目。
 
 [English](HELP.md) · [Русский](HELP.ru.md) · [简体中文](HELP.zh-CN.md)
 
 找到与你遇到的情况相符的部分。可以让智能体执行检查，无需自己输入终端命令。
+
+## 找不到 Evals
+
+[Evals](EVALS.md#简体中文) 随 0.11.0 版一起发布。
+如果已安装 Evals，CEO 会在开始工作前自动制定检查计划。如果只想获取计划，
+请在插件中选择 `ceo-ai:evals`，或在 APM 中选择 `ceo-ai-evals`。
+Python 项目安装器只提供 CEO，仍可在对话中列出基本检查项。制定计划无需额外权限。
 
 ## 找不到技能
 

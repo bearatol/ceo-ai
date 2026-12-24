@@ -28,7 +28,19 @@ CEO 将提出的方案视为实现目标的一项假设。它检查关键前提�
 它区分事实与推测，说明证据缺口，尊重用户知情后的偏好。
 [如何检验方案](docs/CEO_GUIDE.md#check-the-proposal-against-the-outcome)。
 
-[五个虚构技能示例](docs/DIALOGUE.zh-CN.md).
+[六个预约应用示例](docs/DIALOGUE.zh-CN.md).
+
+## 先确定如何验收
+
+CEO 会在开始工作前自动调用 **[Evals](docs/EVALS.md#简体中文)**，
+无需手动开启。CEO 会列出检查级别、选择理由和带编号的检查项。
+**Quick** 用一行说明后直接继续。**Standard** 和 **Deep** 会等您确认计划和检查项后再执行。
+您可以按编号修改检查项，最终报告会按相同编号列出结果和证据。
+
+如果只需要检查计划，在插件中选择 `ceo-ai:evals`，或在 APM 中选择 `ceo-ai-evals`。
+
+> 请为 CSV 导出制定检查计划。从 100 笔订单中筛选出 12 笔后，文件中应只有这 12 笔，
+> 每笔只出现一次。请说明要比对哪些内容。不要做任何修改。
 
 ## 索引时进行安全检查
 
@@ -74,7 +86,8 @@ Windows 扫描拒绝网络驱动器、重解析点和包别名。参见 [Windows
 视频剪辑由独立插件 [Video Editor AI](https://bearatol.github.io/video-editor-ai/) 提供。
 
 同一用户配置下的**所有项目**只需通过 [Microsoft APM](docs/APM.md#简体中文) 加 `--global` 安装一次。
-CEO AI 0.10.6 包含五项 APM 技能，请先核对所选版本。Python 项目安装器仅提供 CEO。
+0.11.0 版插件和 APM 包均含六项技能，请先核对所选版本。
+Python 项目安装器只提供 CEO，仍可在对话中列出基本检查项。
 
 ## 开始使用
 
@@ -148,12 +161,12 @@ npx skills add bearatol/ceo-ai
 
 | 安装方式 | 已验证 | 尚未验证 |
 | --- | --- | --- |
-| 旧版仅含核心技能的 Codex / Claude Code 插件 | macOS 上的安装、更新、卸载和技能发现 | 五技能布局的发现与模型调用；Windows/Linux 原生管理器 |
+| 旧版仅含核心技能的 Codex / Claude Code 插件 | macOS 上的安装、更新、卸载和技能发现 | 从已安装的插件调用新版技能、Windows/Linux 原生管理器 |
 | 项目安装程序，三种应用 | Windows、Linux 和 macOS CI 中的文件生命周期 | 应用内技能调用 |
-| APM 0.35.0 | macOS 上的五项技能，项目级及用户级安装 | GitHub 下载及应用内调用 |
+| APM 0.35.0 / CEO AI 0.10.6 | macOS 上的五项技能，项目级及用户级安装 | GitHub 下载及应用内调用 |
 
 旧版仅含核心技能的插件使用 Codex CLI 0.147.0 和 Claude Code 2.1.232 检查。
-这些结果不能证明当前源码中五个技能的发现与模型行为。
+Codex CLI 0.180.0 在本地插件目录和放入 APM 技能文件的测试项目中都发现了六项技能。
 [验证结果与限制](docs/PLUGINS.md#验证范围) ·
 [自动检查](https://github.com/bearatol/ceo-ai/actions/workflows/checks.yml)。
 

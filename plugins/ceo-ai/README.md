@@ -3,7 +3,9 @@
 CEO AI helps you discuss an idea, choose a decision and carry the work to a
 verified result. It checks how a proposal serves your goal, compares options,
 names assumptions and coordinates agreed work and review. The plugin contains
-five skills. Load the one that fits the task:
+six skills. CEO uses Evals to show the level, reason and numbered checks.
+Quick takes one line and continues. Standard and Deep wait for your approval
+of the plan and checks. Edit checks by ID or choose any skill directly.
 
 | Skill | Use it for |
 | --- | --- |
@@ -12,6 +14,7 @@ five skills. Load the one that fits the task:
 | `security` | Audit code, applications, APIs, infrastructure, AI systems and skills; bounded tests only with your informed consent |
 | `debugger` | Reproduce and fix bugs from evidence; refactor while preserving tested behavior |
 | `user-review` | Review a text, site or flow as a tired novice and a chosen professional |
+| `evals` | Turn a task into concrete checks, challenge the checks and assess the evidence |
 
 The plugin uses your Claude app. It needs no CEO AI account, API key or
 separate service.
@@ -31,10 +34,11 @@ Start a new conversation, then select the skill you need.
 
 - CEO: "Compare these two proposals against my budget and timeline. What would change your recommendation?"
 - Writer: "Turn these notes into a customer update. Use the tone of the sample I provided here."
+- Evals: "How will we know the export works? Include a case where the file looks right but loses a row."
 
 ## What the plugin contains and runs
 
-The plugin contains five skills with Markdown instructions, JSON schemas and
+The plugin contains six skills with Markdown instructions, JSON schemas and
 templates. It contains no executable scripts. Installation runs nothing and
 grants no extra permissions.
 

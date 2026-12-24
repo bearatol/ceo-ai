@@ -1,7 +1,7 @@
 {
   "name": "ceo-ai",
-  "version": "0.10.6",
-  "description": "Discuss decisions, challenge assumptions, and coordinate verified work.",
+  "version": "0.11.0",
+  "description": "Plan work with your AI assistant, edit the checks before it starts, and review the evidence for each result.",
   "author": {
     "name": "Mikhail Diesperov"
   },

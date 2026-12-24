@@ -15,18 +15,28 @@ from install import hashes, package, tree
 
 
 class PluginTests(unittest.TestCase):
-    def test_one_plugin_exposes_five_skills(self):
+    def test_one_plugin_exposes_six_skills(self):
         files = plugins.expected(ROOT)
         self.assertEqual({n for n in files if n.endswith('/SKILL.md')}, {
             'skills/ceo-ai/SKILL.md', 'skills/writer/SKILL.md', 'skills/security/SKILL.md',
-            'skills/debugger/SKILL.md', 'skills/user-review/SKILL.md'})
+            'skills/debugger/SKILL.md', 'skills/user-review/SKILL.md', 'skills/evals/SKILL.md'})
         self.assertIn(b'name: writer\n', files['skills/writer/SKILL.md'])
         self.assertIn(b'name: security\n', files['skills/security/SKILL.md'])
         self.assertFalse([name for name in files if name.endswith(('.py', '.sh', '.profile'))])
 
+    def test_ceo_companion_names_resolve_in_both_distributions(self):
+        files = plugins.expected(ROOT)
+        native = {path.split('/')[1] for path in files if path.endswith('/SKILL.md')}
+        apm = {path.parent.name for path in (ROOT / '.apm/skills').glob('*/SKILL.md')}
+        for entry in (files['skills/ceo-ai/SKILL.md'].decode(),
+                      (ROOT / '.apm/skills/ceo-ai/SKILL.md').read_text(encoding='utf-8')):
+            self.assertEqual(set(re.findall(r'`ceo-ai:([a-z-]+)`', entry)), native - {'ceo-ai'})
+            self.assertEqual(set(re.findall(r'`(ceo-ai-[a-z-]+)`', entry)), apm - {'ceo-ai'})
+
     def test_new_workflows_are_self_contained_after_cache_relocation(self):
         files = plugins.expected(ROOT)
         resources = {
+            'evals': {'SKILL.md', 'LICENSE', 'VERSION.md', 'references/examples.md'},
             'debugger': {'SKILL.md', 'LICENSE', 'VERSION.md'},
             'user-review': {'SKILL.md', 'LICENSE', 'VERSION.md',
                             'references/professional-profiles.md'},
@@ -56,7 +66,7 @@ class PluginTests(unittest.TestCase):
                         self.assertTrue(resource.is_file(), str(resource))
 
     def test_new_workflows_reject_extra_or_missing_source_files(self):
-        for skill in ('debugger', 'user-review'):
+        for skill in ('debugger', 'user-review', 'evals'):
             for mutation in ('extra', 'missing'):
                 with self.subTest(skill=skill, mutation=mutation), tempfile.TemporaryDirectory() as folder:
                     root = Path(folder).resolve()
@@ -77,7 +87,7 @@ class PluginTests(unittest.TestCase):
             files = plugins.expected(ROOT)
             old = {name: data for name, data in files.items()
                    if name != 'payload.json' and not name.startswith(
-                       ('skills/debugger/', 'skills/user-review/'))}
+                       ('skills/debugger/', 'skills/user-review/', 'skills/evals/'))}
             old['payload.json'] = plugins.encode(dict(name='ceo-ai-plugin', schema_version=1,
                 version='0.8.0', files=hashes(old)))
             for name, data in old.items():
@@ -349,9 +359,10 @@ class PluginTests(unittest.TestCase):
         files = plugins.expected(ROOT)
         self.assertFalse([name for name in files if name.endswith('/VERSION')])
         self.assertEqual({name for name in files if name.endswith('/VERSION.md')},
-                         {name + '.md' for name in plugins.LEGACY_VERSIONS})
+                         {name + '.md' for name in plugins.LEGACY_VERSIONS} | {'skills/evals/VERSION.md'})
         old = {(name[:-3] if name.endswith('/VERSION.md') else name): data
-               for name, data in files.items() if name != 'payload.json'}
+               for name, data in files.items()
+               if name != 'payload.json' and not name.startswith('skills/evals/')}
         for extra in (False, True):
             with self.subTest(extra=extra), tempfile.TemporaryDirectory() as folder:
                 target = Path(folder).resolve() / 'package'
