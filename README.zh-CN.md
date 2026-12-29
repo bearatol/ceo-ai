@@ -1,34 +1,43 @@
 # CEO AI
 
-写作可选择插件内的 **`ceo-ai:writer`**，使用你的风格和普通键盘标点。
-不需要 Docker，持久偏好需要单独启用。[安装与使用](docs/WRITER.md#简体中文)。
-
-<a href="https://bearatol.github.io/ceo-ai/zh/"><img src="docs/assets/ceo-ai-banner.png" alt="CEO AI：讨论决策，协调工作" width="1280"></a>
-
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-[![skills.sh 上的 CEO AI](https://skills.sh/b/bearatol/ceo-ai)](https://skills.sh/bearatol/ceo-ai)
+**AI 说做完了。它检查了什么？**
 
-**[网站](https://bearatol.github.io/ceo-ai/zh/) · [各职业使用示例](https://bearatol.github.io/ceo-ai/zh/#cases) · [安全](https://bearatol.github.io/ceo-ai/zh/#security) · [安装](https://bearatol.github.io/ceo-ai/zh/#install) · [帮助](https://bearatol.github.io/ceo-ai/zh/#help)**
+CEO AI 是一款适用于 **Codex、Claude Code 和 Cursor** 的免费开源插件，帮你在返工前发现问题。
+说清楚想要的结果，CEO 会提出验收条件，按商定的方案执行，再逐项列出通过的检查、发现的问题和缺少的证据。
 
-网站提供使用场景和可直接发给智能体的安装消息。
+**[安装 CEO AI](https://bearatol.github.io/ceo-ai/zh/#install)** · [查看示例](https://bearatol.github.io/ceo-ai/zh/#conversation) · [选择安装方式](INSTALL.md)
 
-**不知道怎样做更合适？先和 AI CEO 商量一下。**
+### 两次预约，导出两行，为什么少了一位顾客？
 
-CEO AI 为 Codex、Claude Code 和 Cursor 提供一套工作方法，帮助你讨论想法、选择方案，
-再把任务做完。它会提出影响结果的问题，指出依据不足的假设，并说明开始前需要验证什么。
+假设小安和小林都预约了明天的服务。导出的两行却都是小安的记录。
+只核对数量看不出问题。让 CEO 逐一比对预约编号，就能在**发出排班表之前**发现漏掉了谁。
 
-CEO AI 正在积极开发中。我们持续测试这个协调任务的技能，并根据测试结果和反馈改进它。
+> 把导出文件和原始记录逐条核对。先告诉我如何找出遗漏和重复项。保留所有原始文件。
 
-比如，你想重写一个应用。CEO 会先帮你明确重写要解决的问题，与小范围修改作比较，
-再建议如何验证这个选择。决定之后，它会帮你制定计划并推进工作。
+| 遇到的问题 | CEO AI 如何帮你 |
+| --- | --- |
+| AI 直接同意重写整个应用 | 比较重写和局部修复，说明什么情况下值得投入更多时间。 |
+| 反复补充要求，来回返工 | 先约定验收条件，最后逐项核对。 |
+| 修好一个问题，另一个功能又出错 | 复现故障、验证原因，检查受影响的用户流程。 |
+| 顾客注册到一半就离开了 | 从新手和专业人士的视角找出容易让人困惑的步骤。 |
+| 文稿读起来不像你写的 | 按你的语气改写，保留事实、姓名和承诺。 |
+| 不确定能否安全地授予访问权限 | 在主动测试前厘清风险和测试范围。 |
+| 每次对话都要重新解释项目决定 | 在支持记忆的环境里，经你同意后复用已确认的模板。 |
 
-CEO 将提出的方案视为实现目标的一项假设。它检查关键前提、比较替代方案，
-并在提出重要建议前查阅适用的成熟实践和权威一手资料。
-它区分事实与推测，说明证据缺口，尊重用户知情后的偏好。
-[如何检验方案](docs/CEO_GUIDE.md#check-the-proposal-against-the-outcome)。
+### 我可以直接让 AI 自查，为什么还要装插件？
 
-[六个预约应用示例](docs/DIALOGUE.zh-CN.md).
+你可以自己写检查清单。使用 CEO AI 时，只要描述任务，CEO 就会提出检查项，提醒你容易遗漏的细节。你可以修改清单，最后按相同的条目查看哪些地方还需要你处理，省去每次重写长指令的麻烦。
+
+### 怎样控制 token 用量？
+
+CEO 根据任务难度和风险分配预算，复用仍然有效的检查结果，用到预计预算的 80% 左右时重新评估剩余工作。
+强制审查会保留。若下一步可能超出你设定的硬性上限，相关工作会暂停。
+
+在 Codex 的三项任务中，0.12.0 版 CEO 指令比 0.11.0 版**合计少用 6.3% 的 token**（从 53,213 降至 49,863）。
+每个版本每项任务回答一次，关闭工具。两版均通过相同检查。实际节省量因任务而异，费用取决于你的模型套餐。
+[实测数据和复现步骤](tests/scenarios/token-budget-results.md) · [六段示例对话](docs/DIALOGUE.zh-CN.md)
 
 ## 先确定如何验收
 
@@ -86,7 +95,7 @@ Windows 扫描拒绝网络驱动器、重解析点和包别名。参见 [Windows
 视频剪辑由独立插件 [Video Editor AI](https://bearatol.github.io/video-editor-ai/) 提供。
 
 同一用户配置下的**所有项目**只需通过 [Microsoft APM](docs/APM.md#简体中文) 加 `--global` 安装一次。
-0.11.0 版插件和 APM 包均含六项技能，请先核对所选版本。
+0.12.0 版插件和 APM 包均含六项技能，请先核对所选版本。
 Python 项目安装器只提供 CEO，仍可在对话中列出基本检查项。
 
 ## 开始使用
@@ -182,6 +191,8 @@ Codex CLI 0.180.0 在本地插件目录和放入 APM 技能文件的测试项目
 简单问题不应变成一次团队会议。如果无法启动其他 AI 助手，CEO 应明确说明，
 不能把自己再检查一遍说成独立审查。
 
+**[网站](https://bearatol.github.io/ceo-ai/zh/) · [各职业使用示例](https://bearatol.github.io/ceo-ai/zh/#cases) · [安全](https://bearatol.github.io/ceo-ai/zh/#security) · [安装](https://bearatol.github.io/ceo-ai/zh/#install) · [帮助](https://bearatol.github.io/ceo-ai/zh/#help)**
+
 ## 帮助与项目更新
 
 如果安装停止或找不到技能，请先查看[安装帮助](docs/HELP.zh-CN.md)。
@@ -202,5 +213,7 @@ CEO 不会获得额外权限，也不能替代项目要求的安全审查。
 [CEO 工作流程](docs/CEO_GUIDE.md) · [MIT 许可证](LICENSE)
 
 ## 作者
+
+[![skills.sh 上的 CEO AI](https://skills.sh/b/bearatol/ceo-ai)](https://skills.sh/bearatol/ceo-ai)
 
 [Telegram @bearatol](https://t.me/bearatol) · [LinkedIn](https://www.linkedin.com/in/mikhail-diesperov/)

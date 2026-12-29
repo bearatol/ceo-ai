@@ -30,10 +30,12 @@ repeated model calls.
 
 ## Quality-preserving budget
 
-Use a soft budget, not blind truncation. Keep high-signal facts and discard
-duplication before detail. Escalate the budget when uncertainty, safety, or
-acceptance evidence would otherwise be lost. Track useful evidence per packet,
-not token reduction alone.
+Apply the CEO workflow's adaptive budget to the whole task. In a handoff,
+carry forward the remaining allowance, units, measurement gaps, pending checks
+and user limits. Include only the evidence needed for the next decision.
+Keep active errors and source references. If critical evidence will not fit,
+tell the lead what is missing and forecast the extra cost before continuing.
+Never silently truncate a requirement or renew the allowance on handoff.
 
 ## Output contract
 

@@ -14,7 +14,7 @@ Do not install Docker or prepare the optional scanner.
 https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md
 ```
 
-The v0.11.0 plugin and APM package include six skills (CEO, Writer, Security,
+The v0.12.0 plugin and APM package include six skills (CEO, Writer, Security,
 Debugger, User Review and [Evals](EVALS.md#english)). Check the release you choose. This scan uses CEO, the only
 skill provided by the Python installer.
 

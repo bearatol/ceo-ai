@@ -6,7 +6,7 @@ Fictional skill demonstrations in [English](DIALOGUE.md) | [Русский](DIAL
 
 ## English
 
-The v0.11.0 native plugin `ceo-ai` contains six skills. Check the selected release's contents before
+The v0.12.0 native plugin `ceo-ai` contains six skills. Check the selected release's contents before
 installing it in Codex or Claude Code.
 
 | Skill | Use it for | Requirements |
@@ -142,7 +142,7 @@ host. Windows/Linux CI checks packaging and the project installer. See
 
 ## Русский
 
-В нативном плагине `ceo-ai` версии 0.11.0 шесть навыков.
+В нативном плагине `ceo-ai` версии 0.12.0 шесть навыков.
 Перед установкой проверь состав выбранного релиза.
 
 | Навык | Для чего | Что нужно |
@@ -276,7 +276,7 @@ codex plugin add ceo-ai@ceo-ai-plugins
 
 ## 简体中文
 
-原生插件 `ceo-ai` v0.11.0 包含六项技能。安装前请核对所选版本的技能清单。
+原生插件 `ceo-ai` v0.12.0 包含六项技能。安装前请核对所选版本的技能清单。
 
 | 技能 | 用途 | 要求 |
 | --- | --- | --- |

@@ -27,13 +27,17 @@ or reversible work may use the lead alone within its permissions.
 3. Build a dependency-aware task graph.
 4. Recommend the smallest capable subagent for each task. Recommend skills as
    non-binding hints, not mandatory selections.
-5. Create a minimal task packet with authoritative inputs, excluded context,
-   a soft context budget, and dispatch it through the host's native subagent
-   mechanism.
+5. Dispatch each distinct assignment once through the native host. In the
+   minimal task packet include authoritative inputs and exclusions. Put the
+   worker's allocation and units in `context_budget` and binding user limits
+   in `constraints`. Reserve integration and independent review costs first.
 6. Track task state as `ready`, `running`, `review`, `complete`, or `blocked`.
 7. Match returned `evidence` to the current checks by ID, including the
    integrated outcome. Recheck revised criteria. Record gaps in `risks`. Keep
    evaluation verdicts separate from packet `status` and mandatory reviews.
+   Reconcile usage with the lead's budget once, including retries. If the
+   host already counts workers, avoid adding their reported usage again.
+   Keep unknown usage visible. Apply the CEO workflow's budget checkpoints.
 8. Integrate accepted results and record task decisions.
 
 <!-- apm-only -->
@@ -77,6 +81,10 @@ work, and unclear ownership.
 
 A completed result must contain the outcome, artifacts, verification evidence,
 skills applied, residual risks, and any assumptions that remain unverified.
+
+For budgeted work, include available usage and its scope in `evidence`.
+Flag gaps in `risks`. If a limit blocks required work, return `blocked` with
+the remaining check and estimated extra cost in `next_action`.
 
 ## Proportional planning and independent decisions
 

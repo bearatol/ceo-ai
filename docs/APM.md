@@ -6,7 +6,7 @@
 
 **All projects in one profile** — install once with `--global`. Omit the flag for
 one project. The scope flag does not change which skills a release contains.
-Version 0.11.0 includes six skills. Earlier APM packages may have only CEO.
+Version 0.12.0 includes six skills. Earlier APM packages may have only CEO.
 Check the selected release
 before installing.
 
@@ -26,7 +26,7 @@ See [commands and checks](#commands-and-checks) before running APM.
 
 **Для всех проектов одного профиля** установите CEO AI один раз с `--global`.
 Без флага APM установит навыки в текущий проект. Состав зависит от версии пакета.
-В версии 0.11.0 шесть навыков. В старых пакетах APM может быть
+В версии 0.12.0 шесть навыков. В старых пакетах APM может быть
 только CEO.
 
 Если APM уже установлен, отправьте агенту такой запрос.
@@ -44,7 +44,7 @@ See [commands and checks](#commands-and-checks) before running APM.
 ## 简体中文
 
 **同一用户配置下的所有项目**只需用 `--global` 安装一次。去掉该参数即可仅安装到当前项目。
-技能数量取决于所选版本。v0.11.0 包含六项技能，旧版 APM 包可能只有 CEO。
+技能数量取决于所选版本。v0.12.0 包含六项技能，旧版 APM 包可能只有 CEO。
 
 如果已安装 Microsoft APM，请向智能体发送以下请求。
 
