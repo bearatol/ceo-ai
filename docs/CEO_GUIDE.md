@@ -67,6 +67,25 @@ Code, identifiers, URLs and exact quotations retain their meaning and spelling.
 See the [synthetic conversation scenarios](../tests/scenarios/conversation-style.md)
 for the acceptance cases and their limits.
 
+## Adaptive token budget
+
+CEO plans the work and its checks together. A simple correction can take one
+pass and a check. A change across modules needs integration evidence. A risky
+decision also needs room for recovery checks and independent review. Worker
+calls and retries count toward the same plan.
+
+Around 80% of the estimate, or sooner if the remaining work would exceed it,
+CEO revisits the forecast. It can reuse a verified result while the relevant
+inputs, environment and criteria still match. If the estimate runs out, CEO
+explains the outstanding work and gives a revised estimate. A hard user limit
+blocks actions that might cross it, even when a required check is pending.
+In that case the result remains incomplete.
+
+This is a workflow instruction. Enforcement and usage counters depend on the
+host. When counters are missing, CEO labels estimates or tracks work units
+and reports token usage as unknown. The [paired measurements](../tests/scenarios/token-budget-results.md)
+cover three isolated tasks.
+
 ## Proportionate coordination
 
 For dependent work, CEO keeps a compact plan and progress record. For a decision
@@ -188,9 +207,9 @@ unnecessary questions, review cost, and respect for permissions. Do not infer
 quality from the presence of particular phrases in a prompt.
 
 These instructions incorporate selected planning and review practices studied
-in the installed Superpowers skills. Comparative quality and cost have not been
-measured. The independent mentor assessment so far evaluated the design, not a
-benchmark of the implemented behavior.
+in the installed Superpowers skills. The paired measurements compare two
+versions of CEO AI. A comparison with Superpowers remains open. The independent
+mentor assessment covered the design.
 
 ## Reuse and optional learning
 

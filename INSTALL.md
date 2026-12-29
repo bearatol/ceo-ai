@@ -12,7 +12,7 @@ Choose an installation method, then complete the release selection below before
 running installation or update commands. Removal uses the installed manager and
 does not require looking up a new release.
 
-The v0.11.0 native plugin includes CEO, Writer, Security, Debugger, User Review
+The v0.12.0 native plugin includes CEO, Writer, Security, Debugger, User Review
 and Evals. Verify all six skills against the reviewed snapshot.
 Installation does not authorize a scan, install Docker or enable memory.
 Never silently substitute a development checkout when stable release selection fails.
@@ -49,7 +49,7 @@ the gap before changing scope, switching managers or installing a partial set.
    Stop on a mismatch, even when version labels agree. Do not accept arbitrary
    hooks, commands, agent registrations, MCP servers or dependency installers.
 5. After native installation, verify the cached payload and host discovery.
-   For v0.11.0 expect `ceo-ai:ceo-ai`, `ceo-ai:writer`, `ceo-ai:security`,
+   For v0.12.0 expect `ceo-ai:ceo-ai`, `ceo-ai:writer`, `ceo-ai:security`,
    `ceo-ai:debugger`, `ceo-ai:user-review` and
    `ceo-ai:evals`. The plugin does not register native agents, hooks or MCP servers.
    In Claude Code use `/ceo-ai:ceo-ai`. In Codex select that entry from the
@@ -96,7 +96,7 @@ Verify every skill directory against the reviewed payload.
 The local Python installer provides CEO alone. CEO includes
 a basic inline check when the separate Evals skill is unavailable.
 The full APM package uses [APM-specific names](docs/APM.md#commands-and-checks)
-for five skills in v0.10.6 and six in v0.11.0. See
+for five skills in v0.10.6 and six since v0.11.0. See
 [Writer](docs/WRITER.md), [Security](docs/SECURITY_SCANNING.md),
 [optional skill-package scan setup](docs/DOCKER_SCAN.md),
 [Debugger](docs/DEBUGGER.md), [User Review](docs/USER_REVIEW.md) and

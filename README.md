@@ -1,35 +1,48 @@
 # CEO AI
 
-<a href="https://bearatol.github.io/ceo-ai/"><img src="docs/assets/ceo-ai-banner.png" alt="CEO AI: Think. Challenge. Orchestrate." width="1280"></a>
-
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-[![CEO AI on skills.sh](https://skills.sh/b/bearatol/ceo-ai)](https://skills.sh/bearatol/ceo-ai)
+**Your AI says it’s done. What did it check?**
 
-**[Website](https://bearatol.github.io/ceo-ai/) · [Examples for your work](https://bearatol.github.io/ceo-ai/#cases) · [Security](https://bearatol.github.io/ceo-ai/#security) · [Install](https://bearatol.github.io/ceo-ai/#install) · [Help](https://bearatol.github.io/ceo-ai/#help)**
+CEO AI is a free, open-source plugin for **Codex, Claude Code and Cursor**.
+It helps you catch mistakes before you have to redo the work. Describe the
+outcome once. CEO suggests checks, carries out the agreed work and shows
+which checks passed, which failed and where it needs more evidence.
 
-Open the website for examples and an installation message you can copy to your agent.
+**[Install CEO AI](https://bearatol.github.io/ceo-ai/#install)** · [See the examples](https://bearatol.github.io/ceo-ai/#conversation) · [Choose an installation method](INSTALL.md)
 
-**Not sure how to approach a task? Talk it through with an AI CEO.**
+### Two bookings, two rows, one missing customer
 
-CEO AI adds a workflow to Codex, Claude Code, or Cursor for discussing an idea,
-choosing an approach, and following through. It asks questions that affect the
-outcome, points out weak assumptions, and explains what to check before starting.
+Suppose Anna and Ben booked appointments. The export lists Anna twice.
+Counting rows gives the expected total. When CEO compares booking IDs,
+it can show you exactly which record is missing **before you send the schedule**.
 
-CEO AI is under active development. We test and refine the orchestration skill
-based on test results and feedback.
+> Check this export against the original. First show me how you’ll catch missing or duplicate entries. Leave the files untouched.
 
-Suppose you want to rewrite an application. CEO first helps identify the problem
-the rewrite should solve, compares it with smaller changes, and suggests a way
-to test the choice. Once you decide, it helps plan and carry out the work.
+| When this happens | What CEO AI helps you do |
+| --- | --- |
+| Your assistant agrees to rewrite an entire app | Compare a rewrite with a smaller fix and identify what would justify the extra work. |
+| You keep asking for corrections | Set acceptance checks up front and match the final result to the same list. |
+| A fix breaks another feature | Reproduce the problem, test its cause and check the affected user flow. |
+| Customers leave halfway through signup | Walk through it as a new user and a professional to spot confusing steps. |
+| A draft sounds generic | Rewrite it in your voice while keeping names, facts and commitments intact. |
+| You’re unsure whether a change is safe | Review risks and missing evidence before granting access or running active tests. |
+| You keep repeating project decisions | Reuse approved patterns with optional memory where supported. |
 
-CEO treats a proposed solution as a hypothesis about the result you want. It
-checks material assumptions, compares alternatives and consults applicable
-established practices and authoritative primary sources before consequential
-recommendations. It separates facts from guesses, flags missing evidence and
-respects your informed preferences. [How it checks a proposal](docs/CEO_GUIDE.md#check-the-proposal-against-the-outcome).
+### Why install a plugin if I can ask AI to check its work?
 
-[Six examples from a booking app](docs/DIALOGUE.md).
+You can write your own checklist. With CEO AI you can start with the task. CEO proposes checks you may have missed, lets you edit them and uses the same list in its final report. You can see which steps still need your attention without rewriting the instructions every time.
+
+### What happens to token usage?
+
+CEO adjusts its plan to the complexity and risk of the task. It reuses valid
+checks, revisits remaining costs around 80% of the estimate and keeps mandatory
+reviews in the plan. A hard limit can leave work blocked.
+
+On three tasks in Codex, the CEO instructions from v0.12.0 used **6.3% fewer tokens**
+than v0.11.0 (49,863 vs 53,213). Each version produced one reply per task with tools
+disabled. Both passed the same checks. Your savings may differ. Your AI provider’s rates apply.
+[Measurements and reproduction steps](tests/scenarios/token-budget-results.md) · [Six example dialogues](docs/DIALOGUE.md)
 
 ## Decide how to check the result
 
@@ -104,7 +117,7 @@ predictions. [User Review guide](docs/USER_REVIEW.md#english).
 Video editing is available separately in [Video Editor AI](https://bearatol.github.io/video-editor-ai/).
 
 For **all projects** in one profile, install once with [Microsoft APM](docs/APM.md#english) `--global`.
-The v0.11.0 plugin and APM package include six skills. Check your chosen release.
+The v0.12.0 plugin and APM package include six skills. Check your chosen release.
 The Python installer provides only CEO, which can outline basic checks in chat.
 
 ## Get started
@@ -209,6 +222,8 @@ A simple question should not require a team meeting. If additional AI assistants
 are unavailable, CEO should say so. It must not present its own repeated check
 as an independent review.
 
+**[Website](https://bearatol.github.io/ceo-ai/) · [Examples for your work](https://bearatol.github.io/ceo-ai/#cases) · [Security](https://bearatol.github.io/ceo-ai/#security) · [Install](https://bearatol.github.io/ceo-ai/#install) · [Help](https://bearatol.github.io/ceo-ai/#help)**
+
 ## Help and project updates
 
 If installation stops or the skill does not appear, start with
@@ -232,5 +247,7 @@ security reviews required by your project.
 [CEO workflow details](docs/CEO_GUIDE.md) · [MIT](LICENSE)
 
 ## Author
+
+[![CEO AI on skills.sh](https://skills.sh/b/bearatol/ceo-ai)](https://skills.sh/bearatol/ceo-ai)
 
 [Telegram @bearatol](https://t.me/bearatol) · [LinkedIn](https://www.linkedin.com/in/mikhail-diesperov/)

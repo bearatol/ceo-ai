@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.12.0 - 2026-12-29
+
+### Plan for the checks that matter
+
+CEO now budgets for the complexity and risk of the work. It reuses evidence
+while the inputs still match, revisits the forecast at about 80% and explains
+what extra work would be needed. User limits and mandatory reviews still apply.
+
+- See how a booking can disappear even when the row count looks right. The
+  website and README now show how to try the workflow in English, Russian and
+  Simplified Chinese.
+- In three isolated Codex tasks, total usage fell from 53,213 to 49,863 tokens.
+  Both versions passed the same checks. The [comparison](tests/scenarios/token-budget-results.md)
+  covers one run per version per task. Savings vary.
+- Update through your existing installation method. The native plugin and
+  full Microsoft APM package include six skills. The Python installer provides
+  CEO with built-in basic checks.
+
 ## 0.11.0 - 2026-12-24
 
 ### See what CEO will check before work starts
