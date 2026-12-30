@@ -187,9 +187,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .hero{
   display:grid;
   grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
-  gap:40px;
-  align-items:center;
+  column-gap:40px;
   padding-block:clamp(32px,3.5vw,56px)}
+.hero-copy{
+  align-self:end}
+.hero-footer{
+  align-self:start}
 .eyebrow{
   font:500 14px/1.6 var(--font);
   letter-spacing:1.7px;
@@ -271,6 +274,9 @@ h1 em{
   color:var(--muted);
   margin:14px 0 0}
 .booking{
+  grid-column:2;
+  grid-row:1 / 3;
+  align-self:center;
   margin:0;
   padding:clamp(20px,2.2vw,32px);
   background:linear-gradient(140deg,#1b2631,#10161d 72%);
@@ -281,57 +287,49 @@ h1 em{
   font-size:14px;
   font-weight:550;
   color:var(--cyan)}
-.booking-question{
-  margin:8px 0 18px;
+.booking blockquote{
+  font-size:clamp(21px,1.9vw,27px);
+  font-weight:550;
+  line-height:1.26;
+  letter-spacing:-.025em;
   text-wrap:balance;
-  font-size:clamp(22px,2.1vw,30px);
-  line-height:1.25;
-  font-weight:600;
-  letter-spacing:-.6px}
-.booking table{
-  width:100%;
-  border-spacing:0;
-  table-layout:fixed;
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:10px;
-  overflow:hidden;
-  text-align:left}
-.booking th,.booking td{
-  padding:9px clamp(10px,1.2vw,18px)}
-.booking th{
-  color:var(--muted);
-  font-size:14px;
-  font-weight:450}
-.booking td{
-  border-top:1px solid var(--line);
-  font-weight:550}
-.booking tr>*+*{
-  border-left:1px solid var(--line)}
-.booking td span{
-  font:14px ui-monospace,monospace;
-  color:var(--muted);
-  margin-right:6px}
-.booking .duplicate,.booking .duplicate span{
-  background:#372516;
-  color:#ffb577}
-.count-check,.id-check{
-  margin-top:16px;
+  margin:8px 0 20px}
+.reply{
+  padding-top:16px;
+  border-top:1px solid #394957;
   font-size:16px;
-  line-height:1.55}
-.count-check strong,.id-check strong{
-  font-size:15px;
-  font-weight:600}
-.count-check p,.id-check p{
-  margin:3px 0 0}
-.count-check{
-  color:var(--muted)}
-.id-check{
-  padding-left:16px;
-  border-left:3px solid var(--accent)}
-.id-check strong,.id-check a,.benchmark a{
+  line-height:1.45}
+.reply strong{
+  font-weight:650}
+.reply p{
+  margin:6px 0 16px;
+  color:#bfc8d1}
+.checked strong,.benchmark a{
   color:var(--accent)}
-.id-check a,.benchmark a{
+.checked ul{
+  list-style:none;
+  margin:10px 0;
+  padding:0;
+  display:grid;
+  gap:6px}
+.checked li{
+  display:flex;
+  align-items:baseline;
+  gap:10px}
+.checked li span{
+  flex:0 0 1em;
+  text-align:center;
+  font-weight:650;
+  color:var(--cyan)}
+.checked li:first-child span{
+  color:#73e0b0}
+.checked li:nth-child(2) span{
+  color:#ff9883}
+.checked p{
+  margin:12px 0 0;
+  font-weight:650;
+  color:var(--ink)}
+.benchmark a{
   display:inline-block;
   margin-top:10px;
   font-size:15px}
@@ -950,7 +948,7 @@ details p{
   color:var(--ink)}
 @media(min-width:1400px){
   .hero{
-  gap:75px}
+  column-gap:75px}
 }
 
 @media(max-width:1100px){
@@ -958,7 +956,7 @@ details p{
   width:calc(100% - 64px)}
 
 .hero{
-  gap:28px}
+  column-gap:28px}
 h1{
   font-size:4.9vw}
 .lead{
@@ -985,7 +983,10 @@ h1 span{
 h1{
   font-size:clamp(40px,8.5vw,58px)}
 .lead{
-  max-width:620px}
+  max-width:620px;
+  margin-bottom:0}
+.booking{
+  grid-area:auto}
 .command-visual{
   width:100%;
   max-width:580px;
@@ -1229,21 +1230,35 @@ summary{
   .method .method-grid p{max-width:720px}
 }
 @media(max-width:800px){
-  .booking-question{max-width:28em}
   .budget{padding-block:44px}
 }
-@media(max-width:520px){
-
-  .booking{padding:18px}
-  .booking table{font-size:15px}
-  .booking th,.booking td{padding:8px}
-  .booking td span{font-size:12px;margin-right:2px}
-  .hero{padding-block:24px 32px;gap:24px}
-  .hero .eyebrow{font-size:14px;margin-bottom:12px}
+@media(max-width:600px){
+  .hero{padding-block:20px 28px;gap:16px}
+  .hero .eyebrow{font-size:14px;margin-bottom:10px}
   .help .section-intro>p:last-child{font-size:16px}
-  .hero h1{font-size:9vw;line-height:1.1;margin-bottom:16px}
-  .hero .lead{margin-bottom:18px}
+  .hero h1{font-size:9vw;line-height:1.1;margin-bottom:12px}
+  .hero .lead{font-size:16px;line-height:1.4}
+  .booking{padding:16px;border-radius:14px}
+  .booking figcaption{line-height:1.35}
+  .booking blockquote{font-size:19px;margin:6px 0 12px}
+  .reply{padding-top:10px;font-size:15px;line-height:1.35}
+  .reply p{margin:4px 0 10px}
+  .checked ul{gap:4px;margin:6px 0}
+  .checked li{gap:6px}
+  .checked p{margin:8px 0 0}
   .hero-actions{gap:8px}
   .hero-actions .text-link{min-height:44px;padding:0}
   .tool-note{line-height:1.45;margin-top:12px}
+}
+
+@media(max-width:375px){
+  .hero{width:calc(100% - 32px);padding-block:14px 20px;gap:12px}
+  .hero .eyebrow{font-size:13px;margin-bottom:8px}
+  .hero h1{margin-bottom:8px}
+  .hero .lead{font-size:15px}
+  .booking{padding:12px}
+  .booking blockquote{font-size:18px;margin:6px 0 10px}
+  .reply{padding-top:8px}
+  .reply p{margin-bottom:8px}
+  .checked p{margin-bottom:0}
 }
