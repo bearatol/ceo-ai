@@ -273,7 +273,7 @@ h1 em{
   font-size:14px;
   color:var(--muted);
   margin:14px 0 0}
-.booking{
+.comparison{
   grid-column:2;
   grid-row:1 / 3;
   align-self:center;
@@ -283,11 +283,11 @@ h1 em{
   border:1px solid #394957;
   border-radius:18px;
   box-shadow:0 24px 60px #0003}
-.booking figcaption{
+.comparison figcaption{
   font-size:14px;
   font-weight:550;
   color:var(--cyan)}
-.booking blockquote{
+.comparison blockquote{
   font-size:clamp(21px,1.9vw,27px);
   font-weight:550;
   line-height:1.26;
@@ -985,7 +985,7 @@ h1{
 .lead{
   max-width:620px;
   margin-bottom:0}
-.booking{
+.comparison{
   grid-area:auto}
 .command-visual{
   width:100%;
@@ -1145,7 +1145,7 @@ summary{
 .motion-toggle svg{width:22px;height:22px;fill:currentColor}
 .motion-toggle .play-icon,.motion-toggle[data-paused="true"] .pause-icon{display:none}
 .motion-toggle[data-paused="true"] .play-icon{display:block}
-.cases{padding-block:80px;border-bottom:1px solid var(--line)}.cases-intro{max-width:840px}.cases-intro>p:not(.eyebrow){font-size:20px;color:var(--muted);max-width:760px}.case-list{margin-top:38px;border-top:1px solid var(--line)}.case{border-bottom:1px solid var(--line)}.case summary{display:grid;grid-template-columns:52px 1fr 24px;gap:18px;padding:24px 0}.case-index{font-size:16px;color:var(--accent)}.case-heading{font-size:26px;color:var(--ink)}.case-heading small{display:block;font-size:18px;color:var(--muted);font-weight:400;margin-top:4px}.case-plus{justify-self:end;margin-right:6px}.case[open] .case-heading{color:var(--accent)}.case-body{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:10px 42px 32px 70px}.case-body blockquote{margin:0;font-size:24px;line-height:1.5;letter-spacing:-.5px}.case-body .eyebrow{margin-bottom:14px}.case-body h3{font-size:18px;margin:0 0 8px;color:var(--cyan)}.case-body p{font-size:18px;margin:0 0 24px;line-height:1.65}.case-body>div>p:last-child{margin-bottom:0}.case-note{font-size:16px;max-width:940px;color:var(--muted);margin-top:28px}.footer{flex-wrap:wrap}.author{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;width:100%;border-top:1px solid var(--line);padding-top:22px}.author p{font-size:16px;margin:0}.author nav{display:flex;gap:24px;flex-wrap:wrap}.author a{font-size:16px}.apm a,.author a{display:inline-block;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.cases{padding-block:80px;border-bottom:1px solid var(--line)}.cases-intro{max-width:840px}.cases-intro>p:not(.eyebrow){font-size:20px;color:var(--muted);max-width:760px}.case-list{margin-top:38px;border-top:1px solid var(--line)}.case{border-bottom:1px solid var(--line)}.case summary{display:grid;grid-template-columns:52px 1fr 24px;gap:18px;padding:24px 0}.case-index{font-size:16px;color:var(--accent)}.case-heading{overflow-wrap:anywhere;font-size:26px;color:var(--ink)}.case-heading small{display:block;font-size:18px;color:var(--muted);font-weight:400;margin-top:4px}.case-plus{justify-self:end;margin-right:6px}.case[open] .case-heading{color:var(--accent)}.case-body{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:10px 42px 32px 70px}.case-body blockquote{margin:0;font-size:24px;line-height:1.5;letter-spacing:-.5px}.case-body .eyebrow{margin-bottom:14px}.case-body h3{font-size:18px;margin:0 0 8px;color:var(--cyan)}.case-body p{font-size:18px;margin:0 0 24px;line-height:1.65}.case-body>div>p:last-child{margin-bottom:0}.case-note{font-size:16px;max-width:940px;color:var(--muted);margin-top:28px}.footer{flex-wrap:wrap}.author{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;width:100%;border-top:1px solid var(--line);padding-top:22px}.author p{font-size:16px;margin:0}.author nav{display:flex;gap:24px;flex-wrap:wrap}.author a{font-size:16px}.apm a,.author a{display:inline-block;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
 @media(max-width:1100px){.motion-controls{flex-direction:row;align-items:center;gap:12px;bottom:14px}.flow-stage{bottom:94px}.visual-nodes{bottom:164px}.case-body{gap:36px}}
 @media(max-width:800px){.core-aura,.core-halo,.orbit-signal{animation:none}.core-halo,.node-arrival{display:none}.motion-controls{flex-direction:row;align-items:center}.flow-stage{bottom:75px}.visual-nodes{bottom:145px}.cases{padding-block:48px}.case-body{gap:28px;padding-left:0;padding-right:0}.case-heading{font-size:24px}.case summary{grid-template-columns:32px 1fr 24px;gap:14px}.method-grid{grid-template-columns:1fr;gap:28px}.method-grid p{max-width:620px}.footer-links{gap:18px 24px}}
 @media(max-width:480px){.command-visual{min-height:550px}.visual-top{left:14px;right:14px;font-size:14px}.core-scene{height:72%;top:2%}.visual-nodes{left:12px;right:12px;gap:6px;bottom:157px}.visual-nodes span{font-size:14px;letter-spacing:-.3px}.flow-stage{left:16px;right:16px;bottom:94px;font-size:16px}.motion-controls{left:16px;right:16px;bottom:14px;flex-direction:row;align-items:center;gap:12px}.motion-toggle{font-size:14px}.hero-actions .button,.copy-button{font-size:16px}.text-link,.apm,.activation{font-size:16px}.message{grid-template-columns:42px 1fr;gap:10px}.message p{font-size:18px}.memo-top{flex-wrap:wrap;gap:6px}.case-body{grid-template-columns:1fr;gap:24px}.case-body blockquote{font-size:22px}.case-heading{font-size:22px}.case-heading small{font-size:18px}.case summary{padding-block:22px}.host-options span{font-size:14px}.copy-button{gap:8px}.footer-links a{font-size:16px}.scope,.limitations,.platform,.copy-status{font-size:16px}textarea{font-size:16px;min-height:246px}.cases-intro>p:not(.eyebrow){font-size:18px}}
@@ -1238,9 +1238,9 @@ summary{
   .help .section-intro>p:last-child{font-size:16px}
   .hero h1{font-size:9vw;line-height:1.1;margin-bottom:12px}
   .hero .lead{font-size:16px;line-height:1.4}
-  .booking{padding:16px;border-radius:14px}
-  .booking figcaption{line-height:1.35}
-  .booking blockquote{font-size:19px;margin:6px 0 12px}
+  .comparison{padding:16px;border-radius:14px}
+  .comparison figcaption{line-height:1.35}
+  .comparison blockquote{font-size:19px;margin:6px 0 12px}
   .reply{padding-top:10px;font-size:15px;line-height:1.35}
   .reply p{margin:4px 0 10px}
   .checked ul{gap:4px;margin:6px 0}
@@ -1256,8 +1256,8 @@ summary{
   .hero .eyebrow{font-size:13px;margin-bottom:8px}
   .hero h1{margin-bottom:8px}
   .hero .lead{font-size:15px}
-  .booking{padding:12px}
-  .booking blockquote{font-size:18px;margin:6px 0 10px}
+  .comparison{padding:12px}
+  .comparison blockquote{font-size:18px;margin:6px 0 10px}
   .reply{padding-top:8px}
   .reply p{margin-bottom:8px}
   .checked p{margin-bottom:0}

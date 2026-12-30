@@ -1,182 +1,210 @@
-# Six skills, one barber, several questionable ideas
+# Six conversations about software development
 
 [English](DIALOGUE.md) · [Русский](DIALOGUE.ru.md) · [简体中文](DIALOGUE.zh-CN.md)
 
-**Educational fiction applies to every scene below.** These standalone sketches show working methods, not recorded runs, measured results, endorsements or guarantees. Any scans, observations and tests inside the story are fictional.
+A team is preparing a PR to cache GET /projects. The conversations, timings and test results are fictional. Use measurements from your own project before making a release decision.
 
 **Contents:** [CEO](#ceo) | [Writer](#writer) | [Security](#security) | [Debugger](#debugger) | [User Review](#user-review) | [Evals](#evals)
 
 ## CEO
 
-### “Make it sparkle. We'll add the customers later.”
+### Does every GET request need caching?
 
-**Educational fiction:** a working style, not a real case, measured result, or guarantee of CEO AI's behavior.
+`ceo-ai:ceo-ai`
 
-**Customer:** I have a billion-dollar idea: a booking app, social network, marketplace, and AI. Everything should sparkle.
+**Developer**
 
-**CEO:** Ambitious. Before choosing the glitter: whose problem are we solving, and what would success look like?
+Should we cache every GET request? The project list loads slowly.
 
-**Customer:** My barber loses bookings in messages. But I'm thinking globally.
+**CEO**
 
-**CEO:** Let's learn where appointments get lost. First hypothesis: one barber, available slots, booking, confirmation. Global glitter can wait outside.
+Which request is slow in the trace? What should users see right after an edit?
 
-**Customer:** Fine. Put the API key in the website so setup is easier. No login either. Friction kills conversion.
+**Developer**
 
-**CEO:** A public secret becomes someone else's spending money. Keep keys server-side in a secret manager, grant minimal permissions, and revoke or rotate exposed keys. We can simplify the booking flow without exposing secrets or customer records.
+GET /projects. A project’s new name must appear immediately.
 
-**Customer:** Customers could edit bookings by changing the number in the URL. Very intuitive!
+**CEO**
 
-**CEO:** Also intuitive for editing someone else's haircut. The server must check access to each booking; guessing an ID must not grant access. We'll test those checks, including attempts to open another customer's booking. The exact access method depends on the data and workflow.
+Limit this PR to the project list. Compare response times and check that the first read after a rename shows the new name.
 
-**Customer:** Let's skip interviews. I am a user, and I already agree with myself.
+**Developer**
 
-**CEO:** Useful input, incomplete sample. Let's observe real booking attempts and test a prototype. If people get stuck, changing a sketch costs less than rebuilding an app.
+What if the database is the bottleneck?
 
-**Customer:** The landing page should say “The world's safest booking system. Guaranteed double revenue.”
+**CEO**
 
-**CEO:** We have evidence for neither claim. Let's describe what it actually does: helps customers choose a slot and receive confirmation. Then run a small campaign with a capped budget and measure completed bookings and abandoned attempts.
+Measure time in the database and in the handler first. If SQL dominates, compare a query change with caching. For a Standard plan, I’d make E1 on latency and E2 on freshness mandatory. Please confirm both before we change code.
 
-**Customer:** So where is my disruptive innovation?
+**Start with one endpoint and check that reads still return current data.**
 
-**CEO:** Perhaps customers booking successfully. Let's establish the baseline before declaring a disruption.
+## Writer
 
-**Customer:** One barber, a prototype, access checks, private keys, and a small marketing test. Can the confirmation button sparkle?
+### How do you describe a PR with just one timing sample?
 
-**CEO:** If it stays readable and usable. I have also occasionally mistaken an animation for a strategy.
+`ceo-ai:writer`
 
-**Later, in this fictional story, after prototyping and testing:**
+**Developer**
 
-**Customer:** Booking works! Tests reject access to someone else's booking, keys stay private, and the marketing finally explains the product.
+Write the PR description. Can we say the API is twice as fast?
 
-**CEO:** A useful first version. Keep testing assumptions as it grows.
+**Writer**
 
-**Fictional outcome:** A working, focused booking product—not a real benchmark or security guarantee.
+Which request did you time, and on what data?
 
-### Practices behind the advice
+**Developer**
+
+One local repeat GET /projects took 90 ms instead of 180. After a rename the old name still shows up.
+
+**Writer**
+
+I’d write “Cache the project list. In one local run, a repeat request took 90 ms versus 180 ms. The cache still serves stale names after a rename.”
+
+**Developer**
+
+What should I ask the reviewer to check?
+
+**Writer**
+
+“Please review how the list refreshes after a rename. Keep this PR in draft until that’s fixed. Load testing is still pending.” That limits the speed claim to the observation you actually have.
+
+**The reviewer can see what changed and what still blocks the merge.**
+
+## Security
+
+### Do access checks still run on cache hits?
+
+`ceo-ai:security`
+
+**Developer**
+
+Review this toy code snippet. No requests to the service.
+
+**Security**
+
+Who should see each project, and where does the handler check access?
+
+**Developer**
+
+Users see their own projects. A cache hit returns the list immediately. The permission check comes later.
+
+**Security**
+
+The cached path skips that check in this snippet. Make sure access is verified on cached reads before merging.
+
+**Developer**
+
+Do we know any data leaked?
+
+**Security**
+
+No. We know the order of checks in this handler. We haven’t seen upstream checks or the cache key. I’d ask for local tests with synthetic users to confirm that their project lists stay separate.
+
+**Check permissions even when the response comes from cache.**
+
+## Debugger
+
+### Why does the list still show the old name?
+
+`ceo-ai:debugger`
+
+**Developer**
+
+The project header updates after a rename, but the list doesn’t. Should I rewrite the component?
+
+**Debugger**
+
+Compare the detail and list responses right after saving. What does the local test show?
+
+**Developer**
+
+Details have the new name. GET /projects returns the old one for a minute. Only the detail cache gets refreshed.
+
+**Debugger**
+
+The stale value is already in the server response. Add a test with a warm cache and invalidate the affected list after a successful save.
+
+**Developer**
+
+How do we know the cache didn’t just expire?
+
+**Debugger**
+
+Freeze time in the test. Read the list, rename the project and immediately read the list again. Expect the old name on the original version and the new one after the fix. Check that a failed save leaves the name unchanged, too.
+
+**A regression test checks the first read after the edit, before the cache expires.**
+
+## User Review
+
+### What should the CLI say when the build fails?
+
+`ceo-ai:user-review`
+
+**Developer**
+
+Our CLI prints “Error 1” when a build fails. Is that enough?
+
+**User Review**
+
+What does the tool already know? Who will read the message?
+
+**Developer**
+
+The config file argument is missing. A newcomer runs it locally and an on-call engineer reads the CI log.
+
+**User Review**
+
+The newcomer needs a next step. The on-call engineer needs the cause on the first line. Try “Missing config file. Specify a path with --config.”
+
+**Developer**
+
+Should we print the whole configuration too?
+
+**User Review**
+
+The option name is enough here. Printing config values could expose secrets. Keep a nonzero exit code. This is a hypothesis based on the wording. Try it in a fresh checkout and a short CI log.
+
+**Give developers a safe next step in the error message.**
+
+## Evals
+
+### Is green CI enough to ship?
+
+`ceo-ai:evals`
+
+**Developer**
+
+CI is green. Can we merge the project list cache?
+
+**Evals**
+
+Standard. This affects both latency and API behavior. I propose two required checks. E1 compares repeat GET times on the same data. E2 checks the name right after an edit. Do you agree?
+
+**Developer**
+
+Yes. Add E3 for load. On the same data we got 90 ms instead of 180, but the old name still shows up. We haven’t tested under load.
+
+**Evals**
+
+Based on your results, E1 passed in this run and E2 failed. E3 has no result. Should E3 also be required before release?
+
+**Developer**
+
+Yes. How do we close the open checks?
+
+**Evals**
+
+For E2, fix cache invalidation and retest immediately after a rename. For E3, agree on the load profile and latency threshold with the team. Repeat E1 if the fix changes the read path. I’d hold the release until then.
+
+**E1 passed. E2 failed. E3 has no evidence. Hold the release.**
+
+### Review resources
 
 - [OWASP: Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
 - [OWASP: Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 - [GOV.UK: Start by learning user needs](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs)
 - [GOV.UK: Prototyping](https://prototype-kit.service.gov.uk/prototyping/)
 
-## Writer
-
-### "Make it sound human. But keep the synergy."
-
-**Customer:** Our barber needs a booking announcement. Make it sound like me, but impressive. Keep "synergy". I paid for that word in a webinar.
-
-**Writer:** Who will read it? What works? Your notes supply the facts. The webinar can supply the receipt.
-
-**Customer:** Existing customers. One barber, available times, booking confirmation. Payment is at the shop. My draft: "Our solution enables seamless synergy between clients and available appointment slots, with confirmation and in-shop settlement."
-
-**Writer:** After: "You can now book your haircut online. Choose an available time and get your booking confirmation. Pay at the shop."
-
-**Customer:** That's clear. But could we say customers already love it?
-
-**Writer:** Only with evidence. The notes contain no feedback. The rewrite keeps the steps and payment detail without adding a testimonial.
-
-**Customer:** Fine. Keep "haircut". I never say "grooming experience" unless the mirror is charging me by the syllable.
-
-**Writer:** Kept. I checked that "confirmation" didn't become "instant confirmation". That would promise speed the notes don't establish.
-
-**Customer:** Remember that preference forever. Actually, no, just this draft. Can synergy go somewhere?
-
-**Writer:** Memory stays off. I'll use the correction in this chat. Put "synergy" in the barber's crossword. The announcement is ready for your review, and has not been published.
-
-## Security
-
-### "Audit the booking app. Can you try the live site?"
-
-*Fictional walkthrough; no system was accessed and no test was performed.*
-
-**Customer:** Audit our booking app. Can you try the live site? I would prefer to find the holes before our customers do.
-
-**Security:** Which target do you own or have permission to test, and what is in scope? I can begin with approved code and configuration. Active tests need a concrete plan and your informed consent; the host's permissions and policy still apply.
-
-**Customer:** We own https://booking-staging.example.invalid. Only /api/bookings/synthetic-17 is in scope. Review its booking handler and access-control configuration. We have two synthetic test accounts and fake bookings. Production, payments and third-party systems are outside scope. No active requests yet.
-
-**Security:** In this fictional code review, the handler appears to check login without checking who owns the booking. One account might read another account's booking. Code review supports that hypothesis; it does not prove the deployed API behaves that way.
-
-**Customer:** How would you verify it without turning a booking into an incident?
-
-**Security:** Proposed test: two read-only GET requests to the approved staging booking endpoint, first as the owner of a synthetic booking, then as the other test account for that same booking. Purpose: check the ownership boundary. Limit: two requests, one at a time, within 60 seconds, a 5-second timeout per request, redirects disabled; no retries or intended booking-data writes. Even reads can create logs and expose data. A safer option is to keep the finding as an unverified code-review hypothesis. Stop on real data, instability, an unexpected redirect or any scope change. Record only status and the synthetic booking marker, keep credentials out of the report, then discard the local test clients without extra requests. Reads can still affect logs or session metadata; if a prearranged cleanup cannot be completed, I will stop and report it. Do you approve this plan?
-
-**Customer:** Within this fictional story, I approve exactly that staging test, with those two synthetic accounts, the two-request/60-second limit and stop/local-client-cleanup rules. No production access.
-
-**Security:** Fictional outcome: the second account receives the synthetic booking marker too. Stop at that minimal proof. The report would identify the endpoint, conditions, observed response and impact, without saving tokens or unrelated data. Add server-side ownership enforcement, then verify that the owner succeeds and the other account is denied under an approved retest plan.
-
-**Customer:** So we can stamp the entire app secure after the fix?
-
-**Security:** No. This example covers one access-control path. Mobile clients, infrastructure, AI integrations and other endpoints were not tested. Any checks that could not run remain unverified. The report separates verified evidence from hypotheses. A new target or risk needs new consent; approval can be reused only while scope and risk stay unchanged.
-
-## Debugger
-
-### "The button is broken. Let's rewrite the company."
-
-**Customer:** Our barber's booking button does nothing. New framework, new database, perhaps a new barber?
-
-**Debugger:** First reproduce: choose a time, press "Book", expect confirmation. In this fictional test environment, it fails. Let's trace the click before replacing the scissors.
-
-**Customer:** It's probably the server. Servers have that look.
-
-**Debugger:** If a request arrives, inspect the response. If none leaves, inspect the client. In the story's trace, none leaves. The click handler runs, then exits because it reads `selectedSlot`; the picker writes `slotId`.
-
-**Customer:** Two names for one appointment. Very premium. Fix that, within the agreed scope.
-
-**Debugger:** The focused test first fails after selecting a slot. I make the handler read `slotId`. In this fictional check, the reproduction and test pass. Without a slot, it still asks the customer to choose one.
-
-**A separate act: refactoring.**
-
-**Customer:** Now merge the two confirmation builders. Keep the output. Can we add a loyalty scheme inside the helper?
-
-**Debugger:** Separate request. For this refactor, I record both builders' outputs, error text and send counts. Then extract the shared formatting, preserving those contracts after each step.
-
-**Customer:** And the result?
-
-**Debugger:** In the story's comparison, confirmation text, errors and one-send behavior match the baseline. The duplicate formatting is gone. Those checks cover these paths, not every possible input. The barber keeps the scissors and the framework.
-
-## User Review
-
-### "The button is obvious. I invented it."
-
-**Customer:** Review this barber booking screen. The button says "Activate your transformation". Obviously, you click it to book.
-
-**User Review:** Goal: book a Tuesday evening haircut. I'll inspect the supplied screenshot as a tired first-time customer and an experienced salon receptionist, also tired and new to this app. This is a synthetic review.
-
-**Customer:** Customers should study our terminology. There's a glossary in the footer.
-
-**User Review:** Novice lens: visible slots invite progress, but the button doesn't name the action. "Transformation" might mean a product offer. Possible hesitation is a hypothesis from the wording, not an observed exit.
-
-**Customer:** The receptionist handles appointments all day. They'll understand.
-
-**User Review:** Professional lens: times help, but there's no service duration. They might hesitate, unable to judge whether it fits. Experience doesn't reveal hidden fields.
-
-**Customer:** So, bigger button? It already takes up most of Tuesday.
-
-**User Review:** Label it "Book Tuesday at 18:00". Add service, duration and price: more text, but useful for deciding. Provide confirmation and a way to change the booking. A screenshot can't verify interactions.
-
-**Customer:** What if they book and leave immediately? Our engagement will look terrible.
-
-**User Review:** That could be success: both need a confirmed appointment, then a free exit. Validate these proposals through real booking attempts in an approved test setting. We have no measured user results.
-
 ## Video Editor
 
 Video editing moved to the standalone [Video Editor AI](https://github.com/bearatol/video-editor-ai/blob/main/EXAMPLES.md#english).
-
-## Evals
-
-Two bookings in, two bookings out. What could go wrong?
-
-**You** Check tomorrow’s schedule. Anna and Ben each booked a haircut. The export has two rows.
-
-**Evals** Standard. A duplicate could hide a missing booking. E1 checks that each booking ID appears once. E2 checks the time against the calendar. Both are required. Approve or edit the plan?
-
-**You** Add a check for overlapping appointments with the same stylist.
-
-**Evals** E3 is required too. I’ll compare appointment intervals by stylist. Keep E1 and E2 and add E3?
-
-**You** Yes. The export has Anna at 10 and Anna at 10 again. Both rows have the same ID and stylist.
-
-**Evals** E1 fails. Anna appears twice and Ben is missing. E2 needs the original times. E3 fails because both rows reserve the same slot with the same stylist.
-
-The row count was right. The schedule was wrong.
