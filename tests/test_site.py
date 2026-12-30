@@ -22,13 +22,39 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(fallback, template.replace('{host}', 'Codex / Claude Code / Cursor')
                                  + '\nhttps://github.com/bearatol/ceo-ai/blob/main/INSTALL.md')
 
+    def test_quick_start_precedes_examples_and_preserves_update_scope(self):
+        for page, readme, title, scope in (
+                ('index.html', 'README.md', 'Quick start', 'same manager, scope and skills'),
+                ('ru/index.html', 'README.ru.md', 'Быстрый старт', 'способ установки, её область'),
+                ('zh/index.html', 'README.zh-CN.md', '快速开始', '原来的安装方式、范围和技能')):
+            with self.subTest(page=page):
+                source = (ROOT / 'site' / page).read_text(encoding='utf-8')
+                sections = re.findall(r'<section\b[^>]*>', source)
+                self.assertIn('class="hero shell"', sections[0])
+                self.assertIn('id="install"', sections[1])
+                quick = source.split(sections[1], 1)[1].split('</section>', 1)[0]
+                self.assertIn(f'<h2 id="quick-title">{title}</h2>', quick)
+                for anchor in ('update', 'copy', 'copy-update', 'activation'):
+                    self.assertIn(f'id="{anchor}"', quick)
+                template = re.search(r'data-update="([^"]+)"', quick)[1]
+                self.assertIn(scope, template)
+                self.assertIn('{host}', template)
+                fallback = re.search(r'<textarea id="update-prompt"[^>]*>([^<]+)</textarea>', quick)[1]
+                self.assertEqual(fallback, template.replace('{host}', 'Codex / Claude Code / Cursor')
+                                 + '\nhttps://github.com/bearatol/ceo-ai/blob/main/INSTALL.md')
+                doc = (ROOT / readme).read_text(encoding='utf-8')
+                self.assertEqual(re.search(r'^## (.+)$', doc, re.M)[1], title)
+                url = 'https://bearatol.github.io/ceo-ai/' + page.removesuffix('index.html')
+                for target in ('install', 'update'):
+                    self.assertIn(f']({url}#{target})', doc.split('\n### ', 1)[0])
+
     def test_module_cards_include_each_advertised_skill_in_every_locale(self):
         for page in ('index.html', 'ru/index.html', 'zh/index.html'):
             with self.subTest(page=page):
                 source = (ROOT / 'site' / page).read_text()
                 section = re.search(r'<div class="module-options">(.*?)</div>', source, re.S)
                 self.assertIsNotNone(section)
-                self.assertEqual(re.findall(r'<h4>(.*?)</h4>', section.group(1)),
+                self.assertEqual(re.findall(r'<h3>(.*?)</h3>', section.group(1)),
                                  ['CEO', 'Writer', 'Security', 'Debugger', 'User Review', 'Evals'])
 
     def test_each_locale_has_six_keyboard_native_skill_examples(self):

@@ -2,8 +2,11 @@
 (() => {
   const panel = document.querySelector('.installer');
   const hosts = document.getElementById('host-choice');
-  const prompt = document.getElementById('install-prompt');
-  const copy = document.getElementById('copy');
+  const installPrompt = document.getElementById('install-prompt');
+  const updatePrompt = document.getElementById('update-prompt');
+  const copyInstall = document.getElementById('copy');
+  const copyUpdate = document.getElementById('copy-update');
+  const preview = panel?.querySelector('.request-text');
   const status = document.getElementById('copy-status');
   const activation = document.getElementById('activation');
   const commands = new Map([
@@ -12,39 +15,65 @@
     ['Cursor', [null, '/ceo-ai']]
   ]);
   const instructions = 'https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md';
-  if (!panel || !hosts || !prompt || !copy || !status || !activation) return;
-  const update = () => {
-    const selected = hosts.querySelector('input:checked');
-    if (!selected || !commands.has(selected.value)) return;
-    prompt.value = panel.dataset.template.replace('{host}', selected.value) + '\n' + instructions;
-    const [plugin, project] = commands.get(selected.value);
-    const parts = [panel.dataset.after + ' '];
-    if (plugin) {
-      const command = document.createElement('code');
-      command.textContent = plugin;
-      const label = selected.value === 'Codex' ? panel.dataset.pluginSelect : panel.dataset.plugin;
-      parts.push(label + ' ', command, '; ');
-    }
-    const command = document.createElement('code');
-    command.textContent = project;
-    parts.push(panel.dataset.project + ' ', command, panel.dataset.afterEnd);
-    activation.replaceChildren(...parts);
+  if (!panel || !hosts || !installPrompt || !updatePrompt || !copyInstall ||
+      !copyUpdate || !preview || !status || !activation) return;
+
+  const command = (label, value) => {
+    const code = document.createElement('code');
+    code.textContent = value;
+    const line = document.createElement('span');
+    line.append(label + ' ', code);
+    return line;
+  };
+  const selectHost = () => {
+    const host = hosts.querySelector('input:checked')?.value;
+    if (!commands.has(host)) return;
+    const request = template => template.replace('{host}', host) + '\n' + instructions;
+    installPrompt.value = request(panel.dataset.template);
+    updatePrompt.value = request(panel.dataset.update);
+    const [plugin, project] = commands.get(host);
+    const label = host === 'Codex' ? panel.dataset.pluginSelect : panel.dataset.plugin;
+    activation.replaceChildren(command(panel.dataset.project, project));
+    if (plugin) activation.prepend(command(label, plugin));
     status.textContent = '';
   };
-  hosts.addEventListener('change', update);
-  copy.addEventListener('click', async () => {
+  const copyRequest = async (prompt, success) => {
     const message = prompt.value;
     try {
       await navigator.clipboard.writeText(message);
-      status.textContent = panel.dataset.copied;
+      if (message === prompt.value) status.textContent = success;
     } catch {
+      if (message !== prompt.value) return;
+      preview.open = true;
       prompt.focus();
       prompt.select();
       status.textContent = panel.dataset.fallback;
     }
-  });
-  update();
+  };
+  hosts.addEventListener('change', selectHost);
+  copyInstall.addEventListener('click', () => copyRequest(installPrompt, panel.dataset.copied));
+  copyUpdate.addEventListener('click', () => copyRequest(updatePrompt, panel.dataset.updated));
+  selectHost();
   hosts.hidden = false;
+  copyInstall.hidden = false;
+  copyUpdate.hidden = false;
+})();
+
+(() => {
+  const question = document.getElementById('first-question');
+  const copy = document.getElementById('copy-question');
+  const status = document.getElementById('question-status');
+  if (!question || !copy || !status) return;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(question.textContent);
+      status.textContent = copy.dataset.copied;
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(question);
+      status.textContent = copy.dataset.fallback;
+    }
+  });
   copy.hidden = false;
 })();
 
