@@ -54,7 +54,7 @@
 <div class="hero-footer">
 <div class="hero-actions">
 <a class="button primary" href="#install">Быстрый старт<span aria-hidden="true">↓</span></a>
-<a class="text-link" href="#conversation">Другие примеры <span aria-hidden="true">↓</span></a>
+<a class="text-link" href="#measurements">Реальные замеры <span aria-hidden="true">↓</span></a>
 </div>
 <p class="tool-note">Плагин бесплатный, лицензия MIT. Модель работает по твоему тарифу.</p>
 </div>
@@ -106,10 +106,26 @@ https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md</textarea>
 <li><a href="#example-writer">Подготовить описание PR</a></li>
 <li><a href="#example-security">Проверить права доступа</a></li>
 <li><a href="#example-ceo">Оценить идею до правки кода</a></li>
-<li><a href="#budget">Сократить расход токенов</a></li>
+<li><a href="#budget">Как расходуются токены</a></li>
 </ul>
 </div>
 </div>
+</section>
+<section class="study shell" id="measurements" aria-labelledby="study-title">
+<div><p class="eyebrow">Codex · 6 запусков</p>
+<h2 id="study-title">Две ссылки пропали на телефоне</h2>
+<p>На этом сайте при ширине экрана до 520 пикселей пропадали два пункта меню. В шести запусках Codex получил один и тот же CSS и задачу вернуть ссылки, сохранив компактную шапку.</p>
+<p><strong>Все шесть правок прошли проверку на трёх языках при 11 размерах экрана. Для этой задачи хватило обычного Codex.</strong></p></div>
+<div><table aria-label="Как Codex исправил мобильное меню">
+<thead><tr><th scope="col">Метрика</th><th scope="col">Codex</th><th scope="col">Codex с CEO AI</th></tr></thead>
+<tbody>
+<tr><th scope="row">Прошли проверку</th><td>3 из 3</td><td>3 из 3</td></tr>
+<tr><th scope="row">Время</th><td>13,81 с</td><td>11,96 с</td></tr>
+<tr><th scope="row">Токены</th><td>26 269</td><td>31 854</td></tr>
+</tbody></table>
+<p class="study-method">Показаны медианы за запуск. Инструкции CEO AI 0.12.0 передали напрямую. Каждый раз измеряли один ответ без инструментов.</p>
+<p>С инструкциями CEO AI медиана расхода выросла на 21,3%. Время ответа в этой группе — от 11,87 до 16,88 с. Трёх запусков на вариант мало для вывода о скорости.</p>
+<a href="https://github.com/bearatol/ceo-ai/blob/main/tests/scenarios/navigation-results.md#русский">Все запуски, скриншоты и методика ↗</a></div>
 </section>
 <section class="dialogue shell" id="conversation">
 <div class="section-intro"><h2>Что проверить до мержа?</h2><p>Шесть примеров из разработки. Вымышленная команда ускоряет API, проверяет PR и готовит релиз. Все замеры и ответы приведены для иллюстрации.</p><p class="example-note">Можно начать с CEO. Он сам подключит Evals, чтобы согласовать проверки. Каждый из шести навыков доступен и отдельно.</p></div>
@@ -182,7 +198,7 @@ https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md</textarea>
 </div></section>
 <section class="budget shell" id="budget">
 <div><h2>Куда уходят токены</h2><p>Для опечатки хватит одной проверки. При переносе данных понадобятся план восстановления и независимое ревью. CEO AI учитывает эту разницу, использует актуальные результаты повторно и пересматривает план, когда израсходовано около 80% бюджета.</p></div>
-<div class="benchmark"><strong>−6,3%</strong><p>Суммарный расход токенов на трёх задачах</p>
+<div class="benchmark"><strong>−6,3%</strong><p>CEO AI 0.12.0 по сравнению с 0.11.0</p>
 <p class="sample">Сравнили инструкции CEO в Codex. По одному ответу на задачу без инструментов. Расход снизился с 53 213 токенов в 0.11.0 до 49 863 в 0.12.0. Обе версии прошли все три задачи. Экономия зависит от задачи.</p>
 <a href="https://github.com/bearatol/ceo-ai/blob/main/tests/scenarios/token-budget-results.md">Посмотреть замеры и ограничения ↗</a></div>
 </section>

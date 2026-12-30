@@ -44,6 +44,23 @@ class DocsTests(unittest.TestCase):
         self.page('README.md', '[Link](linked.md)\n')
         self.assertTrue(docs.check(self.root)[0])
 
+    def test_local_png_links(self):
+        image = Path(__file__).resolve().parents[1] / 'docs/assets/nav-benchmark/before.png'
+        png = image.read_bytes()
+        (self.root / 'screen.png').write_bytes(png)
+        self.page('README.md', '![Header](screen.png)\n')
+        self.assertEqual(docs.check(self.root)[0], [])
+        (self.root / 'truncated.png').write_bytes(png[:6])
+        (self.root / 'fake.png').write_bytes(b'wrong format')
+        (self.root.parent / 'outside.png').write_bytes(png)
+        self.page('README.md', '![Short](truncated.png)\n![Fake](fake.png)\n'
+                  '![Fragment](screen.png#header)\n![Outside](../outside.png)\n')
+        self.assertEqual(len(docs.check(self.root)[0]), 4)
+        if os.name == 'posix':
+            (self.root / 'alias.png').symlink_to(self.root / 'screen.png')
+            self.page('README.md', '![Alias](alias.png)\n')
+            self.assertTrue(docs.check(self.root)[0])
+
     def test_remote_links_are_counted_without_requests(self):
         self.page('README.md', '[Web](https://example.invalid)\n[Mail](mailto:test@example.invalid)\n')
         errors, count, external = docs.check(self.root)
