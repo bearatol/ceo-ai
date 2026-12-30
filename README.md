@@ -5,15 +5,23 @@
 **Your AI says it’s done. What did it check?**
 
 CEO AI is a free, open-source plugin for **Codex, Claude Code and Cursor**.
-It suggests checks and shows you what to fix before a client sees your work.
+CEO AI suggests checks up front and flags what could delay launch.
+
+*One request · Sample replies*
+
+> “Let clients book online without calling the salon.”
+
+| Without CEO AI | With CEO AI |
+| --- | --- |
+| Done. Clients can pick a stylist and a time. Tests passed. | ✓ Mobile booking works.<br>✗ Stylist double-booked at 10 AM.<br>? Text confirmations are untested.<br>**Hold the launch.** |
 
 ## Quick start
 
 1. **[Install](https://bearatol.github.io/ceo-ai/#install) or [update](https://bearatol.github.io/ceo-ai/#update) CEO AI.** Select your app, copy the request and send it in your project chat.
 2. **Open a new chat.** For the plugin, select `ceo-ai:ceo-ai` in Codex or enter `/ceo-ai:ceo-ai` in Claude Code. For project or APM installs, use `$ceo-ai` in Codex or `/ceo-ai` in Claude Code and Cursor.
-3. **Ask** “The calendar lists bookings #41 and #42. The export lists #41 and #41. Can I send it?”
+3. **Ask** “I want to offer online booking at my salon. Suggest three checks before launch. Don’t make any changes yet.”
 
-**Example reply** — Booking #41 appears twice and #42 is missing. Fix the export before sending it.
+**Example reply** — Check mobile booking, two clients choosing the same slot and delivery of confirmation texts.
 
 ### More ways to use CEO AI
 
