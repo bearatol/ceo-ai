@@ -5,29 +5,29 @@
 **Your AI says it’s done. What did it check?**
 
 CEO AI is a free, open-source plugin for **Codex, Claude Code and Cursor**.
-It helps you catch mistakes before you have to redo the work. Describe the
-outcome once. CEO suggests checks, carries out the agreed work and shows
-which checks passed, which failed and where it needs more evidence.
+It suggests checks and shows you what to fix before a client sees your work.
 
-**[Install CEO AI](https://bearatol.github.io/ceo-ai/#install)** · [See the examples](https://bearatol.github.io/ceo-ai/#conversation) · [Choose an installation method](INSTALL.md)
+## Quick start
 
-### Two bookings, two rows, one missing customer
+1. **[Install](https://bearatol.github.io/ceo-ai/#install) or [update](https://bearatol.github.io/ceo-ai/#update) CEO AI.** Select your app, copy the request and send it in your project chat.
+2. **Open a new chat.** For the plugin, select `ceo-ai:ceo-ai` in Codex or enter `/ceo-ai:ceo-ai` in Claude Code. For project or APM installs, use `$ceo-ai` in Codex or `/ceo-ai` in Claude Code and Cursor.
+3. **Ask** “The calendar lists bookings #41 and #42. The export lists #41 and #41. Can I send it?”
 
-Suppose Anna and Ben booked appointments. The export lists Anna twice.
-Counting rows gives the expected total. When CEO compares booking IDs,
-it can show you exactly which record is missing **before you send the schedule**.
+**Example reply** — Booking #41 appears twice and #42 is missing. Fix the export before sending it.
 
-> Check this export against the original. First show me how you’ll catch missing or duplicate entries. Leave the files untouched.
+### More ways to use CEO AI
 
-| When this happens | What CEO AI helps you do |
+| Problem | How CEO AI helps |
 | --- | --- |
-| Your assistant agrees to rewrite an entire app | Compare a rewrite with a smaller fix and identify what would justify the extra work. |
-| You keep asking for corrections | Set acceptance checks up front and match the final result to the same list. |
-| A fix breaks another feature | Reproduce the problem, test its cause and check the affected user flow. |
-| Customers leave halfway through signup | Walk through it as a new user and a professional to spot confusing steps. |
-| A draft sounds generic | Rewrite it in your voice while keeping names, facts and commitments intact. |
-| You’re unsure whether a change is safe | Review risks and missing evidence before granting access or running active tests. |
-| You keep repeating project decisions | Reuse approved patterns with optional memory where supported. |
+| A bug comes back | Reproduce it and check that the fix works. |
+| Customers misunderstand an email | Simplify the wording while keeping facts and commitments intact. |
+| You’re unsure who can see customer data | Review access within the agreed scope. |
+| An idea might waste a week of work | Identify risky assumptions and suggest a quick way to test them. |
+| Repeated checks use up tokens | Reuse current results while keeping mandatory checks. |
+| Customers drop out during signup | Walk through signup as a new user and flag confusing steps. |
+| You keep repeating project decisions | Reuse approved patterns with your consent where memory is available. |
+
+[See examples](https://bearatol.github.io/ceo-ai/#conversation) · [Installation options](INSTALL.md)
 
 ### Why install a plugin if I can ask AI to check its work?
 
