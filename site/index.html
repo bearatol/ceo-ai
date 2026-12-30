@@ -5,10 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>CEO AI · See what your AI actually checked</title>
-<meta name="description" content="Plugin for Codex, Claude Code and Cursor. CEO AI helps you catch mistakes before you have to redo the work. Agree on what matters, then see what passed, what failed and what still needs a check.">
-<meta property="og:title" content="CEO AI · See what your AI actually checked">
-<meta property="og:description" content="Plugin for Codex, Claude Code and Cursor. CEO AI helps you catch mistakes before you have to redo the work. Agree on what matters, then see what passed, what failed and what still needs a check.">
+<title>CEO AI · Tests passed. Ready to merge?</title>
+<meta name="description" content="Plugin for Codex, Claude Code and Cursor. CEO AI proposes checks before you change code. Before merging, see what passed, what broke and what’s still untested.">
+<meta property="og:title" content="CEO AI · Tests passed. Ready to merge?">
+<meta property="og:description" content="Plugin for Codex, Claude Code and Cursor. CEO AI proposes checks before you change code. Before merging, see what passed, what broke and what’s still untested.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://bearatol.github.io/ceo-ai/">
 <link rel="alternate" hreflang="en" href="https://bearatol.github.io/ceo-ai/"><link rel="alternate" hreflang="ru" href="https://bearatol.github.io/ceo-ai/ru/"><link rel="alternate" hreflang="zh-CN" href="https://bearatol.github.io/ceo-ai/zh/">
@@ -31,24 +31,24 @@
 <section class="hero shell">
 <div class="hero-copy">
 <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Plugin for Codex, Claude Code and Cursor</p>
-<h1><span>Your AI says</span> <span>it’s done.</span> <em>What did it check?</em></h1>
-<p class="lead">CEO AI suggests checks up front and flags what could delay launch.</p>
+<h1><span>Tests passed.</span> <em>Ready to merge?</em></h1>
+<p class="lead">CEO AI proposes checks before you change code. Before merging, see what passed, what broke and what’s still untested.</p>
 </div>
-<figure class="booking">
+<figure class="comparison">
 <figcaption>One request · Sample replies</figcaption>
-<blockquote>“Let clients book online without calling the salon.”</blockquote>
+<blockquote>“Speed up GET /projects. Keep the API behavior unchanged.”</blockquote>
 <div class="reply">
 <strong>Without CEO AI</strong>
-<p>Done. Clients can pick a stylist and a time. Tests passed.</p>
+<p>Added caching. Tests passed. The PR is ready.</p>
 </div>
 <div class="reply checked">
 <strong>With CEO AI</strong>
 <ul>
-<li><span aria-hidden="true">✓</span>Mobile booking works.</li>
-<li><span aria-hidden="true">×</span>Stylist double-booked at 10 AM.</li>
-<li><span aria-hidden="true">?</span>Text confirmations are untested.</li>
+<li><span aria-hidden="true">✓</span>Repeat requests are faster.</li>
+<li><span aria-hidden="true">×</span>Renamed projects still show the old name.</li>
+<li><span aria-hidden="true">?</span>Load testing is pending.</li>
 </ul>
-<p>Hold the launch.</p>
+<p>Hold the merge.</p>
 </div>
 </figure>
 <div class="hero-footer">
@@ -93,92 +93,79 @@ https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md</textarea>
 <h3><span>2</span>Start CEO in a new chat</h3>
 <p class="activation">Use the method your agent reports.<span id="activation">For the plugin, select <code>ceo-ai:ceo-ai</code> in Codex or enter <code>/ceo-ai:ceo-ai</code> in Claude Code. For project or APM installs, use <code>$ceo-ai</code> in Codex or <code>/ceo-ai</code> in Claude Code and Cursor.</span></p>
 <div class="trial">
-<blockquote id="first-question">I want to offer online booking at my salon. Suggest three checks before launch. Don’t make any changes yet.</blockquote>
+<blockquote id="first-question">I want to cache GET /projects. Suggest three checks before merging. Plan only.</blockquote>
 <button type="button" id="copy-question" aria-label="Copy the first question" title="Copy the first question" data-copied="Question copied. Ask CEO in a new chat." data-fallback="Question selected. Copy it manually." hidden></button>
 </div>
 <p class="copy-status" id="question-status" role="status" aria-live="polite"></p>
-<p><strong>Example reply</strong> Check mobile booking, two clients choosing the same slot and delivery of confirmation texts.</p>
+<p><strong>Example reply</strong> Compare response times with and without caching, check the name after a rename and measure latency under load.</p>
 </div>
 <div class="more-tasks">
 <h3>More ways to use CEO</h3>
 <ul>
-<li><a href="#example-debugger">Find the cause of a bug</a></li>
-<li><a href="#example-writer">Make a message clearer</a></li>
-<li><a href="#example-security">Check who can see customer data</a></li>
-<li><a href="#example-ceo">Test an idea before building it</a></li>
+<li><a href="#example-debugger">Track down a regression</a></li>
+<li><a href="#example-writer">Write a PR description</a></li>
+<li><a href="#example-security">Review access controls</a></li>
+<li><a href="#example-ceo">Evaluate a change before coding</a></li>
 <li><a href="#budget">Reduce token use</a></li>
 </ul>
 </div>
 </div>
 </section>
 <section class="dialogue shell" id="conversation">
-<div class="section-intro"><h2>Where do you keep losing time?</h2><p>Choose the problem you recognize. Each example shows a conversation about the same fictional booking app.</p><p class="example-note">Start with CEO. It brings in Evals to agree on the checks. You can also use any of the six skills directly.</p></div>
+<div class="section-intro"><h2>What should you check before merging?</h2><p>Six software development examples. A fictional team speeds up an API, reviews a PR and prepares a release. All timings and results are illustrative.</p><p class="example-note">Start with CEO. It brings in Evals to agree on the checks. You can also use any of the six skills directly.</p></div>
 <div class="skill-examples">
-<details class="skill-example" id="example-ceo" name="skill-story" open><summary><span class="example-heading"><small>CEO</small>Which change will actually help people book?</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
-<div class="memo-top">Select: <code>ceo-ai:ceo-ai</code></div>
-<div class="message user"><span class="speaker">You</span><p>Make it sparkle! Put the API key on the site too. Easier setup.</p></div>
-<div class="message ceo"><span class="speaker">CEO</span><p>That makes your budget public too. Keep secret keys on the server. What should the product help people do?</p></div>
-<div class="message user"><span class="speaker">You</span><p>Book a haircut. But let&#x27;s promise to double revenue.</p></div>
-<div class="message ceo"><span class="speaker">CEO</span><p>Start with booking and confirmation. Test access controls and the user flow; make claims the evidence supports.</p></div>
-<div class="message user"><span class="speaker">You</span><p>So... no sparkle?</p></div>
-<div class="message ceo"><span class="speaker">CEO</span><p>Later. First, make one booking work and show what is still untested.</p></div>
-<div class="memo-result"><span aria-hidden="true">↳</span><strong>Sparkle can wait. Booking should work.</strong></div>
+<details class="skill-example" id="example-ceo" name="skill-story" open><summary><span class="example-heading"><small>CEO</small>Does every GET request need caching?</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
+<div class="memo-top">Select <code>ceo-ai:ceo-ai</code></div>
+<div class="message user"><span class="speaker">You</span><p>Should we cache every GET request? The project list loads slowly.</p></div>
+<div class="message ceo"><span class="speaker">CEO</span><p>Which request is slow in the trace? What should users see right after an edit?</p></div>
+<div class="message user"><span class="speaker">You</span><p>GET /projects. A project’s new name must appear immediately.</p></div>
+<div class="message ceo"><span class="speaker">CEO</span><p>Limit this PR to the project list. Compare response times and check that the first read after a rename shows the new name.</p></div>
+<div class="memo-result"><span aria-hidden="true">↳</span><strong>Start with one endpoint and check that reads still return current data.</strong></div>
 <p class="memo-caption"><a href="https://github.com/bearatol/ceo-ai/blob/main/docs/DIALOGUE.md#ceo">Read the full dialogue ↗</a></p>
 </div></details>
-<details class="skill-example" id="example-writer" name="skill-story"><summary><span class="example-heading"><small>Writer</small>Write a reminder customers understand</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
-<div class="memo-top">Select: <code>ceo-ai:writer</code></div>
-<div class="message user"><span class="speaker">You</span><p>Write our barber booking announcement like a human. Include synergy.</p></div>
-<div class="message ceo"><span class="speaker">Writer</span><p>What can the product actually do?</p></div>
-<div class="message user"><span class="speaker">You</span><p>Choose a time, get confirmation, pay at the shop. The draft says: &quot;Unlock seamless grooming synergy.&quot;</p></div>
-<div class="message ceo"><span class="speaker">Writer</span><p>&quot;Book your haircut online. Choose a time and get your booking confirmation. Pay at the shop.&quot; Same facts, less fog.</p></div>
-<div class="message user"><span class="speaker">You</span><p>But I paid for the word synergy.</p></div>
-<div class="message ceo"><span class="speaker">Writer</span><p>Keep it in the brief. The customer needs to know how to book. No invented results or customer quotes.</p></div>
-<div class="memo-result"><span aria-hidden="true">↳</span><strong>A useful rewrite keeps the facts and loses the fog.</strong></div>
+<details class="skill-example" id="example-writer" name="skill-story"><summary><span class="example-heading"><small>Writer</small>How do you describe a PR with just one timing sample?</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
+<div class="memo-top">Select <code>ceo-ai:writer</code></div>
+<div class="message user"><span class="speaker">You</span><p>Write the PR description. Can we say the API is twice as fast?</p></div>
+<div class="message ceo"><span class="speaker">Writer</span><p>Which request did you time, and on what data?</p></div>
+<div class="message user"><span class="speaker">You</span><p>One local repeat GET /projects took 90 ms instead of 180. After a rename the old name still shows up.</p></div>
+<div class="message ceo"><span class="speaker">Writer</span><p>I’d write “Cache the project list. In one local run, a repeat request took 90 ms versus 180 ms. The cache still serves stale names after a rename.”</p></div>
+<div class="memo-result"><span aria-hidden="true">↳</span><strong>The reviewer can see what changed and what still blocks the merge.</strong></div>
 <p class="memo-caption"><a href="https://github.com/bearatol/ceo-ai/blob/main/docs/DIALOGUE.md#writer">Read the full dialogue ↗</a></p>
 </div></details>
-<details class="skill-example" id="example-security" name="skill-story"><summary><span class="example-heading"><small>Security</small>Can someone see another customer’s booking?</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
-<div class="memo-top">Fictional example · Select: <code>ceo-ai:security</code></div>
-<div class="message user"><span class="speaker">You</span><p>Audit booking access. Can you try the live site?</p></div>
-<div class="message ceo"><span class="speaker">Security</span><p>Which target do you own or have permission to test? Start with approved code; active tests need a specific plan and consent.</p></div>
-<div class="message user"><span class="speaker">You</span><p>Our staging site, with fake bookings only. Production, payments and third-party systems are excluded; review the booking handler.</p></div>
-<div class="message ceo"><span class="speaker">Security</span><p>Check whether one account can read another account’s booking, using the detailed plan below. Even reads can expose data and leave logs; code review alone is safer.</p></div>
-<details><summary>Detailed test plan<b aria-hidden="true">+</b></summary><p>We own https://booking-staging.example.invalid; scope: /api/bookings/synthetic-17. Two synthetic accounts and fake bookings only. Review the booking handler; no production, payments or third-party targets.</p><p>A missing ownership check could expose another account’s booking. Proposed proof: two sequential read-only GETs to the approved staging booking endpoint using those accounts, within 60 seconds, 5s per request, redirects disabled; no retries or intended booking-data writes. Reads can expose data and create logs. A safer option is code review alone. Stop on real data, instability or a scope change; keep only status and the fake marker, then discard local test clients without extra requests. Approve this exact plan?</p></details>
-<div class="message user"><span class="speaker">You</span><p>In this fictional story, I have read and approve the full detailed test plan above, including its exact target, two-request/60-second limit, stop rules and local cleanup.</p></div>
-<div class="message ceo"><span class="speaker">Security</span><p>Fictional outcome: the second account receives the fake booking marker. Stop and report the missing ownership check. Other endpoints were not tested; the report lists checks that could not run. This does not prove the entire app is safe.</p></div>
-<div class="memo-result"><span aria-hidden="true">↳</span><strong>Agree the test. Prove the risk minimally. Report the gaps.</strong></div>
+<details class="skill-example" id="example-security" name="skill-story"><summary><span class="example-heading"><small>Security</small>Do access checks still run on cache hits?</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
+<div class="memo-top">Select <code>ceo-ai:security</code></div>
+<div class="message user"><span class="speaker">You</span><p>Review this toy code snippet. No requests to the service.</p></div>
+<div class="message ceo"><span class="speaker">Security</span><p>Who should see each project, and where does the handler check access?</p></div>
+<div class="message user"><span class="speaker">You</span><p>Users see their own projects. A cache hit returns the list immediately. The permission check comes later.</p></div>
+<div class="message ceo"><span class="speaker">Security</span><p>The cached path skips that check in this snippet. Make sure access is verified on cached reads before merging.</p></div>
+<div class="memo-result"><span aria-hidden="true">↳</span><strong>Check permissions even when the response comes from cache.</strong></div>
 <p class="memo-caption"><a href="https://github.com/bearatol/ceo-ai/blob/main/docs/DIALOGUE.md#security">Read the full dialogue ↗</a></p>
 </div></details>
-<details class="skill-example" id="example-debugger" name="skill-story"><summary><span class="example-heading"><small>Debugger</small>Find out why the booking button fails</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
-<div class="memo-top">Select: <code>ceo-ai:debugger</code></div>
-<div class="message user"><span class="speaker">You</span><p>The booking button is broken. Let&#x27;s rewrite the company.</p></div>
-<div class="message ceo"><span class="speaker">Debugger</span><p>First reproduce the failure: choose a time, then try to book. Trace the click before replacing the framework.</p></div>
-<div class="message user"><span class="speaker">You</span><p>In this example, the picker writes slotId; the handler reads selectedSlot. No request leaves.</p></div>
-<div class="message ceo"><span class="speaker">Debugger</span><p>Make a focused test fail first, fix the field name, then rerun it. Check booking with and without a selected time.</p></div>
-<div class="message user"><span class="speaker">You</span><p>Could we also merge the duplicate confirmation builders?</p></div>
-<div class="message ceo"><span class="speaker">Debugger</span><p>As a separate refactor. Compare confirmation text, errors and send counts to preserve behavior. The company can stay.</p></div>
-<div class="memo-result"><span aria-hidden="true">↳</span><strong>Reproduce, fix the cause, check the result.</strong></div>
+<details class="skill-example" id="example-debugger" name="skill-story"><summary><span class="example-heading"><small>Debugger</small>Why does the list still show the old name?</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
+<div class="memo-top">Select <code>ceo-ai:debugger</code></div>
+<div class="message user"><span class="speaker">You</span><p>The project header updates after a rename, but the list doesn’t. Should I rewrite the component?</p></div>
+<div class="message ceo"><span class="speaker">Debugger</span><p>Compare the detail and list responses right after saving. What does the local test show?</p></div>
+<div class="message user"><span class="speaker">You</span><p>Details have the new name. GET /projects returns the old one for a minute. Only the detail cache gets refreshed.</p></div>
+<div class="message ceo"><span class="speaker">Debugger</span><p>The stale value is already in the server response. Add a test with a warm cache and invalidate the affected list after a successful save.</p></div>
+<div class="memo-result"><span aria-hidden="true">↳</span><strong>A regression test checks the first read after the edit, before the cache expires.</strong></div>
 <p class="memo-caption"><a href="https://github.com/bearatol/ceo-ai/blob/main/docs/DIALOGUE.md#debugger">Read the full dialogue ↗</a></p>
 </div></details>
-<details class="skill-example" id="example-user-review" name="skill-story"><summary><span class="example-heading"><small>User Review</small>Why do people stop at the last step?</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
-<div class="memo-top">Select: <code>ceo-ai:user-review</code></div>
-<div class="message user"><span class="speaker">You</span><p>The booking button says &quot;Activate your transformation&quot;. Obvious. I designed it.</p></div>
-<div class="message ceo"><span class="speaker">User Review</span><p>Review this screenshot through two fictional perspectives: a tired first-time customer and an experienced salon receptionist, also tired and new here.</p></div>
-<div class="message user"><span class="speaker">You</span><p>Both want a haircut on Tuesday evening. What could be confusing?</p></div>
-<div class="message ceo"><span class="speaker">User Review</span><p>The customer may mistake &quot;transformation&quot; for a product offer. The receptionist needs the service duration to judge whether it fits.</p></div>
-<div class="message user"><span class="speaker">You</span><p>So make the button orange?</p></div>
-<div class="message ceo"><span class="speaker">User Review</span><p>Try &quot;Book Tuesday at 18:00&quot; with service, duration and price. Test with real users; a screenshot cannot verify the booking flow.</p></div>
-<div class="memo-result"><span aria-hidden="true">↳</span><strong>A clear next step beats another coat of orange.</strong></div>
+<details class="skill-example" id="example-user-review" name="skill-story"><summary><span class="example-heading"><small>User Review</small>What should the CLI say when the build fails?</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
+<div class="memo-top">Select <code>ceo-ai:user-review</code></div>
+<div class="message user"><span class="speaker">You</span><p>Our CLI prints “Error 1” when a build fails. Is that enough?</p></div>
+<div class="message ceo"><span class="speaker">User Review</span><p>What does the tool already know? Who will read the message?</p></div>
+<div class="message user"><span class="speaker">You</span><p>The config file argument is missing. A newcomer runs it locally and an on-call engineer reads the CI log.</p></div>
+<div class="message ceo"><span class="speaker">User Review</span><p>The newcomer needs a next step. The on-call engineer needs the cause on the first line. Try “Missing config file. Specify a path with --config.”</p></div>
+<div class="memo-result"><span aria-hidden="true">↳</span><strong>Give developers a safe next step in the error message.</strong></div>
 <p class="memo-caption"><a href="https://github.com/bearatol/ceo-ai/blob/main/docs/DIALOGUE.md#user-review">Read the full dialogue ↗</a></p>
 </div></details>
-<details class="skill-example" id="example-evals" name="skill-story"><summary><span class="example-heading"><small>Evals</small>Find the booking missing from the export</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
-<div class="memo-top">Select: <code>ceo-ai:evals</code></div>
-<div class="message user"><span class="speaker">You</span><p>Check tomorrow’s schedule. Anna and Ben each booked a haircut. The export has two rows.</p></div>
-<div class="message ceo"><span class="speaker">Evals</span><p>Standard. A duplicate could hide a missing booking. E1 checks that each booking ID appears once. E2 checks the time against the calendar. Both are required. Approve or edit the plan?</p></div>
-<div class="message user"><span class="speaker">You</span><p>Add a check for overlapping appointments with the same stylist.</p></div>
-<div class="message ceo"><span class="speaker">Evals</span><p>E3 is required too. I’ll compare appointment intervals by stylist. Keep E1 and E2 and add E3?</p></div>
-<div class="message user"><span class="speaker">You</span><p>Yes. The export has Anna at 10 and Anna at 10 again. Both rows have the same ID and stylist.</p></div>
-<div class="message ceo"><span class="speaker">Evals</span><p>E1 fails. Anna appears twice and Ben is missing. E2 needs the original times. E3 fails because both rows reserve the same slot with the same stylist.</p></div>
-<div class="memo-result"><span aria-hidden="true">↳</span><strong>The row count was right. The schedule was wrong.</strong></div>
+<details class="skill-example" id="example-evals" name="skill-story"><summary><span class="example-heading"><small>Evals</small>Is green CI enough to ship?</span><span class="example-plus" aria-hidden="true">+</span></summary><div class="conversation">
+<div class="memo-top">Select <code>ceo-ai:evals</code></div>
+<div class="message user"><span class="speaker">You</span><p>CI is green. Can we merge the project list cache?</p></div>
+<div class="message ceo"><span class="speaker">Evals</span><p>Standard. This affects both latency and API behavior. I propose two required checks. E1 compares repeat GET times on the same data. E2 checks the name right after an edit. Do you agree?</p></div>
+<div class="message user"><span class="speaker">You</span><p>Yes. Add E3 for load. On the same data we got 90 ms instead of 180, but the old name still shows up. We haven’t tested under load.</p></div>
+<div class="message ceo"><span class="speaker">Evals</span><p>Based on your results, E1 passed in this run and E2 failed. E3 has no result. Should E3 also be required before release?</p></div>
+<div class="memo-result"><span aria-hidden="true">↳</span><strong>E1 passed. E2 failed. E3 has no evidence. Hold the release.</strong></div>
 <p class="memo-caption"><a href="https://github.com/bearatol/ceo-ai/blob/main/docs/DIALOGUE.md#evals">Read the full dialogue ↗</a></p>
 </div></details>
 </div></section>
@@ -212,22 +199,53 @@ https://github.com/bearatol/ceo-ai/blob/main/docs/DOCKER_SCAN.md</textarea><butt
 </section>
 <section class="memory shell" id="memory">
 <div class="memory-intro"><p class="eyebrow">CEO AI / Memory</p><h2>Reuse a decision in your next project session</h2><p>Project memory requires a compatible installation, such as the full APM package, and your permission. Approved patterns and verified lessons can help the next task. You decide what CEO AI remembers.</p></div>
-<div class="memory-grid"><div class="pattern-preview"><p class="memory-status"><span aria-hidden="true">○</span>MEMORY OFF BY DEFAULT</p><ol class="memory-steps"><li><span aria-hidden="true">01</span>Check the evidence</li><li><span aria-hidden="true">02</span>Save an approved pattern</li><li><span aria-hidden="true">03</span>Reuse when it fits</li></ol><div class="pattern-card"><p class="eyebrow">Illustrative project pattern</p><h3>Graphite / warm accent</h3><div class="pattern-swatches"><span><i class="swatch swatch-0" aria-hidden="true"></i>Surface</span><span><i class="swatch swatch-1" aria-hidden="true"></i>Accent</span><span><i class="swatch swatch-2" aria-hidden="true"></i>Text</span></div><div class="pattern-tags"><span>States</span><span>Mobile layouts</span><span>Keyboard access</span></div></div></div>
+<div class="memory-grid"><div class="pattern-preview"><p class="memory-status"><span aria-hidden="true">○</span>MEMORY OFF BY DEFAULT</p><ol class="memory-steps"><li><span aria-hidden="true">01</span>Check the evidence</li><li><span aria-hidden="true">02</span>Save an approved pattern</li><li><span aria-hidden="true">03</span>Reuse when it fits</li></ol><div class="pattern-card"><p class="eyebrow">Illustrative project pattern</p><h3>Code editor theme</h3><div class="pattern-swatches"><span><i class="swatch swatch-0" aria-hidden="true"></i>Surface</span><span><i class="swatch swatch-1" aria-hidden="true"></i>Accent</span><span><i class="swatch swatch-2" aria-hidden="true"></i>Text</span></div><div class="pattern-tags"><span>States</span><span>Mobile layouts</span><span>Keyboard access</span></div></div></div>
 <div class="memory-copy"><h3>Check what exists first.</h3><p>Before a new design, CEO checks existing components and suitable documented practices. It compares meaningful options with sources, then explains whether to reuse or build.</p><h3>Your memory. Your controls.</h3><p>Project lessons and user preferences stay in separate scopes. CEO announces each save. Ask to view, correct, delete or disable memory. Recalled records may enter your AI app’s model context.</p><p class="memory-prompt">“Show my CEO AI memory”</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/MEMORY.md#english">Memory and templates ↗</a></div></div>
 </section>
-<section class="cases shell" id="cases"><div class="cases-intro"><h2>Find a task like yours</h2><p>CEO started with software work. The approach also helps with a brief, a proposal or a research question: clarify the goal, challenge the plan, do the work and check it.</p></div><div class="case-list"><details class="case" name="profession" open><summary><span class="case-index">01</span><span class="case-heading">Development<small>Fix the cause before rewriting</small></span><span class="case-plus" aria-hidden="true">+</span></summary><div class="case-body"><div><p class="eyebrow">Your task</p><blockquote>“Reports take too long. Should we rewrite the service?”</blockquote></div><div><h3>How CEO helps</h3><p>Checks measurements, compares a targeted fix with a rewrite, and plans implementation and tests.</p><h3>What you can produce</h3><p>A measured change, a test report and a decision about the rewrite.</p></div></div></details><details class="case" name="profession"><summary><span class="case-index">02</span><span class="case-heading">Marketing<small>Turn an idea into a test</small></span><span class="case-plus" aria-hidden="true">+</span></summary><div class="case-body"><div><p class="eyebrow">Your task</p><blockquote>“We have a new product and a limited launch budget.”</blockquote></div><div><h3>How CEO helps</h3><p>Clarifies the audience and offer, challenges channel assumptions, drafts campaign messages and a small experiment.</p><h3>What you can produce</h3><p>A campaign brief, message drafts and a plan for measuring the test.</p></div></div></details><details class="case" name="profession"><summary><span class="case-index">03</span><span class="case-heading">Sales<small>Prepare a relevant proposal</small></span><span class="case-plus" aria-hidden="true">+</span></summary><div class="case-body"><div><p class="eyebrow">Your task</p><blockquote>“Help me prepare for a meeting with a potential customer.”</blockquote></div><div><h3>How CEO helps</h3><p>Uses your notes to identify the customer’s problem, unanswered questions and unsupported promises in the offer.</p><h3>What you can produce</h3><p>A meeting agenda, discovery questions and a proposal draft to review.</p></div></div></details><details class="case" name="profession"><summary><span class="case-index">04</span><span class="case-heading">Management<small>Choose what the team should do first</small></span><span class="case-plus" aria-hidden="true">+</span></summary><div class="case-body"><div><p class="eyebrow">Your task</p><blockquote>“Three projects matter, but the team can only take on one.”</blockquote></div><div><h3>How CEO helps</h3><p>Compares goals, effort, dependencies and the cost of delay. Challenges priorities and asks what would change the decision.</p><h3>What you can produce</h3><p>A decision note, a sequence of work and checkpoints for reconsidering it.</p></div></div></details><details class="case" name="profession"><summary><span class="case-index">05</span><span class="case-heading">Design<small>Check a brief before drawing screens</small></span><span class="case-plus" aria-hidden="true">+</span></summary><div class="case-body"><div><p class="eyebrow">Your task</p><blockquote>“Users abandon this flow. Help me decide what to change.”</blockquote></div><div><h3>How CEO helps</h3><p>Reviews the available evidence, separates usability problems from assumptions and compares design options.</p><h3>What you can produce</h3><p>A revised brief, user-flow options and a usability test plan.</p></div></div></details><details class="case" name="profession"><summary><span class="case-index">06</span><span class="case-heading">Research<small>Find what the evidence really supports</small></span><span class="case-plus" aria-hidden="true">+</span></summary><div class="case-body"><div><p class="eyebrow">Your task</p><blockquote>“These sources disagree. Help me make sense of them.”</blockquote></div><div><h3>How CEO helps</h3><p>Compares the sources you provide, separates findings from assumptions and flags missing evidence. Web research needs browsing tools.</p><h3>What you can produce</h3><p>A comparison with source references, open questions and a next research step.</p></div></div></details></div><p class="case-note">These are example scenarios, not customer success stories. Results depend on the model, the materials you provide and the tools your app can access. CEO does not automatically gain access to a CRM, ad account or design tool.</p></section>
+<section class="cases shell" id="cases"><div class="cases-intro"><h2>Development tasks</h2><p>Pick a task and try the prompt in your project.</p></div><div class="case-list">
+<details class="case" name="profession" open>
+<summary><span class="case-index">01</span><span class="case-heading">Feature development<small>Export every row that matches a filter</small></span><span class="case-plus" aria-hidden="true">+</span></summary>
+<div class="case-body"><div><p class="eyebrow">Prompt</p><blockquote>Add CSV export. Include all filtered rows even when the screen shows only the first page.</blockquote></div>
+<div><h3>How CEO helps</h3><p>Clarify active filters and permissions. Compare exported IDs with the matching rows across all pages.</p><h3>What you can get</h3><p>An implementation plan and tests for empty, single-page and multi-page results.</p></div></div>
+</details>
+<details class="case" name="profession">
+<summary><span class="case-index">02</span><span class="case-heading">Debugging<small>Reproduce an intermittent CI failure</small></span><span class="case-plus" aria-hidden="true">+</span></summary>
+<div class="case-body"><div><p class="eyebrow">Prompt</p><blockquote>This test passes locally and sometimes fails in CI. Find the cause without rerunning it at random.</blockquote></div>
+<div><h3>How CEO helps</h3><p>Compare logs, versions and test order. Narrow the reproduction down to one hypothesis at a time.</p><h3>What you can get</h3><p>Steps to reproduce the failure or a list of the evidence still needed.</p></div></div>
+</details>
+<details class="case" name="profession">
+<summary><span class="case-index">03</span><span class="case-heading">Refactoring<small>Remove duplication without changing the API</small></span><span class="case-plus" aria-hidden="true">+</span></summary>
+<div class="case-body"><div><p class="eyebrow">Prompt</p><blockquote>Consolidate two error handlers. Keep the status codes and response fields clients already use.</blockquote></div>
+<div><h3>How CEO helps</h3><p>Capture representative responses before refactoring, then compare the new results against them.</p><h3>What you can get</h3><p>A small diff and a before-and-after comparison of statuses, fields and messages.</p></div></div>
+</details>
+<details class="case" name="profession">
+<summary><span class="case-index">04</span><span class="case-heading">PR review<small>Catch a pagination regression</small></span><span class="case-plus" aria-hidden="true">+</span></summary>
+<div class="case-body"><div><p class="eyebrow">Prompt</p><blockquote>Review this pagination PR. What happens when several rows have the same timestamp?</blockquote></div>
+<div><h3>How CEO helps</h3><p>Inspect the sort order and suggest a test at the boundary between two pages.</p><h3>What you can get</h3><p>A comment tied to the relevant code and a sample dataset that could expose a missing row.</p></div></div>
+</details>
+<details class="case" name="profession">
+<summary><span class="case-index">05</span><span class="case-heading">Performance<small>Speed up the API and keep data fresh</small></span><span class="case-plus" aria-hidden="true">+</span></summary>
+<div class="case-body"><div><p class="eyebrow">Prompt</p><blockquote>Would caching help GET /projects? The list must reflect a rename immediately.</blockquote></div>
+<div><h3>How CEO helps</h3><p>Compare identical requests before and after the change, then check the first read after a write.</p><h3>What you can get</h3><p>Timings with test conditions and a regression test for stale data.</p></div></div>
+</details>
+<details class="case" name="profession">
+<summary><span class="case-index">06</span><span class="case-heading">Release planning<small>Check whether a rollback is possible</small></span><span class="case-plus" aria-hidden="true">+</span></summary>
+<div class="case-body"><div><p class="eyebrow">Prompt</p><blockquote>Plan a release with a schema change. Don’t deploy anything.</blockquote></div>
+<div><h3>How CEO helps</h3><p>Review whether the old application can run against the new schema and identify checks for a test copy.</p><h3>What you can get</h3><p>A rollout order, stop conditions and a rollback plan with known limits.</p></div></div>
+</details>
+</div><p class="case-note">These are examples. Verification depends on the code, data and tools available to the agent. Unverified conclusions should be clearly marked.</p></section>
 <section class="optional-modules shell" aria-labelledby="modules-title">
 <h2 id="modules-title">Six skills in CEO AI</h2><p>Start with CEO for the whole task, or pick one skill below. If you only want a test plan, choose Evals.</p>
 <div class="module-options">
 <article id="skill-ceo" class="module-ceo"><h3>CEO</h3><p>Clarify a goal, compare options and coordinate work with checks along the way.</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/CEO_GUIDE.md">Read more on GitHub</a> <a class="text-link skill-permalink" href="#skill-ceo">Link to this skill</a></article>
-<article id="skill-writer"><h3>Writer</h3><p>Draft and edit posts, articles and messages for your audience and voice.</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/WRITER.md#english">Read more on GitHub</a> <a class="text-link skill-permalink" href="#skill-writer">Link to this skill</a></article>
+<article id="skill-writer"><h3>Writer</h3><p>Draft PR descriptions, upgrade instructions and release notes that distinguish measured results from assumptions.</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/WRITER.md#english">Read more on GitHub</a> <a class="text-link skill-permalink" href="#skill-writer">Link to this skill</a></article>
 <article id="skill-security"><h3>Security</h3><p>Find potential vulnerabilities in code, apps and systems. Agree the scope and risks before active testing.</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/SECURITY_SCANNING.md">Read more on GitHub</a> <a class="text-link skill-permalink" href="#skill-security">Link to this skill</a></article>
 <article id="skill-debugger"><h3>Debugger</h3><p>Reproduce a bug, investigate its cause and verify a fix. Refactor while preserving behavior.</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/DEBUGGER.md#english">Read more on GitHub</a> <a class="text-link skill-permalink" href="#skill-debugger">Link to this skill</a></article>
 <article id="skill-user-review"><h3>User Review</h3><p>Examine a product from different user perspectives, find friction and form hypotheses to test.</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/USER_REVIEW.md#english">Read more on GitHub</a> <a class="text-link skill-permalink" href="#skill-user-review">Link to this skill</a></article>
 <article id="skill-evals"><h3>Evals</h3><p>See what counts as a pass, edit the checks by number, then match each result to the evidence.</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/EVALS.md#english">Read more on GitHub</a> <a class="text-link skill-permalink" href="#skill-evals">Link to this skill</a></article>
 </div>
 </section>
-<section class="help shell" id="help"><div class="section-intro"><p class="eyebrow">CEO AI / Q&A</p><h2>A few things to know.</h2><p>CEO AI is under active development. We test and refine the orchestration skill based on test results and feedback.</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/HELP.md">Open the help guide ↗</a></div><div class="questions"><details><summary>Why install a plugin if I can ask AI to check its work?<span aria-hidden="true">+</span></summary><p>You can write your own checklist. With CEO AI you can start with the task. CEO proposes checks you may have missed, lets you edit them and uses the same list in its final report. You can see which steps still need your attention without rewriting the instructions every time.</p></details><details><summary>What does it install?<span aria-hidden="true">+</span></summary><p>The plugin and full APM package include CEO, Writer, Security, Debugger, User Review and Evals. Video Editor AI is separate. The Python installer includes only CEO.</p></details><details><summary>Can Video Editor render a clip?<span aria-hidden="true">+</span></summary><p>It can render when suitable tools are available in your environment. Otherwise it can review the material you share and prepare a cut plan. Uploading footage or running a cloud job requires your approval.</p></details><details><summary>Do I need Docker?<span aria-hidden="true">+</span></summary><p>Ordinary Security audits and the builtin inventory check need no Docker. Only the optional SkillSpector route for skill packages requires it. See the <a href="https://github.com/bearatol/ceo-ai/blob/main/docs/DOCKER_SCAN.md">separate Docker walkthrough</a> for the supported platform and setup.</p></details><details><summary>Will it just agree with me?<span aria-hidden="true">+</span></summary><p>CEO checks whether your proposed solution serves your goal. Recommendations should follow evidence, authoritative primary sources and applicable established practices, with gaps stated clearly. You decide; neither agreement nor disagreement is automatic.</p></details><details><summary>What has been tested?<span aria-hidden="true">+</span></summary><p>Earlier native plugin installation, update, removal and core skill discovery were checked on macOS. The project installer is checked in Windows, Linux and macOS CI. Model invocation remains unverified. See the plugin guide for versions and limits.</p></details><details><summary>What if installation stops?<span aria-hidden="true">+</span></summary><p>Keep your files. Ask the agent to explain the conflict or missing permission. The help guide covers missing skills, interrupted updates and older installations.</p></details><p class="limitations">AI can be wrong. A second AI review can be wrong too. CEO gains no extra permissions and does not replace your project’s required security reviews.</p></div></section>
+<section class="help shell" id="help"><div class="section-intro"><p class="eyebrow">CEO AI / Q&A</p><h2>A few things to know.</h2><p>CEO AI is under active development. We test and refine the orchestration skill based on test results and feedback.</p><a class="text-link" href="https://github.com/bearatol/ceo-ai/blob/main/docs/HELP.md">Open the help guide ↗</a></div><div class="questions"><details><summary>Why install a plugin if I can ask AI to check its work?<span aria-hidden="true">+</span></summary><p>You can write your own checklist. With CEO AI you can start with the task. CEO proposes checks you may have missed, lets you edit them and uses the same list in its final report. You can see which steps still need your attention without rewriting the instructions every time.</p></details><details><summary>What does it install?<span aria-hidden="true">+</span></summary><p>The plugin and full APM package include CEO, Writer, Security, Debugger, User Review and Evals. Video Editor AI is separate. The Python installer includes only CEO.</p></details><details><summary>What does CEO need for a PR review?<span aria-hidden="true">+</span></summary><p>Specify the base branch and expected behavior. Share an accessible PR link or the diff and test results with secrets removed. Ask for the file, the risk and steps to reproduce each issue.</p></details><details><summary>Do I need Docker?<span aria-hidden="true">+</span></summary><p>Ordinary Security audits and the builtin inventory check need no Docker. Only the optional SkillSpector route for skill packages requires it. See the <a href="https://github.com/bearatol/ceo-ai/blob/main/docs/DOCKER_SCAN.md">separate Docker walkthrough</a> for the supported platform and setup.</p></details><details><summary>Will it just agree with me?<span aria-hidden="true">+</span></summary><p>CEO checks whether your proposed solution serves your goal. Recommendations should follow evidence, authoritative primary sources and applicable established practices, with gaps stated clearly. You decide; neither agreement nor disagreement is automatic.</p></details><details><summary>What has been tested?<span aria-hidden="true">+</span></summary><p>Earlier native plugin installation, update, removal and core skill discovery were checked on macOS. The project installer is checked in Windows, Linux and macOS CI. Model invocation remains unverified. See the plugin guide for versions and limits.</p></details><details><summary>What if installation stops?<span aria-hidden="true">+</span></summary><p>Keep your files. Ask the agent to explain the conflict or missing permission. The help guide covers missing skills, interrupted updates and older installations.</p></details><p class="limitations">AI can be wrong. A second AI review can be wrong too. CEO gains no extra permissions and does not replace your project’s required security reviews.</p></div></section>
 <section class="help shell" id="privacy"><div class="section-intro"><p class="eyebrow">CEO AI / Privacy notice</p><h2>Privacy notice</h2><p>Last updated: 21 October 2026</p></div><div class="questions"><p>CEO AI is published by Mikhail Diesperov and runs inside your chosen AI app. The publisher does not receive your conversations, files or plugin usage analytics through CEO AI. Your AI app and any external services you authorize may process requests, files and results according to their settings and policies. Optional project memory is off by default. If enabled, local records may be included in model context. Deleting local records does not delete information held by your AI app or other services.</p><p>The <a href="https://bearatol.github.io/ceo-ai/">CEO AI website</a> has no analytics or cookies added by the publisher. It is hosted on GitHub Pages, which logs visitor IP addresses for security. See GitHub Pages data collection (docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) and the GitHub Privacy Statement (docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).</p><p>If you contact Telegram <a href="https://t.me/bearatol">@bearatol</a>, the publisher receives the messages and attachments you send and uses them to answer your request. Support conversations remain in Telegram. Send privacy questions or requests concerning your support data or its deletion to @bearatol. Telegram&#x27;s handling of messages and provider-held records is governed by its Privacy Policy (telegram.org/privacy).</p></div></section>
 <section class="help shell" id="terms"><div class="section-intro"><p class="eyebrow">CEO AI / Terms of use</p><h2>Terms of use</h2><p>Updated: 22 October 2026</p></div><div class="questions"><p>These terms cover CEO AI and its website, published by Mikhail Diesperov. CEO AI provides workflows for discussing decisions, coordinating supported AI assistants and writing. It uses the models, tools and permissions available in your AI app. Use files, tools and external services only within your authority and follow their applicable terms.</p><p>Check results before relying on them, especially for decisions or actions with significant consequences. AI answers and security scans can be wrong or incomplete. A scan does not establish that a package is safe. Optional local scans require a compatible setup; installing CEO AI does not install their prerequisites, run a scan or enable project memory.</p><p>CEO AI does not offer purchases or process payments. Your AI app and external services may charge separately. Included software retains its <a href="https://github.com/bearatol/ceo-ai/blob/main/LICENSE">MIT license</a>, including its permissions, warranty disclaimer and liability provisions. These terms do not replace that license. Support: Telegram <a href="https://t.me/bearatol">@bearatol</a>.</p></div></section>
 </main>

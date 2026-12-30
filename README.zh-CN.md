@@ -2,38 +2,38 @@
 
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-**AI 说做完了。它检查了什么？**
+**测试通过了。可以合并吗？**
 
 CEO AI 是一款适用于 **Codex、Claude Code 和 Cursor** 的免费开源插件。
-CEO AI 事先提出检查项，完成后告诉你哪些问题会影响上线。
+插件在改代码前提出检查项。合并前，你能看到哪些检查通过了、哪里出了问题、还有什么没测。
 
 *同一个请求，两种可能的回复*
 
-> “让顾客不用打电话就能在线预约美发服务。”
+> “加快 GET /projects 的响应，保持 API 行为不变。”
 
 | 不使用 CEO AI | 使用 CEO AI |
 | --- | --- |
-| 做好了。顾客可以选择服务、发型师和时间。测试已通过。 | ✓ 手机上可以完成预约。<br>✗ 同一位发型师10点被重复预约。<br>? 尚未检查确认短信是否送达。<br>**建议暂缓上线。** |
+| 已添加缓存。测试通过，PR 可以合并。 | ✓ 重复请求更快了。<br>✗ 项目改名后仍返回旧名称。<br>? 尚未进行负载测试。<br>**建议暂缓合并。** |
 
 ## 快速开始
 
-1. **[安装](https://bearatol.github.io/ceo-ai/zh/#install)或[更新](https://bearatol.github.io/ceo-ai/zh/#update) CEO AI。** 选择应用，复制请求并发送到项目对话中。
-2. **开启新对话。** 使用插件时，在 Codex 中选择 `ceo-ai:ceo-ai`，或在 Claude Code 中输入 `/ceo-ai:ceo-ai`。安装到项目或通过 APM 安装时，在 Codex 中输入 `$ceo-ai`，在 Claude Code 或 Cursor 中输入 `/ceo-ai`。
-3. **试着问**“我想给美发店开通在线预约。请列出上线前要做的三项检查，先不要做任何改动。”
+1. **[安装](https://bearatol.github.io/ceo-ai/zh/#install)或[更新](https://bearatol.github.io/ceo-ai/zh/#update) CEO AI。**选择应用，复制请求并发送到项目对话中。
+2. **开启新对话。** 插件方式在 Codex 中选择 `ceo-ai:ceo-ai`，在 Claude Code 中输入 `/ceo-ai:ceo-ai`。项目安装或 APM 方式在 Codex 中用 `$ceo-ai`，在 Claude Code 和 Cursor 中用 `/ceo-ai`。
+3. **试着问**“我想给 GET /projects 加缓存。请列出合并前的三项检查，只给计划。”
 
-**回复示例** — 检查手机预约流程、两人同时抢订同一时段的情况，以及确认短信能否送达。
+**回复示例** — 对比启用缓存前后的响应时间，检查项目改名后是否返回新名称，并测量高负载时的延迟。
 
 ### 还能请 CEO AI 做什么
 
-| 遇到的问题 | CEO AI 如何帮你 |
+| 开发问题 | CEO AI 如何协助 |
 | --- | --- |
-| 修复过的问题又出现了 | 复现故障，验证修复是否有效。 |
-| 客户看不懂邮件 | 保留事实和承诺，把内容写得更清楚。 |
-| 不确定谁能看到客户数据 | 在约定范围内检查访问权限。 |
-| 担心花一周时间做了无用功 | 找出关键假设，提出快速验证的方法。 |
+| 加一个功能却要重写整个服务 | 限定首个 PR 的范围，约定验收条件。 |
+| 测试只在 CI 中失败 | 对比日志，提出本地复现步骤。 |
+| 重构可能破坏 API 兼容性 | 用相同输入比较新旧版本的响应。 |
+| 不知道审查 PR 时该看什么 | 列出受影响的流程和缺失的测试。 |
+| 缓存可能返回其他用户的数据 | 审查代码中的权限检查位置。 |
+| 不确定能否发布 | 分清通过项、失败项和缺失的证据。 |
 | 重复检查消耗令牌 | 复用仍然有效的结果，保留必要的检查。 |
-| 客户注册到一半就离开了 | 从新手的角度走一遍流程，指出容易困惑的地方。 |
-| 每次对话都要重新解释项目决定 | 在支持记忆的环境里，经你同意后复用已确认的模板。 |
 
 [查看示例](https://bearatol.github.io/ceo-ai/zh/#conversation) · [安装方式](INSTALL.md)
 
@@ -87,6 +87,8 @@ Windows 扫描拒绝网络驱动器、重解析点和包别名。参见 [Windows
 说明准备步骤并运行冒烟测试。这些扫描器要求不适用于常规 Security 审查。
 
 ## 保留有用的经验
+
+使用 **`ceo-ai:writer`** 撰写 PR 描述、升级指南或发布说明。它会沿用你的写作风格，只有你同意后才会保存偏好。[使用 Writer 和管理偏好](docs/WRITER.md)。
 
 提出新方案前，CEO AI 会检查现有组件和适用实践，比较方案并说明选择。
 获得同意后，它可以保存项目经验、设计模板，以及单独获批的跨项目偏好。
@@ -152,11 +154,11 @@ npx skills add bearatol/ceo-ai
 
 ## 可以这样问
 
-> 我想推出一个新产品。帮我判断开发之前应该先验证什么。
+> 给 GET /projects 添加分页，先说明如何兼容旧版客户端。
 
-> 我打算重写这个服务。请找出这个决定的薄弱之处，并提出其他方案。
+> 将这个 PR 与主分支进行对比，找出测试没有覆盖的行为变化。
 
-> 我们需要增加支付功能。请制定计划，协助实现，并检查结果。
+> 为这次迁移编写回滚方案，先不要执行任何操作。
 
 先说明你想得到什么结果。如果有期限、预算或其他限制，也一起告诉它。
 不必提前准备一份很长的需求文档。
@@ -202,7 +204,7 @@ Codex CLI 0.180.0 在本地插件目录和放入 APM 技能文件的测试项目
 简单问题不应变成一次团队会议。如果无法启动其他 AI 助手，CEO 应明确说明，
 不能把自己再检查一遍说成独立审查。
 
-**[网站](https://bearatol.github.io/ceo-ai/zh/) · [各职业使用示例](https://bearatol.github.io/ceo-ai/zh/#cases) · [安全](https://bearatol.github.io/ceo-ai/zh/#security) · [安装](https://bearatol.github.io/ceo-ai/zh/#install) · [帮助](https://bearatol.github.io/ceo-ai/zh/#help)**
+**[网站](https://bearatol.github.io/ceo-ai/zh/) · [开发示例](https://bearatol.github.io/ceo-ai/zh/#cases) · [安全](https://bearatol.github.io/ceo-ai/zh/#security) · [安装](https://bearatol.github.io/ceo-ai/zh/#install) · [帮助](https://bearatol.github.io/ceo-ai/zh/#help)**
 
 ## 帮助与项目更新
 

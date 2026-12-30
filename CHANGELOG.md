@@ -8,7 +8,7 @@ CEO now budgets for the complexity and risk of the work. It reuses evidence
 while the inputs still match, revisits the forecast at about 80% and explains
 what extra work would be needed. User limits and mandatory reviews still apply.
 
-- See how a booking can disappear even when the row count looks right. The
+- See how to spot a missing record even when the row count looks right. The
   website and README now show how to try the workflow in English, Russian and
   Simplified Chinese.
 - In three isolated Codex tasks, total usage fell from 53,213 to 49,863 tokens.
@@ -22,16 +22,16 @@ what extra work would be needed. User limits and mandatory reviews still apply.
 
 ### See what CEO will check before work starts
 
-A report can list the right number of bookings and still leave a customer out.
-If one booking appears twice, the count alone will never tell you. CEO now
+A CSV export can have the expected row count and still omit an order.
+If one order appears twice, the count alone will never tell you. CEO now
 uses [Evals](docs/EVALS.md) to show what it will compare, why each check
 matters and how you can change the plan.
 
 - **Quick** shows one line and proceeds. **Standard** waits for your approval
   of the plan and numbered checks. **Deep** adds the method, evidence and
   acceptance threshold for each check before you decide.
-- Edit the plan in plain language. For example, “Drop E3 and check for double
-  bookings instead.” New checks get new IDs. The final report uses the same
+- Edit the plan in plain language. For example, “Drop E3 and check for stale
+  cached data instead.” New checks get new IDs. The final report uses the same
   IDs to show what passed, what failed and where evidence is missing.
 - For a plan alone, choose `ceo-ai:evals` in the plugin or `ceo-ai-evals`
   in Microsoft APM. Both packages now include six skills. The Python installer
@@ -39,7 +39,7 @@ matters and how you can change the plan.
 
 Update with your existing manager and scope. For APM, check saved skill
 filters and the new destination before upgrading. See [installation](INSTALL.md)
-and [the booking example](docs/DIALOGUE.md#evals).
+and [the API release example](docs/DIALOGUE.md#evals).
 
 ## 0.10.6 - 2026-12-19
 

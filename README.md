@@ -2,38 +2,38 @@
 
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-**Your AI says it’s done. What did it check?**
+**Tests passed. Ready to merge?**
 
 CEO AI is a free, open-source plugin for **Codex, Claude Code and Cursor**.
-CEO AI suggests checks up front and flags what could delay launch.
+The plugin proposes checks before you change code. Before merging, see what passed, what broke and what’s still untested.
 
 *One request · Sample replies*
 
-> “Let clients book online without calling the salon.”
+> “Speed up GET /projects. Keep the API behavior unchanged.”
 
 | Without CEO AI | With CEO AI |
 | --- | --- |
-| Done. Clients can pick a stylist and a time. Tests passed. | ✓ Mobile booking works.<br>✗ Stylist double-booked at 10 AM.<br>? Text confirmations are untested.<br>**Hold the launch.** |
+| Added caching. Tests passed. The PR is ready. | ✓ Repeat requests are faster.<br>✗ Renamed projects still show the old name.<br>? Load testing is pending.<br>**Hold the merge.** |
 
 ## Quick start
 
-1. **[Install](https://bearatol.github.io/ceo-ai/#install) or [update](https://bearatol.github.io/ceo-ai/#update) CEO AI.** Select your app, copy the request and send it in your project chat.
-2. **Open a new chat.** For the plugin, select `ceo-ai:ceo-ai` in Codex or enter `/ceo-ai:ceo-ai` in Claude Code. For project or APM installs, use `$ceo-ai` in Codex or `/ceo-ai` in Claude Code and Cursor.
-3. **Ask** “I want to offer online booking at my salon. Suggest three checks before launch. Don’t make any changes yet.”
+1. **[Install](https://bearatol.github.io/ceo-ai/#install) or [update](https://bearatol.github.io/ceo-ai/#update) CEO AI.** Choose your app and send the copied request in your project chat.
+2. **Open a new chat.** Plugin — `ceo-ai:ceo-ai` in Codex, `/ceo-ai:ceo-ai` in Claude Code. Project or APM — `$ceo-ai` in Codex, `/ceo-ai` in Claude Code and Cursor.
+3. **Ask** “I want to cache GET /projects. Suggest three checks before merging. Plan only.”
 
-**Example reply** — Check mobile booking, two clients choosing the same slot and delivery of confirmation texts.
+**Example reply** — Compare response times with and without caching, check the name after a rename and measure latency under load.
 
 ### More ways to use CEO AI
 
 | Problem | How CEO AI helps |
 | --- | --- |
-| A bug comes back | Reproduce it and check that the fix works. |
-| Customers misunderstand an email | Simplify the wording while keeping facts and commitments intact. |
-| You’re unsure who can see customer data | Review access within the agreed scope. |
-| An idea might waste a week of work | Identify risky assumptions and suggest a quick way to test them. |
+| A feature turns into a rewrite | Limit the first PR and agree on acceptance criteria. |
+| A test fails only in CI | Compare logs and suggest a local reproduction. |
+| A refactor could break the API | Compare responses from both versions on identical inputs. |
+| A PR is hard to review | Identify affected workflows and missing tests. |
+| The cache might return another user’s data | Review where the code checks access. |
+| Release readiness is unclear | Separate passing checks, failures and missing evidence. |
 | Repeated checks use up tokens | Reuse current results while keeping mandatory checks. |
-| Customers drop out during signup | Walk through signup as a new user and flag confusing steps. |
-| You keep repeating project decisions | Reuse approved patterns with your consent where memory is available. |
 
 [See examples](https://bearatol.github.io/ceo-ai/#conversation) · [Installation options](INSTALL.md)
 
@@ -100,9 +100,7 @@ apply to ordinary Security audits.
 
 ## Keep what worked
 
-For posts, articles and messages, select **`ceo-ai:writer`**, included in the plugin. It follows your voice, uses keyboard punctuation and avoids
-sales pressure. No Docker is needed; persistent preferences are opt-in.
-[Use Writer and manage preferences](docs/WRITER.md).
+Use **`ceo-ai:writer`** for PR descriptions, upgrade guides and release notes. It follows your writing style and saves preferences only with your permission. [Use Writer and manage preferences](docs/WRITER.md).
 
 CEO AI checks existing solutions and relevant documented practices before
 inventing a new approach. With your permission, it can retain project lessons,
@@ -172,11 +170,11 @@ not the native plugin. [Catalog status and distribution guide](docs/DISTRIBUTION
 
 ## Things to ask
 
-> I want to launch a product. Help me decide what to check before building it.
+> Add pagination to GET /projects. First show how to keep older clients working.
 
-> I'm considering rewriting this service. Find weaknesses in that choice and suggest alternatives.
+> Compare this PR with the main branch. Find behavior changes that tests miss.
 
-> We need to add payments. Plan the work, help implement it, and check the result.
+> Draft a rollback plan for the migration. Don’t run anything.
 
 Start with the outcome you want. Add a deadline, budget, or other constraints
 if you have them. You do not need to prepare a long brief.
@@ -230,7 +228,7 @@ A simple question should not require a team meeting. If additional AI assistants
 are unavailable, CEO should say so. It must not present its own repeated check
 as an independent review.
 
-**[Website](https://bearatol.github.io/ceo-ai/) · [Examples for your work](https://bearatol.github.io/ceo-ai/#cases) · [Security](https://bearatol.github.io/ceo-ai/#security) · [Install](https://bearatol.github.io/ceo-ai/#install) · [Help](https://bearatol.github.io/ceo-ai/#help)**
+**[Website](https://bearatol.github.io/ceo-ai/) · [Development examples](https://bearatol.github.io/ceo-ai/#cases) · [Security](https://bearatol.github.io/ceo-ai/#security) · [Install](https://bearatol.github.io/ceo-ai/#install) · [Help](https://bearatol.github.io/ceo-ai/#help)**
 
 ## Help and project updates
 
