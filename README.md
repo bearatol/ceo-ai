@@ -23,6 +23,21 @@ The plugin proposes checks before you change code. Before merging, see what pass
 
 **Example reply** — Compare response times with and without caching, check the name after a rename and measure latency under load.
 
+### How Codex fixed the mobile menu
+
+An earlier version of this site hid two links at widths up to 520px. We gave Codex the same CSS and asked it to restore the links while keeping the header compact.
+
+| Metric | Codex | Codex with CEO AI |
+| --- | ---: | ---: |
+| Patches that passed | 3 of 3 | 3 of 3 |
+| Time | 13.81 s | 11.96 s |
+| Tokens | 26,269 | 31,854 |
+
+**All six patches passed across three languages and 11 screen widths. Codex alone was enough for this fix.** Adding CEO AI instructions raised median token usage by 21.3%. Responses in that group took 11.87–16.88 seconds. Three runs per group are too few to establish a speed advantage.
+
+Time and tokens are medians per run. We supplied CEO AI 0.12.0 instructions directly and measured one response per run with tools off.
+[All six runs, screenshots and method](tests/scenarios/navigation-results.md#english)
+
 ### More ways to use CEO AI
 
 | Problem | How CEO AI helps |

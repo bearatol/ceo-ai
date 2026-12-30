@@ -22,6 +22,11 @@ def read_local(root, path):
     info = path.lstat()
     if not stat.S_ISREG(info.st_mode) or info.st_size > 512 * 1024:
         raise ValueError('expected a regular file no larger than 512 KiB')
+    if path.suffix.lower() == '.png':
+        with path.open('rb') as image:
+            if image.read(8) != b'\x89PNG\r\n\x1a\n':
+                raise ValueError('invalid PNG signature')
+        return ''  # Images have no Markdown heading fragments.
     return path.read_text(encoding='utf-8')
 
 
