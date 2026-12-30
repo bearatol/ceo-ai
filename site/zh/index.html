@@ -18,18 +18,21 @@
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
-<header class="header shell">
+<header class="header">
 <a class="wordmark" href="../zh/" aria-label="CEO AI">CEO<span aria-hidden="true">✳</span>AI</a>
-<nav class="main-nav" aria-label="文档"><a href="#conversation">示例</a><a href="#how">工作方式</a><a href="#cases">适合你的工作</a><a href="#install">开始使用</a><a href="#help">帮助</a></nav>
-<nav class="languages" aria-label="语言"><a href="../" lang="en" hreflang="en">EN</a><a href="../ru/" lang="ru" hreflang="ru">RU</a><a href="../zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></nav>
+<button class="menu-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="site-menu" hidden></button>
+<div id="site-menu" class="site-menu">
+<nav class="main-nav" aria-label="文档"><a href="#conversation">示例</a><a href="#how">工作方式</a><a href="#cases">使用场景</a><a href="#install">开始使用</a><a href="#help">帮助</a></nav>
 <a class="repo-link" href="https://github.com/bearatol/ceo-ai">GitHub <span aria-hidden="true">↗</span></a>
+</div>
+<nav class="languages" aria-label="语言"><a href="../" lang="en" hreflang="en">EN</a><a href="../ru/" lang="ru" hreflang="ru">RU</a><a href="../zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></nav>
 </header>
 <main id="main">
 <section class="hero shell">
 <div class="hero-copy">
 <p class="eyebrow"><span class="dot" aria-hidden="true"></span>适用于 Codex、Claude Code 和 Cursor 的插件</p>
 <h1><span>AI 说做完了。</span> <em>它检查了什么？</em></h1>
-<p class="lead">CEO AI 帮你在返工前发现问题。先和 AI 商量好验收条件，完成后逐项查看哪些通过了、哪里出错、还有什么没核实。</p>
+<p class="lead">用 CEO AI，先约定要检查的内容。完成后，逐项查看哪些通过了、哪里出错、还有什么没核实。</p>
 <div class="hero-actions">
 <a class="button primary" href="#install">安装 CEO AI<span aria-hidden="true">↓</span></a>
 <a class="text-link" href="#conversation">查看更多示例 <span aria-hidden="true">↓</span></a>
@@ -167,7 +170,7 @@ https://github.com/bearatol/ceo-ai/blob/main/docs/DOCKER_SCAN.zh-CN.md</textarea
 <label class="prompt-label" for="install-prompt">发送给智能体的消息</label>
 <textarea id="install-prompt" readonly rows="6" spellcheck="false">请为 Codex / Claude Code / Cursor 安装 CEO AI 的六项技能。检查当前项目、已有安装和稳定版本。首次安装时，如支持原生插件，请优先使用。使用 APM 时请核对技能列表，只有在我要求为所有项目安装时才使用 --global。先说明安装范围，保留本地修改。如果只有 CEO，请停下并说明原因。完成后说明安装方式、已验证的技能及调用方法。请遵循以下说明：
 https://github.com/bearatol/ceo-ai/blob/main/INSTALL.md</textarea>
-<button class="button primary copy-button" id="copy" type="button" hidden>复制安装消息<span aria-hidden="true">↗</span></button>
+<button class="button primary copy-button" id="copy" type="button" hidden>复制安装消息</button>
 <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
 <p class="activation" id="activation">安装后开启新会话，按智能体说明的方式启动。插件：在 Codex 中选择 <code>ceo-ai:ceo-ai</code>，或在 Claude Code 中输入 <code>/ceo-ai:ceo-ai</code>。项目安装：在 Codex 中输入 <code>$ceo-ai</code>，或在 Claude Code 和 Cursor 中输入 <code>/ceo-ai</code>。然后描述任务。</p>
 <div class="starter"><h3>安装后试试这个任务</h3><blockquote>把导出文件和原始记录逐条核对。先告诉我如何找出遗漏和重复项。保留所有原始文件。</blockquote></div>
