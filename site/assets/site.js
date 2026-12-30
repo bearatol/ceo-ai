@@ -125,14 +125,40 @@
     .forEach(element => observer.observe(element));
 })();
 
-// Anchor offsets follow the actual sticky header, including translated labels.
+// Without JavaScript the links stay visible below the compact header.
 (() => {
   const header = document.querySelector('.header');
-  if (!header) return;
-  const resize = () => document.documentElement.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(header);
-  else window.addEventListener('resize', resize);
-  resize();
+  const toggle = header?.querySelector('.menu-toggle');
+  const menu = document.getElementById('site-menu');
+  if (!toggle || !menu) return;
+
+  const compact = window.matchMedia('(max-width: 960px)');
+  const setOpen = open => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = compact.matches && !open;
+  };
+  const sync = () => {
+    const focus = document.activeElement;
+    toggle.hidden = !compact.matches;
+    setOpen(false);
+    if (compact.matches && menu.contains(focus)) toggle.focus();
+    if (!compact.matches && focus === toggle) menu.querySelector('a')?.focus();
+  };
+  toggle.addEventListener('click', () => setOpen(menu.hidden));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && compact.matches && !menu.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target) && compact.matches) setOpen(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (compact.matches && !toggle.contains(event.target) && !menu.contains(event.target)) setOpen(false);
+  });
+  compact.addEventListener('change', sync);
+  sync();
 })();
 
 // The setup prompt is static text; copying does not start setup or grant access.
